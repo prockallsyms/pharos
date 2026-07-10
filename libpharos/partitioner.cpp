@@ -260,20 +260,39 @@ P2::PartitionerPtr create_partitioner(const ProgOptVarMap& vm, P2::Engine* engin
 
     // If the user requested a specific base address, set it on the file headers before
     // mapping so that ROSE's remap and relocation fixup phases use the desired base.
+    // Otherwise, a base-0 specimen (ELF ET_DYN: a shared object or PIE executable) must
+    // still be rebased to a non-zero address -- OOAnalyzer requires one (a zero base
+    // collides with the null page and pushes globals below the analysis' valid address
+    // window).  Default such specimens to 0x400000, the conventional x86 image base.
+    boost::optional<rose_addr_t> desired_base;
     if (vm.count("base-address") > 0) {
       std::string base_str = vm["base-address"].as<std::string>();
-      rose_addr_t desired_base = 0;
       try {
         desired_base = (rose_addr_t)parse_number(base_str);
       } catch (std::exception const &) {
         GFATAL << "Invalid --base-address value: " << base_str << LEND;
         std::exit(EXIT_FAILURE);
       }
+    } else if (SgAsmInterpretation* interp = engine->interpretation()) {
+      // Only ELF ET_DYN (shared objects and PIE executables) genuinely load at base 0 with
+      // relative vaddrs and need rebasing.  A -no-pie ET_EXEC also reports baseVa 0 here but
+      // carries absolute segment vaddrs -- rebasing it would double-shift and corrupt every
+      // address.  So restrict the auto-default to ET_DYN.
+      for (SgAsmGenericHeader *hdr : interp->get_headers()->get_headers()) {
+        SgAsmElfFileHeader* elf = isSgAsmElfFileHeader(hdr);
+        if (elf && elf->get_e_type() == SgAsmElfFileHeader::ET_DYN
+            && hdr->get_baseVa() == 0) {
+          desired_base = (rose_addr_t)0x400000;
+          break;
+        }
+      }
+    }
+    if (desired_base) {
       if (SgAsmInterpretation* interp = engine->interpretation()) {
         for (SgAsmGenericHeader *hdr : interp->get_headers()->get_headers()) {
           GINFO << "Rebasing specimen from " << addr_str(hdr->get_baseVa())
-                << " to " << addr_str(desired_base) << LEND;
-          hdr->set_baseVa(desired_base);
+                << " to " << addr_str(*desired_base) << LEND;
+          hdr->set_baseVa(*desired_base);
         }
       }
     }
