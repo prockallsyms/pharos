@@ -236,9 +236,14 @@ void OOAnalyzer::visit(FunctionDescriptor* fd) {
     // presumes Windows 32-bit MS Visual Studio, but since most delete() implementations have
     // the same prototype, it probably doesn't matter too much.  If we do the right thing wil
     // tail-call optimized thunklets in the future, we won't need this code at all.
-    APIDefinitionList apis = ds.apidb->get_api_definition("MSVCRT", "??3@YAXPAX@Z");
-    if (apis.size() > 0) {
-      fd->set_api(*(apis.front()));
+    // Only do this for MSVC ABIs; the "MSVCRT"/"??3@YAXPAX@Z" definition is meaningless for
+    // System V ELF and would attach a bogus MSVC prototype to a glibc/libstdc++ delete.
+    auto abi = ds.get_abi();
+    if (abi == DescriptorSet::ABI::MSVC_32 || abi == DescriptorSet::ABI::MSVC_64) {
+      APIDefinitionList apis = ds.apidb->get_api_definition("MSVCRT", "??3@YAXPAX@Z");
+      if (apis.size() > 0) {
+        fd->set_api(*(apis.front()));
+      }
     }
   }
 
