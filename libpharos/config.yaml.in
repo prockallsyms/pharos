@@ -29,6 +29,10 @@ application:
     prolog_table_space: 100000000000
     pharos:
       allow_non_pe: false
+      # x86-64 ELF (System V) is a supported target; do not require --allow-64bit.
+      # ELF support is still maturing (no Itanium RTTI yet), so the non-fatal
+      # "experimental" warning is intentionally left in place as an honest signal.
+      allow-64bit: true
   apianalyzer:
     signature_file: "apianalyzer/sig.json"
   fn2yara:
