@@ -1,0 +1,142 @@
+{
+    "filemd5": "30150891F6822FEEF2E077CD751EBA30",
+    "filename": "ooex2.exe",
+    "structures": {
+        "cls_0x4011ca": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "mbr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x4011da"
+                    ]
+                },
+                "0x4": {
+                    "base": false,
+                    "name": "mbr_0x4",
+                    "offset": "0x4",
+                    "parent": false,
+                    "size": 1,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x4011e4"
+                    ]
+                },
+                "0x8": {
+                    "base": false,
+                    "name": "mbr_0x8",
+                    "offset": "0x8",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x4011ec"
+                    ]
+                }
+            },
+            "methods": {
+                "0x4011ca": {
+                    "demangled_name": "",
+                    "ea": "0x4011ca",
+                    "import": false,
+                    "name": "ctor_0x4011ca",
+                    "type": "ctor"
+                }
+            },
+            "name": "cls_0x4011ca",
+            "size": 12,
+            "vftables": {}
+        },
+        "cls_0x401218": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "cls_0x4011ca_0x0",
+                    "offset": "0x0",
+                    "parent": true,
+                    "size": 12,
+                    "struc": "cls_0x4011ca",
+                    "type": "struc",
+                    "usages": [
+                        "0x401206"
+                    ]
+                },
+                "0x4": {
+                    "base": true,
+                    "name": "mbr_0x4",
+                    "offset": "0x4",
+                    "parent": false,
+                    "size": 1,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x40120c"
+                    ]
+                },
+                "0x8": {
+                    "base": true,
+                    "name": "mbr_0x8",
+                    "offset": "0x8",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x401284"
+                    ]
+                },
+                "0xc": {
+                    "base": false,
+                    "name": "mbr_0xc",
+                    "offset": "0xc",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x40127b",
+                        "0x40128b",
+                        "0x4012a2"
+                    ]
+                }
+            },
+            "methods": {
+                "0x4011f6": {
+                    "demangled_name": "",
+                    "ea": "0x4011f6",
+                    "import": false,
+                    "name": "meth_0x4011f6",
+                    "type": "meth"
+                },
+                "0x401218": {
+                    "demangled_name": "",
+                    "ea": "0x401218",
+                    "import": false,
+                    "name": "ctor_0x401218",
+                    "type": "ctor"
+                },
+                "0x401292": {
+                    "demangled_name": "",
+                    "ea": "0x401292",
+                    "import": false,
+                    "name": "meth_0x401292",
+                    "type": "meth"
+                }
+            },
+            "name": "cls_0x401218",
+            "size": 16,
+            "vftables": {}
+        }
+    },
+    "vcalls": {},
+    "version": "2.2.0"
+}

@@ -1,0 +1,312 @@
+{
+    "filemd5": "3847D65876C2FA063959AF01F471F11E",
+    "filename": "ooex9.exe",
+    "structures": {
+        "cls_0x4012fe": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "mbr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 8,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x401319",
+                        "0x401320"
+                    ]
+                },
+                "0x8": {
+                    "base": false,
+                    "name": "mbr_0x8",
+                    "offset": "0x8",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x401343"
+                    ]
+                }
+            },
+            "methods": {
+                "0x4012fe": {
+                    "demangled_name": "",
+                    "ea": "0x4012fe",
+                    "import": false,
+                    "name": "ctor_0x4012fe",
+                    "type": "ctor"
+                }
+            },
+            "name": "cls_0x4012fe",
+            "size": 12,
+            "vftables": {}
+        },
+        "cls_0x403c40": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "vftptr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 8,
+                    "struc": "",
+                    "type": "vftptr",
+                    "usages": [
+                        "0x4012b3",
+                        "0x4012ba",
+                        "0x4013bf"
+                    ]
+                },
+                "0x10": {
+                    "base": false,
+                    "name": "cls_0x4012fe_0x10",
+                    "offset": "0x10",
+                    "parent": false,
+                    "size": 12,
+                    "struc": "cls_0x4012fe",
+                    "type": "struc",
+                    "usages": [
+                        "0x4013df"
+                    ]
+                },
+                "0x1c": {
+                    "base": false,
+                    "name": "mbr_0x1c",
+                    "offset": "0x1c",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x4013e7",
+                        "0x401402"
+                    ]
+                },
+                "0x20": {
+                    "base": false,
+                    "name": "cls_0x403d58_0x20",
+                    "offset": "0x20",
+                    "parent": false,
+                    "size": 12,
+                    "struc": "cls_0x403d58",
+                    "type": "struc",
+                    "usages": [
+                        "0x4013d1"
+                    ]
+                },
+                "0x8": {
+                    "base": false,
+                    "name": "mbr_0x8",
+                    "offset": "0x8",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x4012dd",
+                        "0x4012f8"
+                    ]
+                }
+            },
+            "methods": {
+                "0x401298": {
+                    "demangled_name": "",
+                    "ea": "0x401298",
+                    "import": false,
+                    "name": "meth_0x401298",
+                    "type": "meth"
+                },
+                "0x4012e8": {
+                    "demangled_name": "",
+                    "ea": "0x4012e8",
+                    "import": false,
+                    "name": "virt_meth_0x4012e8",
+                    "type": "meth"
+                },
+                "0x401364": {
+                    "demangled_name": "",
+                    "ea": "0x401364",
+                    "import": false,
+                    "name": "ctor_0x401364",
+                    "type": "ctor"
+                },
+                "0x4013f2": {
+                    "demangled_name": "",
+                    "ea": "0x4013f2",
+                    "import": false,
+                    "name": "virt_meth_0x4013f2",
+                    "type": "meth"
+                }
+            },
+            "name": "cls_0x403c40",
+            "size": 44,
+            "vftables": {
+                "0x403c40": {
+                    "ea": "0x403c40",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "",
+                            "ea": "0x4012e8",
+                            "import": false,
+                            "name": "virt_meth_0x4012e8",
+                            "offset": 0,
+                            "type": "meth"
+                        },
+                        "1": {
+                            "demangled_name": "",
+                            "ea": "0x4013f2",
+                            "import": false,
+                            "name": "virt_meth_0x4013f2",
+                            "offset": 1,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 2,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "cls_0x403c68": {
+            "demangled_name": "",
+            "members": {
+                "0x8": {
+                    "base": false,
+                    "name": "mbr_0x8",
+                    "offset": "0x8",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x40135e"
+                    ]
+                }
+            },
+            "methods": {
+                "0x40134e": {
+                    "demangled_name": "",
+                    "ea": "0x40134e",
+                    "import": false,
+                    "name": "virt_meth_0x40134e",
+                    "type": "meth"
+                }
+            },
+            "name": "cls_0x403c68",
+            "size": 12,
+            "vftables": {
+                "0x403c68": {
+                    "ea": "0x403c68",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "",
+                            "ea": "0x40134e",
+                            "import": false,
+                            "name": "virt_meth_0x40134e",
+                            "offset": 0,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "cls_0x403c88": {
+            "demangled_name": "",
+            "members": {},
+            "methods": {},
+            "name": "cls_0x403c88",
+            "size": 0,
+            "vftables": {
+                "0x403c88": {
+                    "ea": "0x403c88",
+                    "entries": {},
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "cls_0x403d58": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "vftptr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 8,
+                    "struc": "",
+                    "type": "vftptr",
+                    "usages": [
+                        "0x401271"
+                    ]
+                },
+                "0x8": {
+                    "base": false,
+                    "name": "mbr_0x8",
+                    "offset": "0x8",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x401278",
+                        "0x401292"
+                    ]
+                }
+            },
+            "methods": {
+                "0x40125a": {
+                    "demangled_name": "",
+                    "ea": "0x40125a",
+                    "import": false,
+                    "name": "ctor_0x40125a",
+                    "type": "ctor"
+                },
+                "0x401282": {
+                    "demangled_name": "",
+                    "ea": "0x401282",
+                    "import": false,
+                    "name": "virt_meth_0x401282",
+                    "type": "meth"
+                }
+            },
+            "name": "cls_0x403d58",
+            "size": 12,
+            "vftables": {
+                "0x403d58": {
+                    "ea": "0x403d58",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "",
+                            "ea": "0x401282",
+                            "import": false,
+                            "name": "virt_meth_0x401282",
+                            "offset": 0,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        }
+    },
+    "vcalls": {
+        "0x401208": {
+            "targets": [
+                "0x4012e8"
+            ]
+        },
+        "0x401220": {
+            "targets": [
+                "0x40134e"
+            ]
+        }
+    },
+    "version": "2.2.0"
+}
