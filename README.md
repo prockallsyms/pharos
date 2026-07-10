@@ -44,8 +44,10 @@ Compiled Executables"](https://edmcman.github.io/papers/ccs18.pdf) which was pub
 ACM Conference on Computer and Communications Security in 2018. The tool identifies object
 members and methods by tracking object pointers between functions in the program.  A previous
 implementation of this tool was named "Objdigger", but it was renamed to reflect a substantial
-redesign using Prolog rules to recover the object attributes.  The current version of the tool
-only supports analysis of 32-bit x86 executables compiled by Microsoft Visual C++.  For more
+redesign using Prolog rules to recover the object attributes.  The tool supports 32-bit x86
+executables compiled by Microsoft Visual C++, and 64-bit x86-64 Linux ELF executables and
+shared libraries compiled by GCC or Clang (System V ABI, non-RTTI recovery; Itanium RTTI and
+ARM are not yet supported).  For more
 detailed instructons on how to run OOAnalyzer on very large executables, see these
 [notes](share/prolog/oorules/README.md).
 

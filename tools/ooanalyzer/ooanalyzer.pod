@@ -21,9 +21,10 @@ ooanalyzer --rose-version
 =head1 DESCRIPTION
 
 B<OOAnalyzer> recovers object oriented constructs from the executable
-file being analyzed.  OOAnalyzer is currently limited to 32-bit x86
-executables compiled by Microsoft Visual C++.  OOAnalyzer can recover the
-following kinds of information:
+file being analyzed.  OOAnalyzer supports 32-bit x86 Windows PE executables
+compiled by Microsoft Visual C++, and (newer, non-RTTI recovery) 64-bit x86-64
+Linux ELF executables and shared libraries compiled by GCC or Clang (System V
+ABI).  OOAnalyzer can recover the following kinds of information:
 
 =over 4
 
@@ -167,14 +168,19 @@ is a more typical command:
 
 =head1 NOTES
 
-OOAnalyzer is primarily targeted at executables compiled with
-Microsoft Visual Studio.  While it may recover object oriented
-constructs produced by other compilers, it has not been tested
-extensively with other compilers.
+OOAnalyzer is most mature on executables compiled with Microsoft Visual
+Studio, where it has been tested primarily with 32-bit Windows PE
+executables.  64-bit Windows executables may work somewhat, but have not
+been tested extensively.
 
-OOAnalyzer has been tested primarily with 32-bit Windows executables.
-64-bit Windows executables may work somewhat, but have not been tested
-extensively.
+OOAnalyzer also supports 64-bit x86-64 Linux ELF executables and shared
+objects compiled by GCC or Clang (System V ABI).  This support recovers
+classes, members, methods, constructors/destructors, and heap new/delete,
+and is exercised by the C<ooex_gcc_x64>/C<ooex_clang_x64> regression tests.
+It is limited to B<non-RTTI> recovery: the Itanium C++ ABI RTTI and vtable
+layout are not yet parsed, so recovered class B<names> and RTTI-derived
+B<inheritance> are not available on ELF the way they are for MSVC.  ARM and
+other non-x86 architectures are not supported.
 
 OOAnalyzer is not designed to be re-run using an existing set of fact
 files as an input.  This can be achieved by using the L<ooprolog(1)>
