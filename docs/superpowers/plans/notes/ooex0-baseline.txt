@@ -1,0 +1,31 @@
+Phase 0 baseline — unmodified OOAnalyzer on x86-64 ELF (ooex0), 2026-07-10
+Toolchain: g++ 13.3.0 (Ubuntu), flags -m64 -O0 -g -fno-omit-frame-pointer -no-pie -std=c++17
+Fixture: tests/ooex_gcc_x64/Debug/ooex0.exe  (ELF 64-bit LSB executable, x86-64, SYSV, dynamically linked)
+
+=== Default options (no flags): BLOCKED ===
+OPTI[INFO ]: Analyzing executable: /tmp/ooex0
+OOAN[WARN ]: Support for ELF executables is *very* experimental!
+OPTI[WARN ]: Non 32-bit Windows PE support is still highly experimental for this tool!
+OOAN[FATAL]: Please specify --allow-64bit to allow the analysis of 64-bit executables.
+rc=1, no facts produced.
+  -> Phase 1 target: this fatal gate.
+
+=== With --allow-64bit: RUNS (partially) ===
+OPTI[INFO ]: Detected ABI: SYSV_64                         <- ABI detection already correct
+APID[WARN ]: API database has no data for DLL: ELF
+OOAN[WARN ]: No stack delta information for: ELF:rand
+FSEM[ERROR]: Function 0x004010B0 has no out edges.
+OOAN[ERROR]: No new() methods were found.  Heap objects may not be detected.   <- Phase 4
+OOAN[ERROR]: No delete() methods were found.  Object analysis may be impaired. <- Phase 4
+OPTI[INFO ]: OOAnalyzer analysis complete, found: 1 classes, 3 methods, 0 virtual calls, and 6 usage instructions.
+rc=0.
+
+Fact histogram (facts produced today):
+  24 callingConvention   22 funcReturn   12 callTarget   6 methodMemberAccess
+   6 funcParameter        5 callReturn     3 callParameter  2 thisPtrDefinition
+   1 thisPtrAllocation    1 returnsSelf    1 noCallsBefore   1 noCallsAfter   1 fileInfo
+
+Read: the SysV_64 this-pointer dataflow already produces thisPtr* facts; the gaps are
+(1) the fatal 64-bit gate, (2) no new()/delete() detection for glibc/libstdc++. No RTTI
+facts (MSVC-only; deferred to sub-project #2). Non-RTTI recovery is viable once the gate
+is removed and new/delete are recognized.
