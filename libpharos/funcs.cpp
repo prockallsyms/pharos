@@ -385,11 +385,27 @@ void FunctionDescriptor::update_target_address() {
   // Now that we've found the entry point block we can get on with deciding whether we're a
   // thunk or not.  Begin by obtaining the statement (instruction) list.
   SgAsmStatementPtrList& insns = bblock->get_statementList();
-  // We're a thunk only if there's a single instruction in the block.
-  if (insns.size() != 1) return;
+  // We're a thunk only if there's a single jump instruction in the block.  With
+  // x86-64 CET (-fcf-protection, default on modern GCC/Clang), PLT/thunk stubs are
+  // prefixed by an endbr64 landing pad (bytes f3 0f 1e fa, which ROSE decodes as a
+  // "nop"), making the stub a two-instruction block.  Skip a leading endbr64 so
+  // these "endbr64; jmp *[rip+X]" stubs are still recognized as thunks.
+  size_t ti = 0;
+  if (insns.size() == 2) {
+    SgAsmX86Instruction* lead = isSgAsmX86Instruction(insns[0]);
+    if (lead) {
+      auto const & rb = lead->get_rawBytes();
+      if (rb.size() == 4 &&
+          (unsigned char)rb[0] == 0xf3 && (unsigned char)rb[1] == 0x0f &&
+          (unsigned char)rb[2] == 0x1e && (unsigned char)rb[3] == 0xfa) {
+        ti = 1;
+      }
+    }
+  }
+  if (insns.size() - ti != 1) return;
 
   // Get that instruction, and presume that it's an x86 instruction. :-(
-  SgAsmX86Instruction* insn = isSgAsmX86Instruction(insns[0]);
+  SgAsmX86Instruction* insn = isSgAsmX86Instruction(insns[ti]);
   // There must be an instruction, and it must be a jump.
   if (insn == NULL) return;
   if (insn->get_kind() != x86_jmp && insn->get_kind() != x86_farjmp) return;
