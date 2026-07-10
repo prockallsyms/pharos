@@ -1647,9 +1647,12 @@ likelyDeletingDestructor(DeletingDestructor, RealDestructor) :-
 
     (thisParamFuncParameter(DeletingDestructor, ThisPtr);
     (
-        % invalid hack
+        % invalid hack -- the convention could not be determined; fall back to the
+        % ABI's this-pointer parameter (ecx on MSVC_32, rcx on MSVC_64, rdi on SYSV_64,
+        % first stack arg on SYSV_32) instead of assuming ecx.
         callingConvention(DeletingDestructor, 'invalid'),
-        funcParameter(DeletingDestructor, ecx, ThisPtr)
+        genericThisPtrABIParam(Param),
+        funcParameter(DeletingDestructor, Param, ThisPtr)
     )),
 
 

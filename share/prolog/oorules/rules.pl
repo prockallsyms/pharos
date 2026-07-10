@@ -142,9 +142,10 @@ reasonMethod_N(Func) :-
 reasonMethod_O(Method) :-
     % There's a method that we know is an OO method.
     factMethod(Proven),
-    % We already know that Proven is a this call method...
-    callingConvention(Proven, '__thiscall'),
-    funcParameter(Proven, ecx, ThisPtr),
+    % We already know that Proven is an OO this-call method (any ABI: __thiscall/
+    % __x64call/__sysv32call/__sysv64call); get its incoming this-pointer.
+    explicitThisCallConvention(Proven),
+    thisParamFuncParameter(Proven, ThisPtr),
     % The ThisPtr is passed to another method in a call
     callParameter(Insn, Proven, 0, ThisPtr),
     % That Method is us.
@@ -523,11 +524,11 @@ reasonNOTRealDestructor_G(Method) :-
 reasonDestructorParams(Method, MaxParams, Params) :-
     % There is a method
     possibleMethod(Method),
-    % We require thiscall.  This is not so much because the rule is restricted to thiscall, but
-    % requiring excludes some really nasty corner cases when it comes to parameter detection.
-    % Good examples include 0x404714 (EHProlog) and 0x404c6e (tail call save/restore) in
-    % vs2010/Lite/ooex7.
-    callingConvention(Method, '__thiscall'),
+    % We require an explicit this-call convention (any ABI).  This is not so much because the
+    % rule is restricted to this-call, but requiring it excludes some really nasty corner cases
+    % when it comes to parameter detection.  Good examples include 0x404714 (EHProlog) and
+    % 0x404c6e (tail call save/restore) in vs2010/Lite/ooex7.
+    explicitThisCallConvention(Method),
 
     % Get params
     setof(Param, Hash^funcParameter(Method, Param, Hash), Params),
