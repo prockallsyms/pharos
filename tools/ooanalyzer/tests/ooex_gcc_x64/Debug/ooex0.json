@@ -1,0 +1,78 @@
+{
+    "filemd5": "D1AA1BFBEC4594D3FBC2A4A1A76D0D23",
+    "filename": "ooex0.exe",
+    "structures": {
+        "cls_0x40127a": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "mbr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x40129c",
+                        "0x4012d4"
+                    ]
+                },
+                "0x4": {
+                    "base": false,
+                    "name": "mbr_0x4",
+                    "offset": "0x4",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x40128a",
+                        "0x401295",
+                        "0x4012da"
+                    ]
+                },
+                "0x8": {
+                    "base": false,
+                    "name": "mbr_0x8",
+                    "offset": "0x8",
+                    "parent": false,
+                    "size": 2,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x4012a2"
+                    ]
+                }
+            },
+            "methods": {
+                "0x40127a": {
+                    "demangled_name": "",
+                    "ea": "0x40127a",
+                    "import": false,
+                    "name": "ctor_0x40127a",
+                    "type": "ctor"
+                },
+                "0x4012ac": {
+                    "demangled_name": "",
+                    "ea": "0x4012ac",
+                    "import": false,
+                    "name": "meth_0x4012ac",
+                    "type": "meth"
+                },
+                "0x4012c4": {
+                    "demangled_name": "",
+                    "ea": "0x4012c4",
+                    "import": false,
+                    "name": "meth_0x4012c4",
+                    "type": "meth"
+                }
+            },
+            "name": "cls_0x40127a",
+            "size": 10,
+            "vftables": {}
+        }
+    },
+    "vcalls": {},
+    "version": "2.2.0"
+}
