@@ -173,14 +173,18 @@ Studio, where it has been tested primarily with 32-bit Windows PE
 executables.  64-bit Windows executables may work somewhat, but have not
 been tested extensively.
 
-OOAnalyzer also supports 64-bit x86-64 Linux ELF executables and shared
-objects compiled by GCC or Clang (System V ABI).  This support recovers
-classes, members, methods, constructors/destructors, and heap new/delete,
-and is exercised by the C<ooex_gcc_x64>/C<ooex_clang_x64> regression tests.
-It is limited to B<non-RTTI> recovery: the Itanium C++ ABI RTTI and vtable
-layout are not yet parsed, so recovered class B<names> and RTTI-derived
-B<inheritance> are not available on ELF the way they are for MSVC.  ARM and
-other non-x86 architectures are not supported.
+OOAnalyzer also supports 64-bit x86-64 and 32-bit i386 Linux ELF executables
+and shared objects compiled by GCC or Clang (System V ABI).  This support
+recovers classes, members, methods, constructors/destructors, and heap
+new/delete, and is exercised by the C<ooex_gcc_x64>, C<ooex_clang_x64>, and
+C<ooex_gcc_x86> regression tests.  It is limited to B<non-RTTI> recovery: the
+Itanium C++ ABI RTTI and vtable layout are not yet parsed, so recovered class
+B<names> and RTTI-derived B<inheritance> are not available on ELF the way they
+are for MSVC.  32-bit i386 recovery is somewhat less precise than x86-64: the
+System V i386 ABI passes the this-pointer on the stack (rather than in a
+register), which makes cross-method object-identity tracking harder and can
+over-segment related objects into separate classes.  ARM and other non-x86
+architectures are not supported.
 
 OOAnalyzer is not designed to be re-run using an existing set of fact
 files as an input.  This can be achieved by using the L<ooprolog(1)>
