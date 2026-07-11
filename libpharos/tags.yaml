@@ -118,6 +118,19 @@ names:
   # _ZnamSt11align_val_tRKSt9nothrow_t
   "_ZnamSt11align_val_tRKSt9nothrow_t": new,
 
+  # 32-bit ILP32 (i386): size_t is unsigned int, mangled 'j' instead of 'm'.
+  # _Znwj: operator new(unsigned int)
+  "_Znwj": new,
+  # _Znaj: operator new[](unsigned int)
+  "_Znaj": new,
+  "_ZnwjRKSt9nothrow_t": new,
+  "_ZnwjSt11align_val_t": new,
+  "_ZnwjPv": new,
+  "_ZnwjSt11align_val_tRKSt9nothrow_t": new,
+  "_ZnajRKSt9nothrow_t": new,
+  "_ZnajSt11align_val_t": new,
+  "_ZnajSt11align_val_tRKSt9nothrow_t": new,
+
   # ============================================================================
   # delete methods by name
   # ============================================================================
@@ -226,6 +239,15 @@ names:
   "_ZdaPvSt11align_val_t": delete,
   # _ZdaPvmSt11align_val_t: operator delete[](void*, unsigned long, std::align_val_t)
   "_ZdaPvmSt11align_val_t": delete,
+  # 32-bit ILP32 (i386) sized-deallocation variants ('j' = unsigned int):
+  # _ZdlPvj: operator delete(void*, unsigned int)
+  "_ZdlPvj": delete,
+  # _ZdaPvj: operator delete[](void*, unsigned int)
+  "_ZdaPvj": delete,
+  # _ZdlPvjSt11align_val_t: operator delete(void*, unsigned int, std::align_val_t)
+  "_ZdlPvjSt11align_val_t": delete,
+  # _ZdaPvjSt11align_val_t: operator delete[](void*, unsigned int, std::align_val_t)
+  "_ZdaPvjSt11align_val_t": delete,
 
   # ============================================================================
   # PIC thunks by name (__i686.get_pc_thunk.REG and __x86.get_pc_thunk.REG)
