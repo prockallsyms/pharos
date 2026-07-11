@@ -163,6 +163,14 @@ reasonRTTIInformation(VFTableAddress, Pointer, RTTIName) :-
     VFTableAddress is Pointer + PtrSize,
     factVFTable(VFTableAddress).
 
+% Itanium C++ ABI (ELF/System V): the class name comes from the type_info object reached via
+% the vftable's typeinfo pointer (demangled on the C++ side).  This lets finalVFTable carry
+% real class names (Shape, Circle, ...) on ELF, exactly as the MSVC clause above does for PE.
+reasonRTTIInformation(VFTableAddress, TypeInfo, RTTIName) :-
+    itaniumVFTableTypeInfo(VFTableAddress, TypeInfo),
+    itaniumRTTI(TypeInfo, RTTIName),
+    factVFTable(VFTableAddress).
+
 % ============================================================================================
 % Validation
 % ============================================================================================

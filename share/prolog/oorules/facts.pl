@@ -115,6 +115,18 @@ initialFact(rTTIClassHierarchyDescriptor/3).
 %
 initialFact(rTTIBaseClassDescriptor/8).
 
+% Itanium C++ ABI (GCC/Clang, ELF/System V) RTTI facts.
+% itaniumRTTI(TypeInfoAddress, DemangledClassName)
+%   A C++ type_info object at TypeInfoAddress for the named class (already demangled).
+% itaniumRTTIBase(TypeInfoAddress, BaseTypeInfoAddress, Offset, Virtual, Public)
+%   TypeInfoAddress's class derives from BaseTypeInfoAddress's class at Offset; Virtual and
+%   Public are 1/0 flags from the Itanium __base_class_type_info offset_flags.
+% itaniumVFTableTypeInfo(VFTableAddress, TypeInfoAddress)
+%   The vftable at VFTableAddress carries the RTTI pointer to TypeInfoAddress.
+initialFact(itaniumRTTI/2).
+initialFact(itaniumRTTIBase/5).
+initialFact(itaniumVFTableTypeInfo/2).
+
 % thisPtrAllocation(Insn, Function, ThisPtr, Type, Size).
 %
 % Instruction Insn in Function allocates Size bytes of memory of Type and assigns it to the
