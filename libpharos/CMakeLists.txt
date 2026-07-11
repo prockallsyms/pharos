@@ -14,6 +14,7 @@ set(PHAROS_SOURCES
   defuse.cpp
   demangle.cpp
   demangle_json.cpp
+  itanium_demangle.cpp
   descriptors.cpp
   funcs.cpp
   globals.cpp

@@ -210,6 +210,10 @@ class OOSolver {
   void add_vftable_facts(const OOAnalyzer& ooa);
   void add_rtti_facts(const VirtualFunctionTable* vft);
   void add_rtti_chd_facts(const rose_addr_t addr);
+  // Itanium C++ ABI (ELF/System V) RTTI: emit class-name and inheritance facts by
+  // parsing type_info objects reached from a vftable's typeinfo pointer.
+  void add_itanium_rtti_facts(const OOAnalyzer& ooa, const VirtualFunctionTable* vft);
+  void emit_itanium_typeinfo(const OOAnalyzer& ooa, rose_addr_t ti);
   void add_usage_facts(const OOAnalyzer& ooa);
   void add_call_facts(const OOAnalyzer& ooa);
   void add_thisptroffset_facts();

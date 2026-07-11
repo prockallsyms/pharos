@@ -244,6 +244,11 @@ class DemangledType {
 // Main entry point to demangler
 DemangledTypePtr visual_studio_demangle(const std::string & mangled, bool debug = false);
 
+// Demangle an Itanium C++ ABI (GCC/Clang) name using libstdc++'s abi::__cxa_demangle.
+// Accepts a bare type_info name (e.g. "8Triangle") or a full "_Z..." symbol and returns
+// the human-readable name (e.g. "Triangle", "foo::bar"); returns the input on failure.
+std::string itanium_demangle(std::string const & mangled);
+
 } // namespace demangle
 
 

@@ -378,6 +378,13 @@ OOSolver::add_vftable_facts(const OOAnalyzer& ooa)
     if (vft->rtti) {
       add_rtti_facts(vft.get());
     }
+
+    // Itanium C++ ABI (ELF/System V) RTTI: the MSVC COL path above finds nothing on ELF;
+    // parse the Itanium type_info reached from this vftable's typeinfo slot instead.
+    auto abi = ooa.ds.get_abi();
+    if (abi == DescriptorSet::ABI::SYSV_32 || abi == DescriptorSet::ABI::SYSV_64) {
+      add_itanium_rtti_facts(ooa, vft.get());
+    }
   }
 
   const VBTableAddrMap& vbtables = ooa.get_vbtables();
@@ -393,6 +400,75 @@ OOSolver::add_vftable_facts(const OOAnalyzer& ooa)
 
       session->add_fact("initialMemory", eaddr, value);
     }
+  }
+}
+
+void
+OOSolver::add_itanium_rtti_facts(const OOAnalyzer& ooa, const VirtualFunctionTable* vft)
+{
+  size_t ab = ooa.ds.get_arch_bytes();
+  // The typeinfo pointer sits one slot before the vftable (vft->addr points at vfunc0;
+  // vft->addr - ab is the typeinfo* slot, same slot the MSVC COL uses).
+  rose_addr_t ti_slot = vft->addr - ab;
+  try {
+    rose_addr_t ti = ooa.ds.memory.read_address(ti_slot);
+    if (ti == 0 || !ooa.ds.memory.is_mapped(ti)) return;
+    session->add_fact("itaniumVFTableTypeInfo", vft->addr, ti);
+    emit_itanium_typeinfo(ooa, ti);
+  } catch (...) {
+    GDEBUG << "No Itanium RTTI for vftable at " << addr_str(vft->addr) << LEND;
+  }
+}
+
+// Parse one Itanium type_info object at `ti`, emit its class name + base-class edges,
+// and recurse into its bases.  Deduplicated via `visited`.
+void
+OOSolver::emit_itanium_typeinfo(const OOAnalyzer& ooa, rose_addr_t ti)
+{
+  if (ti == 0 || !ooa.ds.memory.is_mapped(ti)) return;
+  if (visited.find(ti) != visited.end()) return;
+  visited.insert(ti);
+
+  size_t ab = ooa.ds.get_arch_bytes();
+  try {
+    // {vptr, __name} prefix is common to __class/__si/__vmi type_info.
+    rose_addr_t name_ptr = ooa.ds.memory.read_address(ti + ab);
+    std::string clsname;
+    if (name_ptr != 0 && ooa.ds.memory.is_mapped(name_ptr)) {
+      std::string raw = ooa.ds.memory.read_string(name_ptr, Bytes(256));
+      auto nul = raw.find('\0');
+      if (nul != std::string::npos) raw = raw.substr(0, nul);
+      clsname = demangle::itanium_demangle(raw);
+    }
+    session->add_fact("itaniumRTTI", ti, clsname);
+
+    auto kind = ooa.ds.itanium_rtti_kind(ti);
+    if (kind == DescriptorSet::ItaniumRttiKind::SI) {
+      // __si_class_type_info: single public non-virtual base at offset 0.
+      rose_addr_t base = ooa.ds.memory.read_address(ti + 2 * ab);
+      session->add_fact("itaniumRTTIBase", ti, base, 0, 0, 1);
+      emit_itanium_typeinfo(ooa, base);
+    }
+    else if (kind == DescriptorSet::ItaniumRttiKind::VMI) {
+      // __vmi_class_type_info: {__flags(u32), __base_count(u32), __base_info[]}, each
+      // __base_info = {__class_type_info* base, long offset_flags}.
+      uint32_t count = (uint32_t) ooa.ds.memory.read_address(ti + 2 * ab + 4, Bytes(4));
+      rose_addr_t arr = ti + 2 * ab + 8;
+      for (uint32_t i = 0; i < count && i < 64; ++i) {
+        rose_addr_t entry = arr + i * (2 * ab);
+        rose_addr_t base = ooa.ds.memory.read_address(entry);
+        rose_addr_t rawof = ooa.ds.memory.read_address(entry + ab);
+        int64_t sof = (ab == 4) ? (int64_t)(int32_t)rawof : (int64_t)rawof;
+        int64_t offset = sof >> 8;                 // arithmetic shift: offset_flags = offset<<8 | flags
+        int is_virtual = (rawof & 0x1) ? 1 : 0;
+        int is_public  = (rawof & 0x2) ? 1 : 0;
+        session->add_fact("itaniumRTTIBase", ti, base, offset, is_virtual, is_public);
+        emit_itanium_typeinfo(ooa, base);
+      }
+    }
+    // CLASS (no bases) / NONE: nothing further.
+  } catch (...) {
+    GDEBUG << "Itanium RTTI parse failed at " << addr_str(ti) << LEND;
   }
 }
 
@@ -891,6 +967,9 @@ OOSolver::dump_facts_private()
   exported += session->print_predicate(facts_file, "rTTITypeDescriptor", 4);
   exported += session->print_predicate(facts_file, "rTTIClassHierarchyDescriptor", 3);
   exported += session->print_predicate(facts_file, "rTTIBaseClassDescriptor", 8);
+  exported += session->print_predicate(facts_file, "itaniumRTTI", 2);
+  exported += session->print_predicate(facts_file, "itaniumRTTIBase", 5);
+  exported += session->print_predicate(facts_file, "itaniumVFTableTypeInfo", 2);
   exported += session->print_predicate(facts_file, "thisPtrAllocation", 5);
   exported += session->print_predicate(facts_file, "possibleVirtualFunctionCall", 5);
   exported += session->print_predicate(facts_file, "thisPtrDefinition", 4);

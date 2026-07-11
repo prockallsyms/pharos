@@ -259,6 +259,15 @@ class DescriptorSet
 
   // Return the detected ABI.
   ABI get_abi() const { return abi_; }
+
+  // Itanium C++ ABI RTTI: the kind of a type_info object, identified by the libstdc++
+  // __cxxabiv1 vtable its vptr relocates to.  Populated from ELF relocations during init().
+  enum class ItaniumRttiKind { NONE, CLASS, SI, VMI };
+  std::map<rose_addr_t, ItaniumRttiKind> itanium_rtti_kinds_;
+  ItaniumRttiKind itanium_rtti_kind(rose_addr_t addr) const {
+    auto it = itanium_rtti_kinds_.find(addr);
+    return (it == itanium_rtti_kinds_.end()) ? ItaniumRttiKind::NONE : it->second;
+  }
   // Return the register that holds the this-pointer, or boost::none for ABIs that pass
   // the this-pointer on the stack (SYSV_32).
   boost::optional<RegisterDescriptor> get_this_ptr_reg() const;

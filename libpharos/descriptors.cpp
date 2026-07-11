@@ -216,22 +216,36 @@ void DescriptorSet::init()
               symbolSection ? symbolSection->get_symbols() : NULL)
           {
             for (SgAsmElfRelocEntry *rel : relocSection->get_entries()->get_entries()) {
+              rose_addr_t raddr = rel->get_r_offset();
+              // Resolve the relocation's symbol name once (used for both imports and the
+              // Itanium RTTI kind map below).
+              std::string name;
+              unsigned long symbolIdx = rel->get_sym();
+              if (symbolIdx < symbols->get_symbols().size()) {
+                SgAsmElfSymbol *symbol = symbols->get_symbols()[symbolIdx];
+                name = symbol->get_name()->get_string();
+              }
               if (rel->get_type() == SgAsmElfRelocEntry::R_X86_64_JUMP_SLOT ||
                   rel->get_type() == SgAsmElfRelocEntry::R_386_JMP_SLOT) {
-                rose_addr_t raddr = rel->get_r_offset();
-                // ELF files don't say explicltly which files contain which symbols.  They're
-                std::string dll("ELF");
-                // Start with a NULL name.  The import descriptor constructor will change it to
-                // '*INVALID*' if we're unable to find the symbol.
-                std::string name;
-                // But if there's a name in the ELF (and there should be) use it.
-                unsigned long symbolIdx = rel->get_sym();
-                if (symbolIdx < symbols->get_symbols().size()) {
-                  SgAsmElfSymbol *symbol = symbols->get_symbols()[symbolIdx];
-                  name = symbol->get_name()->get_string();
-                }
-                add_import(raddr, dll, name);
+                // ELF files don't say explicitly which files contain which symbols, so label
+                // the synthetic import DLL "ELF".  The import descriptor constructor sets the
+                // name to '*INVALID*' if we couldn't find the symbol.
+                add_import(raddr, std::string("ELF"), name);
                 //OINFO << "Added ELF 'import':" << addr_str(raddr) << " " << name << LEND;
+              }
+              // Itanium C++ ABI RTTI: a type_info object's vptr (its first word, at r_offset)
+              // relocates to one of libstdc++'s __cxxabiv1 type_info-kind vtables.  The symbol
+              // name tells us which kind of type_info this is.
+              if (name.find("__cxxabiv1") != std::string::npos) {
+                DescriptorSet::ItaniumRttiKind kind = DescriptorSet::ItaniumRttiKind::NONE;
+                if (name.find("17__class_type_info") != std::string::npos)
+                  kind = DescriptorSet::ItaniumRttiKind::CLASS;
+                else if (name.find("20__si_class_type_info") != std::string::npos)
+                  kind = DescriptorSet::ItaniumRttiKind::SI;
+                else if (name.find("21__vmi_class_type_info") != std::string::npos)
+                  kind = DescriptorSet::ItaniumRttiKind::VMI;
+                if (kind != DescriptorSet::ItaniumRttiKind::NONE)
+                  itanium_rtti_kinds_[raddr] = kind;
               }
             }
           }
