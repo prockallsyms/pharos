@@ -195,6 +195,15 @@ register), which makes cross-method object-identity tracking harder and can
 over-segment related objects into separate classes.  ARM and other non-x86
 architectures are not supported.
 
+On ELF, PIE executables and stripped binaries are supported (class names, which
+come from RTTI in read-only data, survive stripping).  Two field caveats:
+recovery of B<polymorphic> classes from ELF B<shared objects> (C<.so>) is
+currently limited because position-independent vtable installations are not yet
+detected (non-virtual classes and C<new>/C<delete> still work; PIE executables
+are unaffected); and large binaries need the tuning described for large
+executables above (C<--no-semantics>, C<--threads>, C<--per-function-timeout>)
+to complete in reasonable time and memory.
+
 OOAnalyzer is not designed to be re-run using an existing set of fact
 files as an input.  This can be achieved by using the L<ooprolog(1)>
 program.
