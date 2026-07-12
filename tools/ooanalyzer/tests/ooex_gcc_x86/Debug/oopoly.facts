@@ -145,6 +145,16 @@ insnCallsDelete(0x8049283, 0x80491a6, invalid).
 insnCallsNew(0x80491d4, 0x80491a6, sv_7617979604896086847).
 insnCallsNew(0x80491f8, 0x80491a6, sv_1639402623347812815).
 insnCallsNew(0x804921c, 0x80491a6, sv_2973758119774178714).
+itaniumRTTI(0x804becc, 'Triangle').
+itaniumRTTI(0x804bed8, 'Circle').
+itaniumRTTI(0x804bee4, 'Rectangle').
+itaniumRTTI(0x804bef0, 'Shape').
+itaniumRTTIBase(0x804becc, 0x804bef0, 0, 0, 0x1).
+itaniumRTTIBase(0x804bed8, 0x804bef0, 0, 0, 0x1).
+itaniumRTTIBase(0x804bee4, 0x804bef0, 0, 0, 0x1).
+itaniumVFTableTypeInfo(0x804bea4, 0x804becc).
+itaniumVFTableTypeInfo(0x804beb0, 0x804bed8).
+itaniumVFTableTypeInfo(0x804bebc, 0x804bee4).
 methodMemberAccess(0x8049398, 0x8049382, 0, 0x4).
 methodMemberAccess(0x80493c8, 0x804939e, 0, 0x4).
 methodMemberAccess(0x80493fa, 0x80493d0, 0, 0x4).

@@ -113,6 +113,22 @@ initialMemory(0x403d48, 0x40126c).
 initialMemory(0x403d50, 0x401286).
 initialMemory(0x403d68, 0x4011ee).
 initialMemory(0x403d70, 0x401208).
+itaniumRTTI(0x403d78, 'DAInner2').
+itaniumRTTI(0x403d90, 'DAInner1').
+itaniumRTTI(0x403da8, 'DInner2').
+itaniumRTTI(0x403dc0, 'DInner1').
+itaniumRTTI(0x403dd8, 'Inner2').
+itaniumRTTI(0x403de8, 'Inner1').
+itaniumRTTIBase(0x403d78, 0x403da8, 0, 0, 0x1).
+itaniumRTTIBase(0x403d90, 0x403dc0, 0, 0, 0x1).
+itaniumRTTIBase(0x403da8, 0x403dd8, 0, 0, 0x1).
+itaniumRTTIBase(0x403dc0, 0x403de8, 0, 0, 0x1).
+itaniumVFTableTypeInfo(0x403cc8, 0x403d78).
+itaniumVFTableTypeInfo(0x403ce8, 0x403d90).
+itaniumVFTableTypeInfo(0x403d08, 0x403da8).
+itaniumVFTableTypeInfo(0x403d28, 0x403dc0).
+itaniumVFTableTypeInfo(0x403d48, 0x403dd8).
+itaniumVFTableTypeInfo(0x403d68, 0x403de8).
 methodMemberAccess(0x4011c7, 0x4011b0, 0, 0x8).
 methodMemberAccess(0x4011ce, 0x4011b0, 0x8, 0x4).
 methodMemberAccess(0x4011d9, 0x4011b0, 0xc, 0x4).

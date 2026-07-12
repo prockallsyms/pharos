@@ -19,9 +19,9 @@ finalMethodProperty(0x40132e, virtual, certain).
 finalMethodProperty(0x40138a, constructor, certain).
 finalMethodProperty(0x4013b8, constructor, certain).
 finalMethodProperty(0x4013e6, constructor, certain).
-finalVFTable(0x403d48, 0x8, 0x8, 0, '').
-finalVFTable(0x403d60, 0x8, 0x8, 0, '').
-finalVFTable(0x403d78, 0x8, 0x8, 0, '').
+finalVFTable(0x403d48, 0x8, 0x8, 0x403d98, 'Triangle').
+finalVFTable(0x403d60, 0x8, 0x8, 0x403db0, 'Circle').
+finalVFTable(0x403d78, 0x8, 0x8, 0x403dc8, 'Rectangle').
 finalVFTableEntry(0x403d48, 0, 0x40132e).
 finalVFTableEntry(0x403d60, 0, 0x4012f0).
 finalVFTableEntry(0x403d78, 0, 0x4012b2).

@@ -133,6 +133,15 @@ initialMemory(0x804bec4, 0x8049254).
 initialMemory(0x804bec8, 0x8049284).
 insnCallsDelete(0x8049200, 0x8049186, invalid).
 insnCallsNew(0x80491a9, 0x8049186, sv_612524798524045130).
+itaniumRTTI(0x804bed0, 'Derived').
+itaniumRTTI(0x804bef0, 'Base2').
+itaniumRTTI(0x804bef8, 'Base').
+itaniumRTTIBase(0x804bed0, 0x804bef0, 0x10, 0, 0x1).
+itaniumRTTIBase(0x804bed0, 0x804bef8, 0, 0, 0x1).
+itaniumVFTableTypeInfo(0x804be84, 0x804bed0).
+itaniumVFTableTypeInfo(0x804be9c, 0x804bed0).
+itaniumVFTableTypeInfo(0x804beb0, 0x804bef0).
+itaniumVFTableTypeInfo(0x804bec4, 0x804bef8).
 methodMemberAccess(0x8049234, 0x804921e, 0, 0x4).
 methodMemberAccess(0x8049239, 0x804921e, 0x4, 0x4).
 methodMemberAccess(0x8049243, 0x804921e, 0x8, 0x1).

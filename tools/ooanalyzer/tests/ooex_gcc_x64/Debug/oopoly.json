@@ -2,88 +2,7 @@
     "filemd5": "CE3030870140B90986CD896668FA7A06",
     "filename": "oopoly.exe",
     "structures": {
-        "cls_0x40136c": {
-            "demangled_name": "",
-            "members": {
-                "0x0": {
-                    "base": false,
-                    "name": "mbr_0x0",
-                    "offset": "0x0",
-                    "parent": false,
-                    "size": 8,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x401383"
-                    ]
-                }
-            },
-            "methods": {
-                "0x40136c": {
-                    "demangled_name": "",
-                    "ea": "0x40136c",
-                    "import": false,
-                    "name": "meth_0x40136c",
-                    "type": "meth"
-                }
-            },
-            "name": "cls_0x40136c",
-            "size": 8,
-            "vftables": {}
-        },
-        "cls_0x403d48": {
-            "demangled_name": "",
-            "members": {
-                "0x0": {
-                    "base": false,
-                    "name": "vftptr_0x0",
-                    "offset": "0x0",
-                    "parent": false,
-                    "size": 8,
-                    "struc": "",
-                    "type": "vftptr",
-                    "usages": [
-                        "0x40140d"
-                    ]
-                }
-            },
-            "methods": {
-                "0x40132e": {
-                    "demangled_name": "",
-                    "ea": "0x40132e",
-                    "import": false,
-                    "name": "virt_meth_0x40132e",
-                    "type": "meth"
-                },
-                "0x4013e6": {
-                    "demangled_name": "",
-                    "ea": "0x4013e6",
-                    "import": false,
-                    "name": "ctor_0x4013e6",
-                    "type": "ctor"
-                }
-            },
-            "name": "cls_0x403d48",
-            "size": 8,
-            "vftables": {
-                "0x403d48": {
-                    "ea": "0x403d48",
-                    "entries": {
-                        "0": {
-                            "demangled_name": "",
-                            "ea": "0x40132e",
-                            "import": false,
-                            "name": "virt_meth_0x40132e",
-                            "offset": 0,
-                            "type": "meth"
-                        }
-                    },
-                    "length": 1,
-                    "vftptr": "0x0"
-                }
-            }
-        },
-        "cls_0x403d60": {
+        "Circle": {
             "demangled_name": "",
             "members": {
                 "0x0": {
@@ -115,7 +34,7 @@
                     "type": "ctor"
                 }
             },
-            "name": "cls_0x403d60",
+            "name": "Circle",
             "size": 8,
             "vftables": {
                 "0x403d60": {
@@ -135,7 +54,7 @@
                 }
             }
         },
-        "cls_0x403d78": {
+        "Rectangle": {
             "demangled_name": "",
             "members": {
                 "0x0": {
@@ -167,7 +86,7 @@
                     "type": "ctor"
                 }
             },
-            "name": "cls_0x403d78",
+            "name": "Rectangle",
             "size": 8,
             "vftables": {
                 "0x403d78": {
@@ -186,6 +105,87 @@
                     "vftptr": "0x0"
                 }
             }
+        },
+        "Triangle": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "vftptr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 8,
+                    "struc": "",
+                    "type": "vftptr",
+                    "usages": [
+                        "0x40140d"
+                    ]
+                }
+            },
+            "methods": {
+                "0x40132e": {
+                    "demangled_name": "",
+                    "ea": "0x40132e",
+                    "import": false,
+                    "name": "virt_meth_0x40132e",
+                    "type": "meth"
+                },
+                "0x4013e6": {
+                    "demangled_name": "",
+                    "ea": "0x4013e6",
+                    "import": false,
+                    "name": "ctor_0x4013e6",
+                    "type": "ctor"
+                }
+            },
+            "name": "Triangle",
+            "size": 8,
+            "vftables": {
+                "0x403d48": {
+                    "ea": "0x403d48",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "",
+                            "ea": "0x40132e",
+                            "import": false,
+                            "name": "virt_meth_0x40132e",
+                            "offset": 0,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "cls_0x40136c": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "mbr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 8,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x401383"
+                    ]
+                }
+            },
+            "methods": {
+                "0x40136c": {
+                    "demangled_name": "",
+                    "ea": "0x40136c",
+                    "import": false,
+                    "name": "meth_0x40136c",
+                    "type": "meth"
+                }
+            },
+            "name": "cls_0x40136c",
+            "size": 8,
+            "vftables": {}
         }
     },
     "vcalls": {},

@@ -20,8 +20,8 @@ finalMethodProperty(0x401212, virtual, certain).
 finalMethodProperty(0x40124a, virtual, certain).
 finalMethodProperty(0x40127e, constructor, certain).
 finalMethodProperty(0x40130a, virtual, certain).
-finalVFTable(0x403d90, 0x18, 0x18, 0, '').
-finalVFTable(0x403db8, 0x10, 0x10, 0, '').
+finalVFTable(0x403d90, 0x18, 0x18, 0x403dd0, 'Derived').
+finalVFTable(0x403db8, 0x10, 0x10, 0x403de8, 'Base').
 finalVFTableEntry(0x403d90, 0, 0x401212).
 finalVFTableEntry(0x403d90, 0x10, 0x40130a).
 finalVFTableEntry(0x403d90, 0x8, 0x40124a).

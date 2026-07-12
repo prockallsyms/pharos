@@ -2,49 +2,7 @@
     "filemd5": "3847D65876C2FA063959AF01F471F11E",
     "filename": "ooex9.exe",
     "structures": {
-        "cls_0x4012fe": {
-            "demangled_name": "",
-            "members": {
-                "0x0": {
-                    "base": false,
-                    "name": "mbr_0x0",
-                    "offset": "0x0",
-                    "parent": false,
-                    "size": 8,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x401319",
-                        "0x401320"
-                    ]
-                },
-                "0x8": {
-                    "base": false,
-                    "name": "mbr_0x8",
-                    "offset": "0x8",
-                    "parent": false,
-                    "size": 4,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x401343"
-                    ]
-                }
-            },
-            "methods": {
-                "0x4012fe": {
-                    "demangled_name": "",
-                    "ea": "0x4012fe",
-                    "import": false,
-                    "name": "ctor_0x4012fe",
-                    "type": "ctor"
-                }
-            },
-            "name": "cls_0x4012fe",
-            "size": 12,
-            "vftables": {}
-        },
-        "cls_0x403c40": {
+        "0x403c40": {
             "demangled_name": "",
             "members": {
                 "0x0": {
@@ -88,11 +46,11 @@
                 },
                 "0x20": {
                     "base": false,
-                    "name": "cls_0x403d58_0x20",
+                    "name": "A_0x20",
                     "offset": "0x20",
                     "parent": false,
                     "size": 12,
-                    "struc": "cls_0x403d58",
+                    "struc": "A",
                     "type": "struc",
                     "usages": [
                         "0x4013d1"
@@ -142,7 +100,7 @@
                     "type": "meth"
                 }
             },
-            "name": "cls_0x403c40",
+            "name": "D",
             "size": 44,
             "vftables": {
                 "0x403c40": {
@@ -170,7 +128,7 @@
                 }
             }
         },
-        "cls_0x403c68": {
+        "0x403c68": {
             "demangled_name": "",
             "members": {
                 "0x8": {
@@ -195,7 +153,7 @@
                     "type": "meth"
                 }
             },
-            "name": "cls_0x403c68",
+            "name": "D",
             "size": 12,
             "vftables": {
                 "0x403c68": {
@@ -215,11 +173,11 @@
                 }
             }
         },
-        "cls_0x403c88": {
+        "0x403c88": {
             "demangled_name": "",
             "members": {},
             "methods": {},
-            "name": "cls_0x403c88",
+            "name": "D",
             "size": 0,
             "vftables": {
                 "0x403c88": {
@@ -230,7 +188,7 @@
                 }
             }
         },
-        "cls_0x403d58": {
+        "A": {
             "demangled_name": "",
             "members": {
                 "0x0": {
@@ -275,7 +233,7 @@
                     "type": "meth"
                 }
             },
-            "name": "cls_0x403d58",
+            "name": "A",
             "size": 12,
             "vftables": {
                 "0x403d58": {
@@ -294,6 +252,48 @@
                     "vftptr": "0x0"
                 }
             }
+        },
+        "cls_0x4012fe": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "mbr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 8,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x401319",
+                        "0x401320"
+                    ]
+                },
+                "0x8": {
+                    "base": false,
+                    "name": "mbr_0x8",
+                    "offset": "0x8",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x401343"
+                    ]
+                }
+            },
+            "methods": {
+                "0x4012fe": {
+                    "demangled_name": "",
+                    "ea": "0x4012fe",
+                    "import": false,
+                    "name": "ctor_0x4012fe",
+                    "type": "ctor"
+                }
+            },
+            "name": "cls_0x4012fe",
+            "size": 12,
+            "vftables": {}
         }
     },
     "vcalls": {

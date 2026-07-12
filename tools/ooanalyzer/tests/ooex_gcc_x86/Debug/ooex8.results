@@ -40,7 +40,7 @@ finalMethodProperty(0x80492fc, constructor, certain).
 finalMethodProperty(0x8049320, constructor, certain).
 finalMethodProperty(0x804be64, virtual, certain).
 finalMethodProperty(0x804bea4, virtual, certain).
-finalVFTable(0x804be70, 0x4, 0x4, 0, '').
-finalVFTable(0x804bea4, 0x4, 0x4, 0, '').
+finalVFTable(0x804be70, 0x4, 0x4, 0x804bea8, 'D').
+finalVFTable(0x804bea4, 0x4, 0x4, 0x804bee0, 'B').
 finalVFTableEntry(0x804be70, 0, 0x804be64).
 finalVFTableEntry(0x804bea4, 0, 0x804bea4).
