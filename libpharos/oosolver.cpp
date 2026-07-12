@@ -413,6 +413,11 @@ OOSolver::add_itanium_rtti_facts(const OOAnalyzer& ooa, const VirtualFunctionTab
   try {
     rose_addr_t ti = ooa.ds.memory.read_address(ti_slot);
     if (ti == 0 || !ooa.ds.memory.is_mapped(ti)) return;
+    // Only a genuine Itanium type_info has its vptr relocated to a libstdc++ __cxxabiv1
+    // type_info-kind vtable.  Requiring a known kind rejects non-polymorphic / false-positive
+    // vftables whose "typeinfo slot" points at unrelated data (which would otherwise read as a
+    // garbage, possibly non-UTF-8, class name).
+    if (ooa.ds.itanium_rtti_kind(ti) == DescriptorSet::ItaniumRttiKind::NONE) return;
     session->add_fact("itaniumVFTableTypeInfo", vft->addr, ti);
     emit_itanium_typeinfo(ooa, ti);
   } catch (...) {
@@ -426,6 +431,9 @@ void
 OOSolver::emit_itanium_typeinfo(const OOAnalyzer& ooa, rose_addr_t ti)
 {
   if (ti == 0 || !ooa.ds.memory.is_mapped(ti)) return;
+  // Skip anything that isn't a genuine type_info (no __cxxabiv1 vptr relocation).
+  auto kind = ooa.ds.itanium_rtti_kind(ti);
+  if (kind == DescriptorSet::ItaniumRttiKind::NONE) return;
   if (visited.find(ti) != visited.end()) return;
   visited.insert(ti);
 
@@ -439,10 +447,14 @@ OOSolver::emit_itanium_typeinfo(const OOAnalyzer& ooa, rose_addr_t ti)
       auto nul = raw.find('\0');
       if (nul != std::string::npos) raw = raw.substr(0, nul);
       clsname = demangle::itanium_demangle(raw);
+      // Keep only printable ASCII so a stray/garbage name can never produce a non-UTF-8
+      // fact (which would break the fact file and downstream tooling).
+      std::string clean;
+      for (char c : clsname)
+        if ((unsigned char)c >= 0x20 && (unsigned char)c < 0x7f) clean.push_back(c);
+      clsname = clean;
     }
     session->add_fact("itaniumRTTI", ti, clsname);
-
-    auto kind = ooa.ds.itanium_rtti_kind(ti);
     if (kind == DescriptorSet::ItaniumRttiKind::SI) {
       // __si_class_type_info: single public non-virtual base at offset 0.
       rose_addr_t base = ooa.ds.memory.read_address(ti + 2 * ab);
@@ -764,6 +776,22 @@ abi_matches_convention(DescriptorSet::ABI binary_abi, const CallingConvention& c
   return cc_abi == binary_abi;
 }
 
+// Split a demangled Itanium name "A::B::method(args)" into class "A::B" and method "method".
+// Returns false for free functions (no "::") and names we can't split.  Adequate for ordinary
+// methods, constructors, and destructors; operator() / function-pointer args are edge cases.
+static bool
+itanium_split_class_method(std::string const & demangled, std::string & cls, std::string & method)
+{
+  std::string s = demangled;
+  size_t paren = s.find('(');            // drop the argument list
+  if (paren != std::string::npos) s.resize(paren);
+  size_t pos = s.rfind("::");
+  if (pos == std::string::npos) return false;
+  cls = s.substr(0, pos);
+  method = s.substr(pos + 2);
+  return !cls.empty() && !method.empty();
+}
+
 // Report facts about functions (like purecall).
 void
 OOSolver::add_function_facts(const OOAnalyzer& ooa)
@@ -771,6 +799,38 @@ OOSolver::add_function_facts(const OOAnalyzer& ooa)
   const FunctionDescriptorMap& fdmap = ooa.ds.get_func_map();
   for (const FunctionDescriptor& fd : boost::adaptors::values(fdmap)) {
     rose_addr_t fdaddr = fd.get_address();
+
+    // Recover method names for defined C++ methods on ELF (Itanium ABI) from their symbol
+    // names, emitting the same symbolClass/symbolProperty facts the MSVC import path emits.
+    // This gives real method names (e.g. Circle::draw) and flags constructors/destructors.
+    {
+      auto abi = ooa.ds.get_abi();
+      if (abi == DescriptorSet::ABI::SYSV_32 || abi == DescriptorSet::ABI::SYSV_64) {
+        std::string mangled = fd.get_name();
+        // Defined C++ symbols start with "_Z"; skip PLT/import/versioned names (contain '@').
+        if (mangled.rfind("_Z", 0) == 0 && mangled.find('@') == std::string::npos) {
+          std::string dem = demangle::itanium_demangle(mangled);
+          std::string cls, method;
+          if (dem != mangled && itanium_split_class_method(dem, cls, method)) {
+            session->add_fact("symbolClass", fdaddr, mangled, cls, method);
+            std::string base = cls;
+            size_t bp = base.rfind("::");
+            if (bp != std::string::npos) base = base.substr(bp + 2);
+            if (method[0] == '~') {
+              // Itanium: D0 = deleting destructor; D1/D2 = complete/base (real) destructor.
+              if (mangled.find("D0") != std::string::npos)
+                session->add_fact("symbolProperty", fdaddr, DeletingDestructor);
+              else
+                session->add_fact("symbolProperty", fdaddr, RealDestructor);
+            }
+            else if (method == base) {
+              session->add_fact("symbolProperty", fdaddr, Constructor);
+            }
+          }
+        }
+      }
+    }
+
     if (ooa.is_purecall_method(fdaddr)) {
       session->add_fact("purecall", fdaddr);
     }
