@@ -245,7 +245,11 @@ void DescriptorSet::init()
                 else if (name.find("21__vmi_class_type_info") != std::string::npos)
                   kind = DescriptorSet::ItaniumRttiKind::VMI;
                 if (kind != DescriptorSet::ItaniumRttiKind::NONE)
-                  itanium_rtti_kinds_[raddr] = kind;
+                  // Key by the loaded (possibly rebased) address, not the file-relative
+                  // r_offset: ET_DYN specimens (shared objects, PIE executables) are rebased
+                  // to a non-zero base, and the typeinfo addresses we look up later are the
+                  // rebased ones.  baseVa is 0 for ET_EXEC, so this is correct for both.
+                  itanium_rtti_kinds_[elfHeader->get_baseVa() + raddr] = kind;
               }
             }
           }
