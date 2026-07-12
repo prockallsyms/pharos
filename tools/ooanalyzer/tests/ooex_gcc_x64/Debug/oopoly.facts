@@ -160,6 +160,17 @@ returnsSelf(0x40136c).
 returnsSelf(0x40138a).
 returnsSelf(0x4013b8).
 returnsSelf(0x4013e6).
+symbolClass(0x4012b2, '_ZN9Rectangle4drawEv', 'Rectangle', draw).
+symbolClass(0x4012f0, '_ZN6Circle4drawEv', 'Circle', draw).
+symbolClass(0x40132e, '_ZN8Triangle4drawEv', 'Triangle', draw).
+symbolClass(0x40136c, '_ZN5ShapeC1Ev', 'Shape', 'Shape').
+symbolClass(0x40138a, '_ZN9RectangleC1Ev', 'Rectangle', 'Rectangle').
+symbolClass(0x4013b8, '_ZN6CircleC2Ev', 'Circle', 'Circle').
+symbolClass(0x4013e6, '_ZN8TriangleC2Ev', 'Triangle', 'Triangle').
+symbolProperty(0x40136c, constructor).
+symbolProperty(0x40138a, constructor).
+symbolProperty(0x4013b8, constructor).
+symbolProperty(0x4013e6, constructor).
 thisPtrDefinition(sv_14911161997636766609, sv(sv_14911161997636766609, 'RC_of_0x401217'), 0x401217, 0x4011b6).
 thisPtrDefinition(sv_1746011273665346521, sv(sv_1746011273665346521, incomplete_read), 0x401258, 0).
 thisPtrDefinition(sv_289604425985448376, sv(sv_289604425985448376, 'RC_of_0x4011D7'), 0x4011d7, 0x4011b6).

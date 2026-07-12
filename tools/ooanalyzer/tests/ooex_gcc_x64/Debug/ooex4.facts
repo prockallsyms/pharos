@@ -115,6 +115,13 @@ noCallsBefore(0x40130a).
 possibleVFTableWrite(0x4011ed, 0x4011d6, sv_11719464097989789044, 0, sv_11719464097989789044, 0x403db8).
 possibleVFTableWrite(0x4012a5, 0x40127e, sv_3705856937688783423, 0, sv_3705856937688783423, 0x403d90).
 returnsSelf(0x4011d6).
+symbolClass(0x4011d6, '_ZN4BaseC1Ev', 'Base', 'Base').
+symbolClass(0x401212, '_ZN4Base5func1Ev', 'Base', func1).
+symbolClass(0x40124a, '_ZN4Base5func2Ev', 'Base', func2).
+symbolClass(0x40127e, '_ZN7DerivedC1Ev', 'Derived', 'Derived').
+symbolClass(0x40130a, '_ZN7Derived5func3Ev', 'Derived', func3).
+symbolProperty(0x4011d6, constructor).
+symbolProperty(0x40127e, constructor).
 thisPtrDefinition(sv_10048594039902148150, sv(sv_10048594039902148150, 'RC_of_0x401188'), 0x401188, 0x401176).
 thisPtrDefinition(sv_11719464097989789044, sv(sv_11719464097989789044, rdi_0), 0x4011ed, 0x4011d6).
 thisPtrDefinition(sv_3705856937688783423, sv(sv_3705856937688783423, rdi_0), 0x4012a5, 0x40127e).

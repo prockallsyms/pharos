@@ -288,6 +288,22 @@ noCallsBefore(0x4017c4).
 returnsSelf(0x40155c).
 returnsSelf(0x401672).
 returnsSelf(0x401778).
+symbolClass(0x401517, '_ZSt23__is_constant_evaluatedv', std, '__is_constant_evaluated').
+symbolClass(0x401526, '_ZNSt11char_traitsIcE6lengthEPKc', 'std::char_traits<char>', length).
+symbolClass(0x40155c, '_ZN10ObjectTestC1Eii', 'ObjectTest', 'ObjectTest').
+symbolClass(0x401584, '_ZN10ObjectTest3addEv', 'ObjectTest', add).
+symbolClass(0x4015a2, '_ZN10ObjectTest5printENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE', 'ObjectTest', print).
+symbolClass(0x401604, '_ZN9__gnu_cxx11char_traitsIcE6lengthEPKc', '__gnu_cxx::char_traits<char>', length).
+symbolClass(0x401672, '_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderD1Ev', 'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider', '~_Alloc_hider').
+symbolClass(0x40169a, '_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_', 'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std', 'allocator<char> >').
+symbolClass(0x401742, '_ZN9__gnu_cxx11char_traitsIcE2eqERKcS3_', '__gnu_cxx::char_traits<char>', eq).
+symbolClass(0x401768, '_ZNSt15__new_allocatorIcED1Ev', 'std::__new_allocator<char>', '~__new_allocator').
+symbolClass(0x401778, '_ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tagEN6_GuardC1EPS4_', 'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >', '_M_construct<char const*>').
+symbolClass(0x401796, '_ZZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tagEN6_GuardD2Ev', 'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >', '_M_construct<char const*>').
+symbolClass(0x4017c4, '_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag', 'void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >', '_M_construct<char const*>').
+symbolProperty(0x40155c, constructor).
+symbolProperty(0x401672, realDestructor).
+symbolProperty(0x401768, realDestructor).
 thisPtrAllocation(0x40136e, 0x401336, sv_16086463969553143020, type_Stack, 0).
 thisPtrAllocation(0x401388, 0x401336, sv_5819947778724338110, type_Stack, 0).
 thisPtrAllocation(0x4013a3, 0x401336, sv_15908007298964290187, type_Stack, 0).

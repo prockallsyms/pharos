@@ -93,6 +93,12 @@ noCallsBefore(0x4011ca).
 noCallsBefore(0x401218).
 returnsSelf(0x4011ca).
 returnsSelf(0x401218).
+symbolClass(0x4011ca, '_ZN4BaseC1Ev', 'Base', 'Base').
+symbolClass(0x4011f6, '_ZN4Base5func3Ev', 'Base', func3).
+symbolClass(0x401218, '_ZN7DerivedC1Ev', 'Derived', 'Derived').
+symbolClass(0x401292, '_ZN7Derived5func4Ev', 'Derived', func4).
+symbolProperty(0x4011ca, constructor).
+symbolProperty(0x401218, constructor).
 thisPtrDefinition(sv_3986328520058870232, sv(sv_3986328520058870232, 'RC_of_0x401188'), 0x401188, 0x401176).
 thisPtrDefinition(sv_7568583006534202969, sv(sv_7568583006534202969, rdi_0), 0, 0x401218).
 thunk(0x401060, 0x404000).

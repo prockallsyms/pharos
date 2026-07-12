@@ -134,6 +134,16 @@ returnsSelf(0x401274).
 returnsSelf(0x4012a0).
 returnsSelf(0x4012dc).
 returnsSelf(0x401308).
+symbolClass(0x401248, '_ZN1AC2Ev', 'A', 'A').
+symbolClass(0x401274, '_ZN1BC2Ev', 'B', 'B').
+symbolClass(0x4012a0, '_ZN1BC1Ev', 'B', 'B').
+symbolClass(0x4012dc, '_ZN1CC2Ev', 'C', 'C').
+symbolClass(0x401308, '_ZN1DC1Ev', 'D', 'D').
+symbolProperty(0x401248, constructor).
+symbolProperty(0x401274, constructor).
+symbolProperty(0x4012a0, constructor).
+symbolProperty(0x4012dc, constructor).
+symbolProperty(0x401308, constructor).
 thisPtrDefinition(sv_11080721662718686570, sv(sv_11080721662718686570, rdi_0), 0x401363, 0x401308).
 thisPtrDefinition(sv_124790744011080275, add([sv(sv_11080721662718686570, rdi_0), 0x10]), 0x401371, 0x401308).
 thisPtrDefinition(sv_14512991556279402992, add([sv(sv_11080721662718686570, rdi_0), 0x20]), 0x40131c, 0x401308).

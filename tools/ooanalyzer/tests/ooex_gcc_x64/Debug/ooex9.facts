@@ -150,6 +150,18 @@ returnsSelf(0x40125a).
 returnsSelf(0x401298).
 returnsSelf(0x4012fe).
 returnsSelf(0x401364).
+symbolClass(0x40125a, '_ZN1AC2Ev', 'A', 'A').
+symbolClass(0x401282, '_ZN1A5get_aEv', 'A', get_a).
+symbolClass(0x401298, '_ZN1BC2Ev', 'B', 'B').
+symbolClass(0x4012e8, '_ZN1B5get_bEv', 'B', get_b).
+symbolClass(0x4012fe, '_ZN1CC2Ev', 'C', 'C').
+symbolClass(0x40134e, '_ZN1C5get_cEv', 'C', get_c).
+symbolClass(0x401364, '_ZN1DC1Ev', 'D', 'D').
+symbolClass(0x4013f2, '_ZN1D5get_dEv', 'D', get_d).
+symbolProperty(0x40125a, constructor).
+symbolProperty(0x401298, constructor).
+symbolProperty(0x4012fe, constructor).
+symbolProperty(0x401364, constructor).
 thisPtrDefinition(sv_12281778025985537632, sv(sv_12281778025985537632, 'RC_of_0x401168'), 0x401168, 0x401156).
 thisPtrDefinition(sv_12281778025985537632, sv(sv_12281778025985537632, 'RC_of_0x401168'), 0x401208, 0).
 thisPtrDefinition(sv_126901352966826123, sv(sv_126901352966826123, rdi_0), 0x401271, 0x40125a).

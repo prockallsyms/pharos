@@ -4,11 +4,18 @@ finalClass(0x8049382, 0, 0x4, 0x4, 0, [0x8049382]).
 finalClass(0x804bea4, 0x804bea4, 0x4, 0x4, 0, [0x804933e, 0x8049402]).
 finalClass(0x804beb0, 0x804beb0, 0x4, 0x4, 0, [0x80492fa, 0x80493d0]).
 finalClass(0x804bebc, 0x804bebc, 0x4, 0x4, 0, [0x80492b6, 0x804939e]).
+finalDemangledName(0x80492b6, '_ZN9Rectangle4drawEv', 'Rectangle', draw).
+finalDemangledName(0x80492fa, '_ZN6Circle4drawEv', 'Circle', draw).
+finalDemangledName(0x804933e, '_ZN8Triangle4drawEv', 'Triangle', draw).
+finalDemangledName(0x8049382, '_ZN5ShapeC1Ev', 'Shape', 'Shape').
+finalDemangledName(0x804939e, '_ZN9RectangleC1Ev', 'Rectangle', 'Rectangle').
+finalDemangledName(0x80493d0, '_ZN6CircleC2Ev', 'Circle', 'Circle').
+finalDemangledName(0x8049402, '_ZN8TriangleC2Ev', 'Triangle', 'Triangle').
 finalFileInfo('E56C5F7D523526C4727E74FAEBBE89FC', 'oopoly.exe').
+finalInheritance(0x804bea4, 0x8049382, 0, 0x804bea4, false).
+finalInheritance(0x804beb0, 0x8049382, 0, 0x804beb0, false).
+finalInheritance(0x804bebc, 0x8049382, 0, 0x804bebc, false).
 finalMember(0x8049382, 0, [0x4], certain).
-finalMember(0x804bea4, 0, [0x4], certain).
-finalMember(0x804beb0, 0, [0x4], certain).
-finalMember(0x804bebc, 0, [0x4], certain).
 finalMemberAccess(0x8049382, 0, 0x4, [0x8049398]).
 finalMemberAccess(0x804bea4, 0, 0x4, [0x804942c]).
 finalMemberAccess(0x804beb0, 0, 0x4, [0x80493fa]).
@@ -16,9 +23,13 @@ finalMemberAccess(0x804bebc, 0, 0x4, [0x80493c8]).
 finalMethodProperty(0x80492b6, virtual, certain).
 finalMethodProperty(0x80492fa, virtual, certain).
 finalMethodProperty(0x804933e, virtual, certain).
+finalMethodProperty(0x8049382, constructor, certain).
 finalMethodProperty(0x804939e, constructor, certain).
 finalMethodProperty(0x80493d0, constructor, certain).
 finalMethodProperty(0x8049402, constructor, certain).
+finalVBTable(0x804bec8, 0x8049382, 0x4, 0).
+finalVBTableEntry(0x804bec8, 0, 0).
+finalVBTableEntry(0x804bec8, 0x4, 0x8).
 finalVFTable(0x804bea4, 0x4, 0x4, 0x804becc, 'Triangle').
 finalVFTable(0x804beb0, 0x4, 0x4, 0x804bed8, 'Circle').
 finalVFTable(0x804bebc, 0x4, 0x4, 0x804bee4, 'Rectangle').

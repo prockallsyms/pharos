@@ -114,6 +114,10 @@ noCallsBefore(0x401060).
 noCallsBefore(0x401150).
 noCallsBefore(0x401240).
 returnsSelf(0x401240).
+symbolClass(0x401240, '_ZN6ClassAC2Ev', 'ClassA', 'ClassA').
+symbolClass(0x401270, '_ZN6ClassA5func1Ev', 'ClassA', func1).
+symbolClass(0x401290, '_ZN6ClassA5func2Ev', 'ClassA', func2).
+symbolProperty(0x401240, constructor).
 thisPtrAllocation(0x4011e7, 0x401160, sv_7411272389270653446, type_Stack, 0).
 thisPtrDefinition(sv_15982647356983498423, sv(sv_15982647356983498423, 'RC_of_0x401174'), 0x401174, 0x401160).
 thisPtrDefinition(sv_7411272389270653446, add([sv(sv_917500951244385278, rsp_0), -0x34]), 0x4011e7, 0x401160).

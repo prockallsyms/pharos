@@ -106,6 +106,10 @@ noCallsBefore(0x4012bc).
 noCallsBefore(0x4012ee).
 noCallsBefore(0x401306).
 returnsSelf(0x4012bc).
+symbolClass(0x4012bc, '_ZN6ClassAC1Ev', 'ClassA', 'ClassA').
+symbolClass(0x4012ee, '_ZN6ClassA5func1Ev', 'ClassA', func1).
+symbolClass(0x401306, '_ZN6ClassA5func2Ev', 'ClassA', func2).
+symbolProperty(0x4012bc, constructor).
 thunk(0x4010a0, 0x403fc8).
 thunk(0x4010b0, 0x404000).
 thunk(0x4010c0, 0x404008).

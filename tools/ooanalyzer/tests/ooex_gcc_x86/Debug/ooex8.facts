@@ -168,6 +168,16 @@ returnsSelf(0x8049298).
 returnsSelf(0x80492bc).
 returnsSelf(0x80492fc).
 returnsSelf(0x8049320).
+symbolClass(0x804926e, '_ZN1AC2Ev', 'A', 'A').
+symbolClass(0x8049298, '_ZN1BC2Ev', 'B', 'B').
+symbolClass(0x80492bc, '_ZN1BC1Ev', 'B', 'B').
+symbolClass(0x80492fc, '_ZN1CC2Ev', 'C', 'C').
+symbolClass(0x8049320, '_ZN1DC1Ev', 'D', 'D').
+symbolProperty(0x804926e, constructor).
+symbolProperty(0x8049298, constructor).
+symbolProperty(0x80492bc, constructor).
+symbolProperty(0x80492fc, constructor).
+symbolProperty(0x8049320, constructor).
 thisPtrDefinition(sv_10048229713552323267, add([read([sv(sv_307758430116919877, 'Mem'), add([sv(sv_9658608400119392034, esp_0), 0x4])]), 0x8]), 0x8049387, 0x8049320).
 thisPtrDefinition(sv_10685664537000139316, add([read([sv(sv_307758430116919877, 'Mem'), add([sv(sv_2314867805723992469, esp_0), 0x4])]), 0x8]), 0x80492d1, 0x80492bc).
 thisPtrDefinition(sv_10989631171692655032, read([sv(sv_307758430116919877, 'Mem'), add([sv(sv_2314867805723992469, esp_0), 0x4])]), 0x80492e9, 0x80492bc).

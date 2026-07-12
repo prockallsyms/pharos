@@ -165,6 +165,19 @@ possibleVFTableWrite(0x40136f, 0x401338, sv_13490558041130280983, 0, sv_13490558
 possibleVFTableWrite(0x40137d, 0x401338, sv_13490558041130280983, 0x18, sv_13911497345849131306, 0x403d38).
 returnsSelf(0x4011f8).
 returnsSelf(0x401298).
+symbolClass(0x4011f8, '_ZN4BaseC1Ev', 'Base', 'Base').
+symbolClass(0x401234, '_ZN4Base5func1Ev', 'Base', func1).
+symbolClass(0x401266, '_ZN4Base5func2Ev', 'Base', func2).
+symbolClass(0x401298, '_ZN5Base2C2Ev', 'Base2', 'Base2').
+symbolClass(0x4012d4, '_ZN5Base25func1Ev', 'Base2', func1).
+symbolClass(0x401306, '_ZN5Base25func2Ev', 'Base2', func2).
+symbolClass(0x401338, '_ZN7DerivedC1Ev', 'Derived', 'Derived').
+symbolClass(0x4013e8, '_ZN7Derived5func4Ev', 'Derived', func4).
+symbolClass(0x401400, '_ZThn24_N7Derived5func4Ev', 'non-virtual thunk to Derived', func4).
+symbolClass(0x40140a, '_ZN7Derived5func3Ev', 'Derived', func3).
+symbolProperty(0x4011f8, constructor).
+symbolProperty(0x401298, constructor).
+symbolProperty(0x401338, constructor).
 thisPtrDefinition(sv_13490558041130280983, sv(sv_13490558041130280983, rdi_0), 0x40136f, 0x401338).
 thisPtrDefinition(sv_13911497345849131306, add([sv(sv_13490558041130280983, rdi_0), 0x18]), 0x40137d, 0x401338).
 thisPtrDefinition(sv_16016553900981497125, sv(sv_16016553900981497125, ''), 0, 0x401400).

@@ -4,11 +4,18 @@ finalClass(0x40136c, 0, 0x8, 0x8, 0, [0x40136c]).
 finalClass(0x403d48, 0x403d48, 0x8, 0x8, 0, [0x40132e, 0x4013e6]).
 finalClass(0x403d60, 0x403d60, 0x8, 0x8, 0, [0x4012f0, 0x4013b8]).
 finalClass(0x403d78, 0x403d78, 0x8, 0x8, 0, [0x4012b2, 0x40138a]).
+finalDemangledName(0x4012b2, '_ZN9Rectangle4drawEv', 'Rectangle', draw).
+finalDemangledName(0x4012f0, '_ZN6Circle4drawEv', 'Circle', draw).
+finalDemangledName(0x40132e, '_ZN8Triangle4drawEv', 'Triangle', draw).
+finalDemangledName(0x40136c, '_ZN5ShapeC1Ev', 'Shape', 'Shape').
+finalDemangledName(0x40138a, '_ZN9RectangleC1Ev', 'Rectangle', 'Rectangle').
+finalDemangledName(0x4013b8, '_ZN6CircleC2Ev', 'Circle', 'Circle').
+finalDemangledName(0x4013e6, '_ZN8TriangleC2Ev', 'Triangle', 'Triangle').
 finalFileInfo('CE3030870140B90986CD896668FA7A06', 'oopoly.exe').
+finalInheritance(0x403d48, 0x40136c, 0, 0x403d48, false).
+finalInheritance(0x403d60, 0x40136c, 0, 0x403d60, false).
+finalInheritance(0x403d78, 0x40136c, 0, 0x403d78, false).
 finalMember(0x40136c, 0, [0x8], certain).
-finalMember(0x403d48, 0, [0x8], certain).
-finalMember(0x403d60, 0, [0x8], certain).
-finalMember(0x403d78, 0, [0x8], certain).
 finalMemberAccess(0x40136c, 0, 0x8, [0x401383]).
 finalMemberAccess(0x403d48, 0, 0x8, [0x40140d]).
 finalMemberAccess(0x403d60, 0, 0x8, [0x4013df]).
@@ -16,9 +23,13 @@ finalMemberAccess(0x403d78, 0, 0x8, [0x4013b1]).
 finalMethodProperty(0x4012b2, virtual, certain).
 finalMethodProperty(0x4012f0, virtual, certain).
 finalMethodProperty(0x40132e, virtual, certain).
+finalMethodProperty(0x40136c, constructor, certain).
 finalMethodProperty(0x40138a, constructor, certain).
 finalMethodProperty(0x4013b8, constructor, certain).
 finalMethodProperty(0x4013e6, constructor, certain).
+finalVBTable(0x403d90, 0x40136c, 0x8, 0).
+finalVBTableEntry(0x403d90, 0, 0).
+finalVBTableEntry(0x403d90, 0x8, 0).
 finalVFTable(0x403d48, 0x8, 0x8, 0x403d98, 'Triangle').
 finalVFTable(0x403d60, 0x8, 0x8, 0x403db0, 'Circle').
 finalVFTable(0x403d78, 0x8, 0x8, 0x403dc8, 'Rectangle').

@@ -146,6 +146,15 @@ noCallsBefore(0x4011b0).
 noCallsBefore(0x4012b4).
 noCallsBefore(0x4012f8).
 returnsSelf(0x4012b4).
+symbolClass(0x4012b4, '_ZN9CompositeC1Ev', 'Composite', 'Composite').
+symbolClass(0x4012d6, '_ZN9Composite5func3Ev', 'Composite', func3).
+symbolClass(0x4012f8, '_ZN7DerivedC1Ev', 'Derived', 'Derived').
+symbolClass(0x40138a, '_ZN7DerivedD1Ev', 'Derived', '~Derived').
+symbolClass(0x4013c4, '_ZN7Derived5func4Ev', 'Derived', func4).
+symbolClass(0x401406, '_ZN7Derived5func5E9Compositei', 'Derived', func5).
+symbolProperty(0x4012b4, constructor).
+symbolProperty(0x4012f8, constructor).
+symbolProperty(0x40138a, realDestructor).
 thisPtrAllocation(0x401201, 0x4011b6, sv_11054770305570521485, type_Stack, 0).
 thisPtrAllocation(0x40141d, 0x401406, sv_14398896466290074332, type_Stack, 0).
 thisPtrDefinition(sv_11054770305570521485, add([sv(sv_4279443959599552006, rsp_0), -0x38]), 0x401201, 0x4011b6).

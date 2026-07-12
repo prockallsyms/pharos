@@ -3,7 +3,7 @@
     "filename": "ooex6.exe",
     "structures": {
         "Base": {
-            "demangled_name": "",
+            "demangled_name": "Base",
             "members": {
                 "0x0": {
                     "base": false,
@@ -64,24 +64,24 @@
             },
             "methods": {
                 "0x80491fe": {
-                    "demangled_name": "",
+                    "demangled_name": "Base",
                     "ea": "0x80491fe",
-                    "import": false,
-                    "name": "ctor_0x80491fe",
+                    "import": true,
+                    "name": "_ZN4BaseC1Ev",
                     "type": "ctor"
                 },
                 "0x8049234": {
-                    "demangled_name": "",
+                    "demangled_name": "func1",
                     "ea": "0x8049234",
-                    "import": false,
-                    "name": "virt_meth_0x8049234",
+                    "import": true,
+                    "name": "_ZN4Base5func1Ev",
                     "type": "meth"
                 },
                 "0x8049268": {
-                    "demangled_name": "",
+                    "demangled_name": "func2",
                     "ea": "0x8049268",
-                    "import": false,
-                    "name": "virt_meth_0x8049268",
+                    "import": true,
+                    "name": "_ZN4Base5func2Ev",
                     "type": "meth"
                 }
             },
@@ -92,18 +92,18 @@
                     "ea": "0x804bee0",
                     "entries": {
                         "0": {
-                            "demangled_name": "",
+                            "demangled_name": "func1",
                             "ea": "0x8049234",
-                            "import": false,
-                            "name": "virt_meth_0x8049234",
+                            "import": true,
+                            "name": "_ZN4Base5func1Ev",
                             "offset": 0,
                             "type": "meth"
                         },
                         "1": {
-                            "demangled_name": "",
+                            "demangled_name": "func2",
                             "ea": "0x8049268",
-                            "import": false,
-                            "name": "virt_meth_0x8049268",
+                            "import": true,
+                            "name": "_ZN4Base5func2Ev",
                             "offset": 1,
                             "type": "meth"
                         }
@@ -114,7 +114,7 @@
             }
         },
         "Derived": {
-            "demangled_name": "",
+            "demangled_name": "Derived",
             "members": {
                 "0x0": {
                     "base": false,
@@ -147,31 +147,31 @@
             },
             "methods": {
                 "0x8049298": {
-                    "demangled_name": "",
+                    "demangled_name": "Derived",
                     "ea": "0x8049298",
-                    "import": false,
-                    "name": "ctor_0x8049298",
+                    "import": true,
+                    "name": "_ZN7DerivedC1Ev",
                     "type": "ctor"
                 },
                 "0x8049326": {
-                    "demangled_name": "",
+                    "demangled_name": "~Derived",
                     "ea": "0x8049326",
-                    "import": false,
-                    "name": "virt_dtor_0x8049326",
+                    "import": true,
+                    "name": "_ZN7DerivedD1Ev",
                     "type": "dtor"
                 },
                 "0x804934c": {
-                    "demangled_name": "",
+                    "demangled_name": "~Derived",
                     "ea": "0x804934c",
-                    "import": false,
-                    "name": "virt_meth_0x804934c",
-                    "type": "meth"
+                    "import": true,
+                    "name": "_ZN7DerivedD0Ev",
+                    "type": "deldtor"
                 },
                 "0x8049382": {
-                    "demangled_name": "",
+                    "demangled_name": "func3",
                     "ea": "0x8049382",
-                    "import": false,
-                    "name": "virt_meth_0x8049382",
+                    "import": true,
+                    "name": "_ZN7Derived5func3Ev",
                     "type": "meth"
                 }
             },
@@ -182,28 +182,28 @@
                     "ea": "0x804bec4",
                     "entries": {
                         "2": {
-                            "demangled_name": "",
+                            "demangled_name": "func3",
                             "ea": "0x8049382",
-                            "import": false,
-                            "name": "virt_meth_0x8049382",
+                            "import": true,
+                            "name": "_ZN7Derived5func3Ev",
                             "offset": 2,
                             "type": "meth"
                         },
                         "3": {
-                            "demangled_name": "",
+                            "demangled_name": "~Derived",
                             "ea": "0x8049326",
-                            "import": false,
-                            "name": "virt_dtor_0x8049326",
+                            "import": true,
+                            "name": "_ZN7DerivedD1Ev",
                             "offset": 3,
                             "type": "dtor"
                         },
                         "4": {
-                            "demangled_name": "",
+                            "demangled_name": "~Derived",
                             "ea": "0x804934c",
-                            "import": false,
-                            "name": "virt_meth_0x804934c",
+                            "import": true,
+                            "name": "_ZN7DerivedD0Ev",
                             "offset": 4,
-                            "type": "meth"
+                            "type": "deldtor"
                         }
                     },
                     "length": 5,

@@ -192,6 +192,17 @@ returnsSelf(0x8049382).
 returnsSelf(0x804939e).
 returnsSelf(0x80493d0).
 returnsSelf(0x8049402).
+symbolClass(0x80492b6, '_ZN9Rectangle4drawEv', 'Rectangle', draw).
+symbolClass(0x80492fa, '_ZN6Circle4drawEv', 'Circle', draw).
+symbolClass(0x804933e, '_ZN8Triangle4drawEv', 'Triangle', draw).
+symbolClass(0x8049382, '_ZN5ShapeC1Ev', 'Shape', 'Shape').
+symbolClass(0x804939e, '_ZN9RectangleC1Ev', 'Rectangle', 'Rectangle').
+symbolClass(0x80493d0, '_ZN6CircleC2Ev', 'Circle', 'Circle').
+symbolClass(0x8049402, '_ZN8TriangleC2Ev', 'Triangle', 'Triangle').
+symbolProperty(0x8049382, constructor).
+symbolProperty(0x804939e, constructor).
+symbolProperty(0x80493d0, constructor).
+symbolProperty(0x8049402, constructor).
 thisPtrDefinition(sv_11673915529263489266, sv(sv_11673915529263489266, ''), 0, 0x80491a6).
 thisPtrDefinition(sv_15245754608604332190, read([sv(sv_16901736993805976064, 'Mem'), add([sv(sv_15809361342394945367, esp_0), 0x4])]), 0x804942c, 0x8049402).
 thisPtrDefinition(sv_15853869239212379985, sv(sv_15853869239212379985, ''), 0, 0x80491a6).

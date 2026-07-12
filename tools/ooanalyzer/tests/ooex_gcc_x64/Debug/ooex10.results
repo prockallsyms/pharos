@@ -4,9 +4,17 @@ finalClass(0x403cd8, 0x403cd8, 0x38, 0x38, 0, [0x4012f8]).
 finalClass(0x403d18, 0x403d18, 0x34, 0x34, 0, [0x4012a0]).
 finalClass(0x403d58, 0x403d58, 0x18, 0x18, 0, [0x401222, 0x40126c, 0x401286]).
 finalClass(0x403d78, 0x403d78, 0x14, 0x14, 0, [0x4011b0, 0x4011ee, 0x401208]).
+finalDemangledName(0x4011b0, '_ZN6Inner1C2Ev', 'Inner1', 'Inner1').
+finalDemangledName(0x4011ee, '_ZN6Inner16func11Ev', 'Inner1', func11).
+finalDemangledName(0x401208, '_ZN6Inner16func12Ev', 'Inner1', func12).
+finalDemangledName(0x401222, '_ZN6Inner2C1Ev', 'Inner2', 'Inner2').
+finalDemangledName(0x40126c, '_ZN6Inner26func21Ev', 'Inner2', func21).
+finalDemangledName(0x401286, '_ZN6Inner26func22Ev', 'Inner2', func22).
+finalDemangledName(0x4012a0, '_ZN5GroupC1Ev', 'Group', 'Group').
+finalDemangledName(0x4012f8, '_ZN4RootC1Ev', 'Root', 'Root').
+finalEmbeddedObject(0x403d18, 0x18, 0x403d58, likely).
 finalFileInfo('C37980288C930B574BA8452CA3F724F1', 'ooex10.exe').
 finalInheritance(0x403cd8, 0x403d18, 0, 0x403cd8, false).
-finalInheritance(0x403d18, 0x403d58, 0x18, 0x403d38, false).
 finalInheritance(0x403d18, 0x403d78, 0, 0x403d18, false).
 finalMember(0x403cd8, 0x34, [0x4], certain).
 finalMember(0x403d18, 0x30, [0x4], certain).

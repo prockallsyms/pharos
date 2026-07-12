@@ -3,7 +3,7 @@
     "filename": "ooex0.exe",
     "structures": {
         "cls_0x401240": {
-            "demangled_name": "",
+            "demangled_name": "ClassA",
             "members": {
                 "0x0": {
                     "base": false,
@@ -46,24 +46,24 @@
             },
             "methods": {
                 "0x401240": {
-                    "demangled_name": "",
+                    "demangled_name": "ClassA",
                     "ea": "0x401240",
-                    "import": false,
-                    "name": "ctor_0x401240",
+                    "import": true,
+                    "name": "_ZN6ClassAC2Ev",
                     "type": "ctor"
                 },
                 "0x401270": {
-                    "demangled_name": "",
+                    "demangled_name": "func1",
                     "ea": "0x401270",
-                    "import": false,
-                    "name": "meth_0x401270",
+                    "import": true,
+                    "name": "_ZN6ClassA5func1Ev",
                     "type": "meth"
                 },
                 "0x401290": {
-                    "demangled_name": "",
+                    "demangled_name": "func2",
                     "ea": "0x401290",
-                    "import": false,
-                    "name": "meth_0x401290",
+                    "import": true,
+                    "name": "_ZN6ClassA5func2Ev",
                     "type": "meth"
                 }
             },

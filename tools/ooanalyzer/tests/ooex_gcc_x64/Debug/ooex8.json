@@ -4,50 +4,8 @@
     "structures": {
         "B": {
             "demangled_name": "",
-            "members": {
-                "0x0": {
-                    "base": false,
-                    "name": "vftptr_0x0",
-                    "offset": "0x0",
-                    "parent": false,
-                    "size": 8,
-                    "struc": "",
-                    "type": "vftptr",
-                    "usages": [
-                        "0x4012cb"
-                    ]
-                },
-                "0x8": {
-                    "base": false,
-                    "name": "mbr_0x8",
-                    "offset": "0x8",
-                    "parent": false,
-                    "size": 4,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x4012d2"
-                    ]
-                },
-                "0xc": {
-                    "base": false,
-                    "name": "cls_0x401248_0xc",
-                    "offset": "0xc",
-                    "parent": false,
-                    "size": 7,
-                    "struc": "cls_0x401248",
-                    "type": "struc",
-                    "usages": []
-                }
-            },
+            "members": {},
             "methods": {
-                "0x4012a0": {
-                    "demangled_name": "",
-                    "ea": "0x4012a0",
-                    "import": false,
-                    "name": "ctor_0x4012a0",
-                    "type": "ctor"
-                },
                 "0x403d58": {
                     "demangled_name": "",
                     "ea": "0x403d58",
@@ -57,7 +15,7 @@
                 }
             },
             "name": "B",
-            "size": 19,
+            "size": 0,
             "vftables": {
                 "0x403d58": {
                     "ea": "0x403d58",
@@ -109,7 +67,7 @@
             }
         },
         "cls_0x401248": {
-            "demangled_name": "",
+            "demangled_name": "A",
             "members": {
                 "0x0": {
                     "base": false,
@@ -150,10 +108,10 @@
             },
             "methods": {
                 "0x401248": {
-                    "demangled_name": "",
+                    "demangled_name": "A",
                     "ea": "0x401248",
-                    "import": false,
-                    "name": "ctor_0x401248",
+                    "import": true,
+                    "name": "_ZN1AC2Ev",
                     "type": "ctor"
                 }
             },
@@ -162,7 +120,7 @@
             "vftables": {}
         },
         "cls_0x401274": {
-            "demangled_name": "",
+            "demangled_name": "B",
             "members": {
                 "0x0": {
                     "base": false,
@@ -173,7 +131,8 @@
                     "struc": "",
                     "type": "",
                     "usages": [
-                        "0x40128f"
+                        "0x40128f",
+                        "0x4012cb"
                     ]
                 },
                 "0x8": {
@@ -185,25 +144,43 @@
                     "struc": "",
                     "type": "",
                     "usages": [
-                        "0x401296"
+                        "0x401296",
+                        "0x4012d2"
                     ]
+                },
+                "0xc": {
+                    "base": false,
+                    "name": "cls_0x401248_0xc",
+                    "offset": "0xc",
+                    "parent": false,
+                    "size": 7,
+                    "struc": "cls_0x401248",
+                    "type": "struc",
+                    "usages": []
                 }
             },
             "methods": {
                 "0x401274": {
-                    "demangled_name": "",
+                    "demangled_name": "B",
                     "ea": "0x401274",
-                    "import": false,
-                    "name": "ctor_0x401274",
+                    "import": true,
+                    "name": "_ZN1BC2Ev",
+                    "type": "ctor"
+                },
+                "0x4012a0": {
+                    "demangled_name": "B",
+                    "ea": "0x4012a0",
+                    "import": true,
+                    "name": "_ZN1BC1Ev",
                     "type": "ctor"
                 }
             },
             "name": "cls_0x401274",
-            "size": 12,
+            "size": 19,
             "vftables": {}
         },
         "cls_0x4012dc": {
-            "demangled_name": "",
+            "demangled_name": "C",
             "members": {
                 "0x0": {
                     "base": false,
@@ -232,10 +209,10 @@
             },
             "methods": {
                 "0x4012dc": {
-                    "demangled_name": "",
+                    "demangled_name": "C",
                     "ea": "0x4012dc",
-                    "import": false,
-                    "name": "ctor_0x4012dc",
+                    "import": true,
+                    "name": "_ZN1CC2Ev",
                     "type": "ctor"
                 }
             },
@@ -244,14 +221,14 @@
             "vftables": {}
         },
         "cls_0x401308": {
-            "demangled_name": "",
+            "demangled_name": "D",
             "members": {
                 "0x0": {
                     "base": false,
                     "name": "cls_0x401274_0x0",
                     "offset": "0x0",
                     "parent": true,
-                    "size": 12,
+                    "size": 19,
                     "struc": "cls_0x401274",
                     "type": "struc",
                     "usages": [
@@ -295,10 +272,10 @@
             },
             "methods": {
                 "0x401308": {
-                    "demangled_name": "",
+                    "demangled_name": "D",
                     "ea": "0x401308",
-                    "import": false,
-                    "name": "ctor_0x401308",
+                    "import": true,
+                    "name": "_ZN1DC1Ev",
                     "type": "ctor"
                 }
             },

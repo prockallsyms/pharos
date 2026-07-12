@@ -197,6 +197,18 @@ returnsSelf(0x80492ae).
 returnsSelf(0x80492c8).
 returnsSelf(0x80492e2).
 returnsSelf(0x804933c).
+symbolClass(0x80491fc, '_ZN6Inner1C2Ev', 'Inner1', 'Inner1').
+symbolClass(0x8049236, '_ZN6Inner16func11Ev', 'Inner1', func11).
+symbolClass(0x8049250, '_ZN6Inner16func12Ev', 'Inner1', func12).
+symbolClass(0x804926a, '_ZN6Inner2C1Ev', 'Inner2', 'Inner2').
+symbolClass(0x80492ae, '_ZN6Inner26func21Ev', 'Inner2', func21).
+symbolClass(0x80492c8, '_ZN6Inner26func22Ev', 'Inner2', func22).
+symbolClass(0x80492e2, '_ZN5GroupC1Ev', 'Group', 'Group').
+symbolClass(0x804933c, '_ZN4RootC1Ev', 'Root', 'Root').
+symbolProperty(0x80491fc, constructor).
+symbolProperty(0x804926a, constructor).
+symbolProperty(0x80492e2, constructor).
+symbolProperty(0x804933c, constructor).
 thisPtrDefinition(sv_13485126199986258972, sv(sv_13485126199986258972, ''), 0, 0x8049166).
 thisPtrDefinition(sv_1693204848965306015, sv(sv_1693204848965306015, ''), 0, 0x8049166).
 thisPtrDefinition(sv_4378078038915398712, read([sv(sv_1158057072743548614, 'Mem'), add([sv(sv_5602664271534004273, esp_0), 0x4])]), 0x804931e, 0x80492e2).

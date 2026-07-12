@@ -172,6 +172,17 @@ possibleVFTableWrite(0x80492c2, 0x8049298, sv_17521718042889320634, 0, sv_154307
 possibleVFTableWrite(0x804933c, 0x8049326, sv_5061944397029144, 0, sv_17986103615984213745, 0x804bec4).
 returnsSelf(0x80491fe).
 returnsSelf(0x8049326).
+symbolClass(0x80491fe, '_ZN4BaseC1Ev', 'Base', 'Base').
+symbolClass(0x8049234, '_ZN4Base5func1Ev', 'Base', func1).
+symbolClass(0x8049268, '_ZN4Base5func2Ev', 'Base', func2).
+symbolClass(0x8049298, '_ZN7DerivedC1Ev', 'Derived', 'Derived').
+symbolClass(0x8049326, '_ZN7DerivedD1Ev', 'Derived', '~Derived').
+symbolClass(0x804934c, '_ZN7DerivedD0Ev', 'Derived', '~Derived').
+symbolClass(0x8049382, '_ZN7Derived5func3Ev', 'Derived', func3).
+symbolProperty(0x80491fe, constructor).
+symbolProperty(0x8049298, constructor).
+symbolProperty(0x8049326, realDestructor).
+symbolProperty(0x804934c, deletingDestructor).
 thisPtrDefinition(sv_15430735338393292723, read([sv(sv_10388361274983084599, 'Mem'), add([sv(sv_9275274021360034056, esp_0), 0x4])]), 0x80492c2, 0x8049298).
 thisPtrDefinition(sv_15431509344129284121, read([sv(sv_10388361274983084599, 'Mem'), add([sv(sv_6587891558171153772, esp_0), 0x4])]), 0, 0x804934c).
 thisPtrDefinition(sv_17986103615984213745, read([sv(sv_10388361274983084599, 'Mem'), add([sv(sv_2163519320994203793, esp_0), 0x4])]), 0x804933c, 0x8049326).

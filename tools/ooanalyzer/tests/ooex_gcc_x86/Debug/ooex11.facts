@@ -229,6 +229,24 @@ returnsSelf(0x8049314).
 returnsSelf(0x8049346).
 returnsSelf(0x8049378).
 returnsSelf(0x80493aa).
+symbolClass(0x80491fc, '_ZN6Inner1C2Ev', 'Inner1', 'Inner1').
+symbolClass(0x8049236, '_ZN6Inner16func11Ev', 'Inner1', func11).
+symbolClass(0x8049250, '_ZN6Inner16func12Ev', 'Inner1', func12).
+symbolClass(0x804926a, '_ZN6Inner2C1Ev', 'Inner2', 'Inner2').
+symbolClass(0x80492ae, '_ZN6Inner26func21Ev', 'Inner2', func21).
+symbolClass(0x80492c8, '_ZN6Inner26func22Ev', 'Inner2', func22).
+symbolClass(0x80492e2, '_ZN7DInner1C1Ev', 'DInner1', 'DInner1').
+symbolClass(0x8049314, '_ZN8DAInner1C1Ev', 'DAInner1', 'DAInner1').
+symbolClass(0x8049346, '_ZN7DInner2C2Ev', 'DInner2', 'DInner2').
+symbolClass(0x8049378, '_ZN8DAInner2C2Ev', 'DAInner2', 'DAInner2').
+symbolClass(0x80493aa, '_ZN4RootC1Ev', 'Root', 'Root').
+symbolProperty(0x80491fc, constructor).
+symbolProperty(0x804926a, constructor).
+symbolProperty(0x80492e2, constructor).
+symbolProperty(0x8049314, constructor).
+symbolProperty(0x8049346, constructor).
+symbolProperty(0x8049378, constructor).
+symbolProperty(0x80493aa, constructor).
 thisPtrDefinition(sv_12885860688189041773, sv(sv_12885860688189041773, ''), 0, 0x8049166).
 thisPtrDefinition(sv_12930677110149568794, read([sv(sv_1055577191124881882, 'Mem'), add([sv(sv_15728735036065404715, esp_0), 0x4])]), 0, 0x80493aa).
 thisPtrDefinition(sv_1344929442150450499, add([read([sv(sv_1055577191124881882, 'Mem'), add([sv(sv_15728735036065404715, esp_0), 0x4])]), 0x10]), 0x80493cc, 0x80493aa).

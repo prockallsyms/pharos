@@ -3,7 +3,7 @@
     "filename": "ooex3.exe",
     "structures": {
         "cls_0x80491f6": {
-            "demangled_name": "",
+            "demangled_name": "Base",
             "members": {
                 "0x0": {
                     "base": false,
@@ -16,19 +16,6 @@
                     "usages": [
                         "0x8049206",
                         "0x8049230"
-                    ]
-                },
-                "0x18": {
-                    "base": false,
-                    "name": "mbr_0x18",
-                    "offset": "0x18",
-                    "parent": false,
-                    "size": 4,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x8049301",
-                        "0x804931b"
                     ]
                 },
                 "0x4": {
@@ -59,33 +46,26 @@
             },
             "methods": {
                 "0x80491f6": {
-                    "demangled_name": "",
+                    "demangled_name": "Base",
                     "ea": "0x80491f6",
-                    "import": false,
-                    "name": "meth_0x80491f6",
-                    "type": "meth"
+                    "import": true,
+                    "name": "_ZN4BaseC1Ev",
+                    "type": "ctor"
                 },
                 "0x8049220": {
-                    "demangled_name": "",
+                    "demangled_name": "func3",
                     "ea": "0x8049220",
-                    "import": false,
-                    "name": "meth_0x8049220",
-                    "type": "meth"
-                },
-                "0x804928c": {
-                    "demangled_name": "",
-                    "ea": "0x804928c",
-                    "import": false,
-                    "name": "meth_0x804928c",
+                    "import": true,
+                    "name": "_ZN4Base5func3Ev",
                     "type": "meth"
                 }
             },
             "name": "cls_0x80491f6",
-            "size": 28,
+            "size": 12,
             "vftables": {}
         },
         "cls_0x8049240": {
-            "demangled_name": "",
+            "demangled_name": "Base2",
             "members": {
                 "0x0": {
                     "base": false,
@@ -128,22 +108,72 @@
             },
             "methods": {
                 "0x8049240": {
-                    "demangled_name": "",
+                    "demangled_name": "Base2",
                     "ea": "0x8049240",
-                    "import": false,
-                    "name": "meth_0x8049240",
-                    "type": "meth"
+                    "import": true,
+                    "name": "_ZN5Base2C2Ev",
+                    "type": "ctor"
                 },
                 "0x804926a": {
-                    "demangled_name": "",
+                    "demangled_name": "func3",
                     "ea": "0x804926a",
-                    "import": false,
-                    "name": "meth_0x804926a",
+                    "import": true,
+                    "name": "_ZN5Base25func3Ev",
                     "type": "meth"
                 }
             },
             "name": "cls_0x8049240",
             "size": 12,
+            "vftables": {}
+        },
+        "cls_0x804928c": {
+            "demangled_name": "Derived",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "cls_0x80491f6_0x0",
+                    "offset": "0x0",
+                    "parent": true,
+                    "size": 12,
+                    "struc": "cls_0x80491f6",
+                    "type": "struc",
+                    "usages": []
+                },
+                "0x18": {
+                    "base": false,
+                    "name": "mbr_0x18",
+                    "offset": "0x18",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x8049301",
+                        "0x804931b"
+                    ]
+                },
+                "0xc": {
+                    "base": false,
+                    "name": "cls_0x8049240_0xc",
+                    "offset": "0xc",
+                    "parent": true,
+                    "size": 12,
+                    "struc": "cls_0x8049240",
+                    "type": "struc",
+                    "usages": []
+                }
+            },
+            "methods": {
+                "0x804928c": {
+                    "demangled_name": "Derived",
+                    "ea": "0x804928c",
+                    "import": true,
+                    "name": "_ZN7DerivedC1Ev",
+                    "type": "ctor"
+                }
+            },
+            "name": "cls_0x804928c",
+            "size": 28,
             "vftables": {}
         }
     },

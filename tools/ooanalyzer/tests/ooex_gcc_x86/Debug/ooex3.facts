@@ -139,6 +139,14 @@ noCallsBefore(0x8049240).
 noCallsBefore(0x804928c).
 returnsSelf(0x80491f6).
 returnsSelf(0x8049240).
+symbolClass(0x80491f6, '_ZN4BaseC1Ev', 'Base', 'Base').
+symbolClass(0x8049220, '_ZN4Base5func3Ev', 'Base', func3).
+symbolClass(0x8049240, '_ZN5Base2C2Ev', 'Base2', 'Base2').
+symbolClass(0x804926a, '_ZN5Base25func3Ev', 'Base2', func3).
+symbolClass(0x804928c, '_ZN7DerivedC1Ev', 'Derived', 'Derived').
+symbolProperty(0x80491f6, constructor).
+symbolProperty(0x8049240, constructor).
+symbolProperty(0x804928c, constructor).
 thisPtrDefinition(sv_13945324981132162283, sv(sv_13945324981132162283, ''), 0, 0x8049186).
 thisPtrDefinition(sv_142888857994987510, read([sv(sv_8133502376825622853, 'Mem'), add([sv(sv_14692237322983200702, esp_0), 0x4])]), 0, 0x804928c).
 thisPtrDefinition(sv_6524222303486448236, add([read([sv(sv_8133502376825622853, 'Mem'), add([sv(sv_14692237322983200702, esp_0), 0x4])]), 0xc]), 0x80492b0, 0x804928c).

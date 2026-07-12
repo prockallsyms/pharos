@@ -155,6 +155,18 @@ returnsSelf(0x40126c).
 returnsSelf(0x401286).
 returnsSelf(0x4012a0).
 returnsSelf(0x4012f8).
+symbolClass(0x4011b0, '_ZN6Inner1C2Ev', 'Inner1', 'Inner1').
+symbolClass(0x4011ee, '_ZN6Inner16func11Ev', 'Inner1', func11).
+symbolClass(0x401208, '_ZN6Inner16func12Ev', 'Inner1', func12).
+symbolClass(0x401222, '_ZN6Inner2C1Ev', 'Inner2', 'Inner2').
+symbolClass(0x40126c, '_ZN6Inner26func21Ev', 'Inner2', func21).
+symbolClass(0x401286, '_ZN6Inner26func22Ev', 'Inner2', func22).
+symbolClass(0x4012a0, '_ZN5GroupC1Ev', 'Group', 'Group').
+symbolClass(0x4012f8, '_ZN4RootC1Ev', 'Root', 'Root').
+symbolProperty(0x4011b0, constructor).
+symbolProperty(0x401222, constructor).
+symbolProperty(0x4012a0, constructor).
+symbolProperty(0x4012f8, constructor).
 thisPtrAllocation(0x401151, 0x401136, sv_10325211924535018419, type_Stack, 0).
 thisPtrDefinition(sv_10325211924535018419, add([sv(sv_6974444257659886968, rsp_0), -0x48]), 0x401151, 0x401136).
 thisPtrDefinition(sv_11947830469601595671, sv(sv_11947830469601595671, rdi_0), 0x40131f, 0x4012f8).

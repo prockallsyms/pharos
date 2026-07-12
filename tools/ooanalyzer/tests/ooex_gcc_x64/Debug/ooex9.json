@@ -3,29 +3,27 @@
     "filename": "ooex9.exe",
     "structures": {
         "0x403c40": {
-            "demangled_name": "",
+            "demangled_name": "D",
             "members": {
                 "0x0": {
                     "base": false,
-                    "name": "vftptr_0x0",
+                    "name": "cls_0x401298_0x0",
                     "offset": "0x0",
-                    "parent": false,
-                    "size": 8,
-                    "struc": "",
-                    "type": "vftptr",
+                    "parent": true,
+                    "size": 12,
+                    "struc": "cls_0x401298",
+                    "type": "struc",
                     "usages": [
-                        "0x4012b3",
-                        "0x4012ba",
                         "0x4013bf"
                     ]
                 },
                 "0x10": {
                     "base": false,
-                    "name": "cls_0x4012fe_0x10",
+                    "name": "D_0x10",
                     "offset": "0x10",
-                    "parent": false,
+                    "parent": true,
                     "size": 12,
-                    "struc": "cls_0x4012fe",
+                    "struc": "D",
                     "type": "struc",
                     "usages": [
                         "0x4013df"
@@ -48,55 +46,28 @@
                     "base": false,
                     "name": "A_0x20",
                     "offset": "0x20",
-                    "parent": false,
+                    "parent": true,
                     "size": 12,
                     "struc": "A",
                     "type": "struc",
                     "usages": [
                         "0x4013d1"
                     ]
-                },
-                "0x8": {
-                    "base": false,
-                    "name": "mbr_0x8",
-                    "offset": "0x8",
-                    "parent": false,
-                    "size": 4,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x4012dd",
-                        "0x4012f8"
-                    ]
                 }
             },
             "methods": {
-                "0x401298": {
-                    "demangled_name": "",
-                    "ea": "0x401298",
-                    "import": false,
-                    "name": "meth_0x401298",
-                    "type": "meth"
-                },
-                "0x4012e8": {
-                    "demangled_name": "",
-                    "ea": "0x4012e8",
-                    "import": false,
-                    "name": "virt_meth_0x4012e8",
-                    "type": "meth"
-                },
                 "0x401364": {
-                    "demangled_name": "",
+                    "demangled_name": "D",
                     "ea": "0x401364",
-                    "import": false,
-                    "name": "ctor_0x401364",
+                    "import": true,
+                    "name": "_ZN1DC1Ev",
                     "type": "ctor"
                 },
                 "0x4013f2": {
-                    "demangled_name": "",
+                    "demangled_name": "get_d",
                     "ea": "0x4013f2",
-                    "import": false,
-                    "name": "virt_meth_0x4013f2",
+                    "import": true,
+                    "name": "_ZN1D5get_dEv",
                     "type": "meth"
                 }
             },
@@ -106,31 +77,42 @@
                 "0x403c40": {
                     "ea": "0x403c40",
                     "entries": {
-                        "0": {
-                            "demangled_name": "",
-                            "ea": "0x4012e8",
-                            "import": false,
-                            "name": "virt_meth_0x4012e8",
-                            "offset": 0,
-                            "type": "meth"
-                        },
                         "1": {
-                            "demangled_name": "",
+                            "demangled_name": "get_d",
                             "ea": "0x4013f2",
-                            "import": false,
-                            "name": "virt_meth_0x4013f2",
+                            "import": true,
+                            "name": "_ZN1D5get_dEv",
                             "offset": 1,
                             "type": "meth"
                         }
                     },
                     "length": 2,
                     "vftptr": "0x0"
+                },
+                "0x403c88": {
+                    "ea": "0x403c88",
+                    "entries": {},
+                    "length": 1,
+                    "vftptr": "0x20"
                 }
             }
         },
         "0x403c68": {
-            "demangled_name": "",
+            "demangled_name": "C",
             "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "vftptr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 8,
+                    "struc": "",
+                    "type": "vftptr",
+                    "usages": [
+                        "0x401319",
+                        "0x401320"
+                    ]
+                },
                 "0x8": {
                     "base": false,
                     "name": "mbr_0x8",
@@ -140,16 +122,24 @@
                     "struc": "",
                     "type": "",
                     "usages": [
+                        "0x401343",
                         "0x40135e"
                     ]
                 }
             },
             "methods": {
+                "0x4012fe": {
+                    "demangled_name": "C",
+                    "ea": "0x4012fe",
+                    "import": true,
+                    "name": "_ZN1CC2Ev",
+                    "type": "ctor"
+                },
                 "0x40134e": {
-                    "demangled_name": "",
+                    "demangled_name": "get_c",
                     "ea": "0x40134e",
-                    "import": false,
-                    "name": "virt_meth_0x40134e",
+                    "import": true,
+                    "name": "_ZN1C5get_cEv",
                     "type": "meth"
                 }
             },
@@ -160,10 +150,10 @@
                     "ea": "0x403c68",
                     "entries": {
                         "0": {
-                            "demangled_name": "",
+                            "demangled_name": "get_c",
                             "ea": "0x40134e",
-                            "import": false,
-                            "name": "virt_meth_0x40134e",
+                            "import": true,
+                            "name": "_ZN1C5get_cEv",
                             "offset": 0,
                             "type": "meth"
                         }
@@ -173,23 +163,8 @@
                 }
             }
         },
-        "0x403c88": {
-            "demangled_name": "",
-            "members": {},
-            "methods": {},
-            "name": "D",
-            "size": 0,
-            "vftables": {
-                "0x403c88": {
-                    "ea": "0x403c88",
-                    "entries": {},
-                    "length": 1,
-                    "vftptr": "0x0"
-                }
-            }
-        },
         "A": {
-            "demangled_name": "",
+            "demangled_name": "A",
             "members": {
                 "0x0": {
                     "base": false,
@@ -219,17 +194,17 @@
             },
             "methods": {
                 "0x40125a": {
-                    "demangled_name": "",
+                    "demangled_name": "A",
                     "ea": "0x40125a",
-                    "import": false,
-                    "name": "ctor_0x40125a",
+                    "import": true,
+                    "name": "_ZN1AC2Ev",
                     "type": "ctor"
                 },
                 "0x401282": {
-                    "demangled_name": "",
+                    "demangled_name": "get_a",
                     "ea": "0x401282",
-                    "import": false,
-                    "name": "virt_meth_0x401282",
+                    "import": true,
+                    "name": "_ZN1A5get_aEv",
                     "type": "meth"
                 }
             },
@@ -240,10 +215,10 @@
                     "ea": "0x403d58",
                     "entries": {
                         "0": {
-                            "demangled_name": "",
+                            "demangled_name": "get_a",
                             "ea": "0x401282",
-                            "import": false,
-                            "name": "virt_meth_0x401282",
+                            "import": true,
+                            "name": "_ZN1A5get_aEv",
                             "offset": 0,
                             "type": "meth"
                         }
@@ -253,8 +228,8 @@
                 }
             }
         },
-        "cls_0x4012fe": {
-            "demangled_name": "",
+        "cls_0x401298": {
+            "demangled_name": "B",
             "members": {
                 "0x0": {
                     "base": false,
@@ -265,8 +240,8 @@
                     "struc": "",
                     "type": "",
                     "usages": [
-                        "0x401319",
-                        "0x401320"
+                        "0x4012b3",
+                        "0x4012ba"
                     ]
                 },
                 "0x8": {
@@ -278,20 +253,28 @@
                     "struc": "",
                     "type": "",
                     "usages": [
-                        "0x401343"
+                        "0x4012dd",
+                        "0x4012f8"
                     ]
                 }
             },
             "methods": {
-                "0x4012fe": {
-                    "demangled_name": "",
-                    "ea": "0x4012fe",
-                    "import": false,
-                    "name": "ctor_0x4012fe",
+                "0x401298": {
+                    "demangled_name": "B",
+                    "ea": "0x401298",
+                    "import": true,
+                    "name": "_ZN1BC2Ev",
                     "type": "ctor"
+                },
+                "0x4012e8": {
+                    "demangled_name": "get_b",
+                    "ea": "0x4012e8",
+                    "import": true,
+                    "name": "_ZN1B5get_bEv",
+                    "type": "meth"
                 }
             },
-            "name": "cls_0x4012fe",
+            "name": "cls_0x401298",
             "size": 12,
             "vftables": {}
         }
