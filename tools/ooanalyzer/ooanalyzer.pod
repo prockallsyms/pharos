@@ -180,10 +180,16 @@ new/delete, and is exercised by the C<ooex_gcc_x64>, C<ooex_clang_x64>, and
 C<ooex_gcc_x86> regression tests.  When the binary has Itanium C++ ABI RTTI
 (the usual case for polymorphic classes on GCC/Clang), OOAnalyzer parses the
 type_info structures to recover real class B<names> (e.g. C<Shape>, C<Circle>)
-instead of synthetic C<cls_0x...> names.  Two limitations remain relative to
-MSVC: RTTI-derived B<inheritance> is not yet wired into the class model (base
-classes without their own vtable are not linked), and 32-bit i386 recovery is
-somewhat less precise than x86-64 because the
+instead of synthetic C<cls_0x...> names; RTTI is stored in read-only data and
+relocations, so class names are recovered even from stripped binaries.  When
+the binary retains its symbol table (i.e. is not stripped), OOAnalyzer also
+demangles the C++ method symbols to recover real B<method names> and to flag
+constructors and destructors; this additionally improves class recovery
+accuracy (for example it reduces the 32-bit over-segmentation described below).
+One limitation remains relative to MSVC: RTTI-derived B<inheritance> is not yet
+wired into the class model (base classes without their own vtable are not
+linked), and 32-bit i386 recovery is somewhat less precise than x86-64 because
+the
 System V i386 ABI passes the this-pointer on the stack (rather than in a
 register), which makes cross-method object-identity tracking harder and can
 over-segment related objects into separate classes.  ARM and other non-x86
