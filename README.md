@@ -46,9 +46,11 @@ members and methods by tracking object pointers between functions in the program
 implementation of this tool was named "Objdigger", but it was renamed to reflect a substantial
 redesign using Prolog rules to recover the object attributes.  The tool supports 32-bit x86
 executables compiled by Microsoft Visual C++, and 64-bit x86-64 and 32-bit i386 Linux ELF
-executables and shared libraries compiled by GCC or Clang (System V ABI, non-RTTI recovery;
-Itanium RTTI and ARM are not yet supported; 32-bit i386 recovery is less precise than x86-64
-because the this-pointer is passed on the stack).  For more
+executables and shared libraries compiled by GCC or Clang (System V ABI).  On ELF it recovers
+classes, members, methods, constructors/destructors, heap new/delete, and real class names from
+Itanium C++ ABI RTTI; RTTI-derived inheritance is not yet wired in and ARM is not yet supported
+(32-bit i386 recovery is also less precise than x86-64 because the this-pointer is passed on the
+stack).  For more
 detailed instructons on how to run OOAnalyzer on very large executables, see these
 [notes](share/prolog/oorules/README.md).
 

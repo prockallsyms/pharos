@@ -8,6 +8,14 @@
 
 **Tech Stack:** C++14 (`libpharos/`), `<cxxabi.h>` `abi::__cxa_demangle`, SWI-Prolog (`share/prolog/oorules/`), ROSE (relocation + memory access), CTest golden tests, GCC/Clang for fixtures.
 
+## Implementation Status — 2026-07-11
+
+**Class-NAME recovery: DONE + tested.** Phases 1–3 (C++ typeinfo parsing → `itaniumRTTI`/`itaniumRTTIBase`/`itaniumVFTableTypeInfo` facts, `abi::__cxa_demangle` wrapper) and the Phase 4 **names** path (`reasonRTTIInformation` Itanium clause → `finalVFTable` name → JSON) are implemented and verified: polymorphic ELF samples (`ooex4/5/6/8/9/10/11`, `oopoly`, x86-64 + i386) recover real class names (`Shape`, `Circle`, …). Commits `4627bed` (C++ parse), `968c24a` (names Prolog), `4fd9615` (goldens). A kind-gate (only parse a type_info whose vptr relocates to a `__cxxabiv1` vtable) rejects false positives. All 54 ELF cases pass; MSVC unaffected (SYSV-gated). `ooex9`-x86 excluded (integrated-vs-`ooprolog` JSON divergence on the most complex 32-bit sample; recovery itself is deterministic/correct).
+
+**RTTI-driven INHERITANCE: NOT done (the remaining #2 work).** `itaniumRTTIBase` facts are emitted, but they are not yet turned into `factDerivedClass`/`finalInheritance`. Doing so needs an `itaniumTI2Class`-style mapping that synthesizes class identities for base type_infos that have no vtable of their own (e.g. an abstract `Shape`), mirroring MSVC's `rTTITDA2Class`. That is deep, higher-risk solver integration (class-identity creation + `reasonDerivedClass` clause) and was deliberately not attempted in this pass to avoid destabilizing the reasoning. Phase 4 (inheritance), Phase 5, and Phase 6 (inheritance goldens) remain.
+
+**Limitations:** libstdc++ only (`__cxxabiv1`; libc++ `_ZTVNSt3__1…` not matched); statically-linked libstdc++ (no `__cxxabiv1` relocation) would not identify typeinfo kind; method names still synthetic (RTTI gives class names, not method names).
+
 ## Global Constraints
 
 - **Do not touch the MSVC RTTI path.** MSVC `rTTI*` facts, `rtti.pl`, `datatypes.hpp` MSVC structs, and `demangle.cpp` (VisualStudioDemangler) stay as-is. Itanium is *parallel*, gated on SYSV ABI (`ds.get_abi()` ∈ {SYSV_32, SYSV_64}).
