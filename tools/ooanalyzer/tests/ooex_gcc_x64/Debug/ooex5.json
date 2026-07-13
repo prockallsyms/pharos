@@ -1,352 +1,284 @@
 {
-    "filemd5": "C9BD1A766FCBFD8E91133BA446BFACF7",
-    "filename": "ooex5.exe",
-    "structures": {
-        "0x403d08": {
-            "demangled_name": "Derived",
-            "members": {
-                "0x0": {
-                    "base": false,
-                    "name": "Base_0x0",
-                    "offset": "0x0",
-                    "parent": true,
-                    "size": 20,
-                    "struc": "Base",
-                    "type": "struc",
-                    "usages": [
-                        "0x40136f"
-                    ]
-                },
-                "0x18": {
-                    "base": false,
-                    "name": "Base2_0x18",
-                    "offset": "0x18",
-                    "parent": false,
-                    "size": 20,
-                    "struc": "Base2",
-                    "type": "struc",
-                    "usages": [
-                        "0x40137d"
-                    ]
-                },
-                "0x2c": {
-                    "base": false,
-                    "name": "mbr_0x2c",
-                    "offset": "0x2c",
-                    "parent": false,
-                    "size": 4,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x4013c8",
-                        "0x4013e1",
-                        "0x4013f8",
-                        "0x40141a"
-                    ]
-                }
-            },
-            "methods": {
-                "0x401338": {
-                    "demangled_name": "Derived",
-                    "ea": "0x401338",
-                    "import": true,
-                    "name": "_ZN7DerivedC1Ev",
-                    "type": "ctor"
-                },
-                "0x4013e8": {
-                    "demangled_name": "func4",
-                    "ea": "0x4013e8",
-                    "import": true,
-                    "name": "_ZN7Derived5func4Ev",
-                    "type": "meth"
-                },
-                "0x40140a": {
-                    "demangled_name": "func3",
-                    "ea": "0x40140a",
-                    "import": true,
-                    "name": "_ZN7Derived5func3Ev",
-                    "type": "meth"
-                }
-            },
-            "name": "Derived",
-            "size": 48,
-            "vftables": {
-                "0x403d08": {
-                    "ea": "0x403d08",
-                    "entries": {
-                        "2": {
-                            "demangled_name": "func3",
-                            "ea": "0x40140a",
-                            "import": true,
-                            "name": "_ZN7Derived5func3Ev",
-                            "offset": 2,
-                            "type": "meth"
-                        },
-                        "3": {
-                            "demangled_name": "func4",
-                            "ea": "0x4013e8",
-                            "import": true,
-                            "name": "_ZN7Derived5func4Ev",
-                            "offset": 3,
-                            "type": "meth"
-                        }
-                    },
-                    "length": 4,
-                    "vftptr": "0x0"
-                }
-            }
-        },
-        "0x403d38": {
-            "demangled_name": "non-virtual thunk to Derived",
-            "members": {},
-            "methods": {
-                "0x401400": {
-                    "demangled_name": "func4",
-                    "ea": "0x401400",
-                    "import": true,
-                    "name": "_ZThn24_N7Derived5func4Ev",
-                    "type": "meth"
-                }
-            },
-            "name": "Derived",
-            "size": 0,
-            "vftables": {
-                "0x403d38": {
-                    "ea": "0x403d38",
-                    "entries": {
-                        "2": {
-                            "demangled_name": "func4",
-                            "ea": "0x401400",
-                            "import": true,
-                            "name": "_ZThn24_N7Derived5func4Ev",
-                            "offset": 2,
-                            "type": "meth"
-                        }
-                    },
-                    "length": 3,
-                    "vftptr": "0x0"
-                }
-            }
-        },
-        "Base": {
-            "demangled_name": "Base",
-            "members": {
-                "0x0": {
-                    "base": false,
-                    "name": "vftptr_0x0",
-                    "offset": "0x0",
-                    "parent": false,
-                    "size": 8,
-                    "struc": "",
-                    "type": "vftptr",
-                    "usages": [
-                        "0x40120f"
-                    ]
-                },
-                "0x10": {
-                    "base": false,
-                    "name": "mbr_0x10",
-                    "offset": "0x10",
-                    "parent": false,
-                    "size": 4,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x401229",
-                        "0x401257",
-                        "0x401289"
-                    ]
-                },
-                "0x8": {
-                    "base": false,
-                    "name": "mbr_0x8",
-                    "offset": "0x8",
-                    "parent": false,
-                    "size": 4,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x401216",
-                        "0x401244",
-                        "0x401276"
-                    ]
-                },
-                "0xc": {
-                    "base": false,
-                    "name": "mbr_0xc",
-                    "offset": "0xc",
-                    "parent": false,
-                    "size": 1,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x401221",
-                        "0x40124f",
-                        "0x401281"
-                    ]
-                }
-            },
-            "methods": {
-                "0x4011f8": {
-                    "demangled_name": "Base",
-                    "ea": "0x4011f8",
-                    "import": true,
-                    "name": "_ZN4BaseC1Ev",
-                    "type": "ctor"
-                },
-                "0x401234": {
-                    "demangled_name": "func1",
-                    "ea": "0x401234",
-                    "import": true,
-                    "name": "_ZN4Base5func1Ev",
-                    "type": "meth"
-                },
-                "0x401266": {
-                    "demangled_name": "func2",
-                    "ea": "0x401266",
-                    "import": true,
-                    "name": "_ZN4Base5func2Ev",
-                    "type": "meth"
-                }
-            },
-            "name": "Base",
-            "size": 20,
-            "vftables": {
-                "0x403d88": {
-                    "ea": "0x403d88",
-                    "entries": {
-                        "0": {
-                            "demangled_name": "func1",
-                            "ea": "0x401234",
-                            "import": true,
-                            "name": "_ZN4Base5func1Ev",
-                            "offset": 0,
-                            "type": "meth"
-                        },
-                        "1": {
-                            "demangled_name": "func2",
-                            "ea": "0x401266",
-                            "import": true,
-                            "name": "_ZN4Base5func2Ev",
-                            "offset": 1,
-                            "type": "meth"
-                        }
-                    },
-                    "length": 2,
-                    "vftptr": "0x0"
-                }
-            }
-        },
-        "Base2": {
-            "demangled_name": "Base2",
-            "members": {
-                "0x0": {
-                    "base": false,
-                    "name": "vftptr_0x0",
-                    "offset": "0x0",
-                    "parent": false,
-                    "size": 8,
-                    "struc": "",
-                    "type": "vftptr",
-                    "usages": [
-                        "0x4012af"
-                    ]
-                },
-                "0x10": {
-                    "base": false,
-                    "name": "mbr_0x10",
-                    "offset": "0x10",
-                    "parent": false,
-                    "size": 4,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x4012c9",
-                        "0x4012f7",
-                        "0x401329"
-                    ]
-                },
-                "0x8": {
-                    "base": false,
-                    "name": "mbr_0x8",
-                    "offset": "0x8",
-                    "parent": false,
-                    "size": 4,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x4012b6",
-                        "0x4012e4",
-                        "0x401316"
-                    ]
-                },
-                "0xc": {
-                    "base": false,
-                    "name": "mbr_0xc",
-                    "offset": "0xc",
-                    "parent": false,
-                    "size": 1,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x4012c1",
-                        "0x4012ef",
-                        "0x401321"
-                    ]
-                }
-            },
-            "methods": {
-                "0x401298": {
-                    "demangled_name": "Base2",
-                    "ea": "0x401298",
-                    "import": true,
-                    "name": "_ZN5Base2C2Ev",
-                    "type": "ctor"
-                },
-                "0x4012d4": {
-                    "demangled_name": "func1",
-                    "ea": "0x4012d4",
-                    "import": true,
-                    "name": "_ZN5Base25func1Ev",
-                    "type": "meth"
-                },
-                "0x401306": {
-                    "demangled_name": "func2",
-                    "ea": "0x401306",
-                    "import": true,
-                    "name": "_ZN5Base25func2Ev",
-                    "type": "meth"
-                }
-            },
-            "name": "Base2",
-            "size": 20,
-            "vftables": {
-                "0x403d60": {
-                    "ea": "0x403d60",
-                    "entries": {
-                        "0": {
-                            "demangled_name": "func1",
-                            "ea": "0x4012d4",
-                            "import": true,
-                            "name": "_ZN5Base25func1Ev",
-                            "offset": 0,
-                            "type": "meth"
-                        },
-                        "1": {
-                            "demangled_name": "func2",
-                            "ea": "0x401306",
-                            "import": true,
-                            "name": "_ZN5Base25func2Ev",
-                            "offset": 1,
-                            "type": "meth"
-                        }
-                    },
-                    "length": 2,
-                    "vftptr": "0x0"
-                }
-            }
-        }
+  "filemd5":"C9BD1A766FCBFD8E91133BA446BFACF7",
+  "filename":"ooex5.exe",
+  "structures": {
+    "Base": {
+      "demangled_name":"Base",
+      "members": {
+	"0x0": {
+	  "base":false,
+	  "name":"vftptr_0x0",
+	  "offset":"0x0",
+	  "parent":false,
+	  "size":8,
+	  "struc":"",
+	  "type":"vftptr",
+	  "usages": ["0x40120f" ]
+	},
+	"0x10": {
+	  "base":false,
+	  "name":"mbr_0x10",
+	  "offset":"0x10",
+	  "parent":false,
+	  "size":4,
+	  "struc":"",
+	  "type":"",
+	  "usages": ["0x401229", "0x401257", "0x401289" ]
+	},
+	"0x8": {
+	  "base":false,
+	  "name":"mbr_0x8",
+	  "offset":"0x8",
+	  "parent":false,
+	  "size":4,
+	  "struc":"",
+	  "type":"",
+	  "usages": ["0x401216", "0x401244", "0x401276" ]
+	},
+	"0xc": {
+	  "base":false,
+	  "name":"mbr_0xc",
+	  "offset":"0xc",
+	  "parent":false,
+	  "size":1,
+	  "struc":"",
+	  "type":"",
+	  "usages": ["0x401221", "0x40124f", "0x401281" ]
+	}
+      },
+      "methods": {
+	"0x4011f8": {
+	  "demangled_name":"Base",
+	  "ea":"0x4011f8",
+	  "import":true,
+	  "name":"_ZN4BaseC1Ev",
+	  "type":"ctor"
+	},
+	"0x401234": {
+	  "demangled_name":"func1",
+	  "ea":"0x401234",
+	  "import":true,
+	  "name":"_ZN4Base5func1Ev",
+	  "type":"meth"
+	},
+	"0x401266": {
+	  "demangled_name":"func2",
+	  "ea":"0x401266",
+	  "import":true,
+	  "name":"_ZN4Base5func2Ev",
+	  "type":"meth"
+	}
+      },
+      "name":"Base",
+      "size":20,
+      "vftables": {
+	"0x403d88": {
+	  "ea":"0x403d88",
+	  "entries": {
+	    "0": {
+	      "demangled_name":"func1",
+	      "ea":"0x401234",
+	      "import":true,
+	      "name":"_ZN4Base5func1Ev",
+	      "offset":0,
+	      "type":"meth"
+	    },
+	    "1": {
+	      "demangled_name":"func2",
+	      "ea":"0x401266",
+	      "import":true,
+	      "name":"_ZN4Base5func2Ev",
+	      "offset":1,
+	      "type":"meth"
+	    }
+	  },
+	  "length":2,
+	  "vftptr":"0x0"
+	}
+      }
     },
-    "vcalls": {},
-    "version": "2.2.0"
+    "Base2": {
+      "demangled_name":"Base2",
+      "members": {
+	"0x0": {
+	  "base":false,
+	  "name":"vftptr_0x0",
+	  "offset":"0x0",
+	  "parent":false,
+	  "size":8,
+	  "struc":"",
+	  "type":"vftptr",
+	  "usages": ["0x4012af" ]
+	},
+	"0x10": {
+	  "base":false,
+	  "name":"mbr_0x10",
+	  "offset":"0x10",
+	  "parent":false,
+	  "size":4,
+	  "struc":"",
+	  "type":"",
+	  "usages": ["0x4012c9", "0x4012f7", "0x401329" ]
+	},
+	"0x8": {
+	  "base":false,
+	  "name":"mbr_0x8",
+	  "offset":"0x8",
+	  "parent":false,
+	  "size":4,
+	  "struc":"",
+	  "type":"",
+	  "usages": ["0x4012b6", "0x4012e4", "0x401316" ]
+	},
+	"0xc": {
+	  "base":false,
+	  "name":"mbr_0xc",
+	  "offset":"0xc",
+	  "parent":false,
+	  "size":1,
+	  "struc":"",
+	  "type":"",
+	  "usages": ["0x4012c1", "0x4012ef", "0x401321" ]
+	}
+      },
+      "methods": {
+	"0x401298": {
+	  "demangled_name":"Base2",
+	  "ea":"0x401298",
+	  "import":true,
+	  "name":"_ZN5Base2C2Ev",
+	  "type":"ctor"
+	},
+	"0x4012d4": {
+	  "demangled_name":"func1",
+	  "ea":"0x4012d4",
+	  "import":true,
+	  "name":"_ZN5Base25func1Ev",
+	  "type":"meth"
+	},
+	"0x401306": {
+	  "demangled_name":"func2",
+	  "ea":"0x401306",
+	  "import":true,
+	  "name":"_ZN5Base25func2Ev",
+	  "type":"meth"
+	}
+      },
+      "name":"Base2",
+      "size":20,
+      "vftables": {
+	"0x403d60": {
+	  "ea":"0x403d60",
+	  "entries": {
+	    "0": {
+	      "demangled_name":"func1",
+	      "ea":"0x4012d4",
+	      "import":true,
+	      "name":"_ZN5Base25func1Ev",
+	      "offset":0,
+	      "type":"meth"
+	    },
+	    "1": {
+	      "demangled_name":"func2",
+	      "ea":"0x401306",
+	      "import":true,
+	      "name":"_ZN5Base25func2Ev",
+	      "offset":1,
+	      "type":"meth"
+	    }
+	  },
+	  "length":2,
+	  "vftptr":"0x0"
+	}
+      }
+    },
+    "Derived": {
+      "demangled_name":"Derived",
+      "members": {
+	"0x0": {
+	  "base":false,
+	  "name":"Base_0x0",
+	  "offset":"0x0",
+	  "parent":true,
+	  "size":20,
+	  "struc":"Base",
+	  "type":"struc",
+	  "usages": ["0x40136f" ]
+	},
+	"0x18": {
+	  "base":false,
+	  "name":"Base2_0x18",
+	  "offset":"0x18",
+	  "parent":true,
+	  "size":20,
+	  "struc":"Base2",
+	  "type":"struc",
+	  "usages": ["0x40137d" ]
+	},
+	"0x2c": {
+	  "base":false,
+	  "name":"mbr_0x2c",
+	  "offset":"0x2c",
+	  "parent":false,
+	  "size":4,
+	  "struc":"",
+	  "type":"",
+	  "usages": ["0x4013c8", "0x4013e1", "0x4013f8", "0x40141a" ]
+	}
+      },
+      "methods": {
+	"0x401338": {
+	  "demangled_name":"Derived",
+	  "ea":"0x401338",
+	  "import":true,
+	  "name":"_ZN7DerivedC1Ev",
+	  "type":"ctor"
+	},
+	"0x4013e8": {
+	  "demangled_name":"func4",
+	  "ea":"0x4013e8",
+	  "import":true,
+	  "name":"_ZN7Derived5func4Ev",
+	  "type":"meth"
+	},
+	"0x40140a": {
+	  "demangled_name":"func3",
+	  "ea":"0x40140a",
+	  "import":true,
+	  "name":"_ZN7Derived5func3Ev",
+	  "type":"meth"
+	}
+      },
+      "name":"Derived",
+      "size":48,
+      "vftables": {
+	"0x403d08": {
+	  "ea":"0x403d08",
+	  "entries": {
+	    "2": {
+	      "demangled_name":"func3",
+	      "ea":"0x40140a",
+	      "import":true,
+	      "name":"_ZN7Derived5func3Ev",
+	      "offset":2,
+	      "type":"meth"
+	    },
+	    "3": {
+	      "demangled_name":"func4",
+	      "ea":"0x4013e8",
+	      "import":true,
+	      "name":"_ZN7Derived5func4Ev",
+	      "offset":3,
+	      "type":"meth"
+	    }
+	  },
+	  "length":4,
+	  "vftptr":"0x0"
+	},
+	"0x403d38": {"ea":"0x403d38", "entries": {}, "length":3, "vftptr":"0x18"}
+      }
+    }
+  },
+  "vcalls": {},
+  "version":"2.2.0"
 }

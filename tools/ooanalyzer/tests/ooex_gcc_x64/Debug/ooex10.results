@@ -15,6 +15,7 @@ finalDemangledName(0x4012f8, '_ZN4RootC1Ev', 'Root', 'Root').
 finalEmbeddedObject(0x403d18, 0x18, 0x403d58, likely).
 finalFileInfo('C37980288C930B574BA8452CA3F724F1', 'ooex10.exe').
 finalInheritance(0x403cd8, 0x403d18, 0, 0x403cd8, false).
+finalInheritance(0x403d18, 0x403d58, 0x18, 0x403d38, false).
 finalInheritance(0x403d18, 0x403d78, 0, 0x403d18, false).
 finalMember(0x403cd8, 0x34, [0x4], certain).
 finalMember(0x403d18, 0x30, [0x4], certain).

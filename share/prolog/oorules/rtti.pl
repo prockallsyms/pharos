@@ -171,6 +171,27 @@ reasonRTTIInformation(VFTableAddress, TypeInfo, RTTIName) :-
     itaniumRTTI(TypeInfo, RTTIName),
     factVFTable(VFTableAddress).
 
+% Itanium C++ ABI: map a type_info object to the class that owns it.  This is the Itanium
+% analog of rTTITDA2Class, and it is what lets itaniumRTTIBase edges drive inheritance.
+:- table itaniumTI2Class/2 as incremental.
+itaniumTI2Class(TypeInfo, Class) :-
+    ( % Route 1 (preferred): the type_info's class has a detected vftable -- the polymorphic
+      % classes that own an installation (the derived classes in a hierarchy).  This is the
+      % same mapping reasonRTTIInformation uses.  Committing to it when a vftable exists keeps a
+      % vftable-bearing class from ALSO mapping to its constructor-only fragment, which would
+      % otherwise inject cross-fragment inheritance edges and destabilise class unification.
+      itaniumVFTableTypeInfo(VFTable, TypeInfo)
+    -> find(VFTable, Class)
+    ; % Route 2 (fallback): a base whose vftable was never installed/detected (a vtable-less
+      % base subobject never instantiated on its own) has no itaniumVFTableTypeInfo.  Bridge it
+      % through the demangled RTTI name matching a method symbol's class name.  Needs method
+      % symbols (non-stripped); a stripped vtable-less base cannot be identified this way.
+      itaniumRTTI(TypeInfo, RTTIName),
+      RTTIName \= '',
+      symbolClass(Method, _MangledName, RTTIName, _MethodName),
+      find(Method, Class)
+    ).
+
 % ============================================================================================
 % Validation
 % ============================================================================================

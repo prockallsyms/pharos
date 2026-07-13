@@ -12,10 +12,10 @@ finalDemangledName(0x4013f2, '_ZN9RectangleC1Ev', 'Rectangle', 'Rectangle').
 finalDemangledName(0x401424, '_ZN6CircleC1Ev', 'Circle', 'Circle').
 finalDemangledName(0x401456, '_ZN8TriangleC1Ev', 'Triangle', 'Triangle').
 finalFileInfo('D12988820BB7CD19389DBC5F92A4D654', 'liboopoly.exe').
+finalInheritance(0x403d20, 0x4013d0, 0, 0x403d20, false).
+finalInheritance(0x403d38, 0x4013d0, 0, 0x403d38, false).
+finalInheritance(0x403d50, 0x4013d0, 0, 0x403d50, false).
 finalMember(0x4013d0, 0, [0x8], certain).
-finalMember(0x403d20, 0, [0x8], certain).
-finalMember(0x403d38, 0, [0x8], certain).
-finalMember(0x403d50, 0, [0x8], certain).
 finalMemberAccess(0x4013d0, 0, 0x8, [0x4013eb]).
 finalMemberAccess(0x403d20, 0, 0x8, [0x401481]).
 finalMemberAccess(0x403d38, 0, 0x8, [0x40144f]).

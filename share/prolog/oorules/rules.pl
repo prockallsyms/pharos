@@ -1808,6 +1808,7 @@ reasonNOTEmbeddedObject(Class, EmbeddedClass, Offset) :-
 :- table reasonDerivedClass_D/3 as incremental.
 :- table reasonDerivedClass_E/3 as incremental.
 :- table reasonDerivedClass_F/3 as incremental.
+:- table reasonDerivedClass_G/3 as incremental.
 
 reasonDerivedClass(DerivedClass, BaseClass, ObjectOffset) :-
     %logwarnln('Recomputing reasonDerivedClass...'),
@@ -1816,7 +1817,8 @@ reasonDerivedClass(DerivedClass, BaseClass, ObjectOffset) :-
         reasonDerivedClass_C(DerivedClass, BaseClass, ObjectOffset),
         reasonDerivedClass_D(DerivedClass, BaseClass, ObjectOffset),
         reasonDerivedClass_E(DerivedClass, BaseClass, ObjectOffset),
-        reasonDerivedClass_F(DerivedClass, BaseClass, ObjectOffset)
+        reasonDerivedClass_F(DerivedClass, BaseClass, ObjectOffset),
+        reasonDerivedClass_G(DerivedClass, BaseClass, ObjectOffset)
       ]).
 
 % Because it is already known to be true.
@@ -2017,6 +2019,21 @@ reasonDerivedClass_F(DerivedClass, BaseClass, Offset) :-
     logtraceln('~@~Q.', [not(factDerivedClass(DerivedClass, BaseClass, Offset)),
                          reasonDerivedClass_F(DerivedClass, BaseClass, Offset,
                                               VBTableAddress)]).
+
+% Because Itanium C++ ABI RTTI (ELF/System V) tells us so for a non-virtual base class.  This is
+% the Itanium analog of reasonDerivedClass_D: the __vmi/__si type_info records each base and its
+% offset directly, so this is a strong (RTTI-backed) inheritance conclusion.  Virtual bases
+% (Virtual flag = 1) carry a vtable offset, not an object offset, and are left for later work.
+% The rule naturally does nothing on MSVC/PE (no itaniumRTTIBase facts exist there).
+reasonDerivedClass_G(DerivedClass, BaseClass, Offset) :-
+    itaniumRTTIBase(DerivedTypeInfo, BaseTypeInfo, Offset, 0, _Public),
+    itaniumTI2Class(DerivedTypeInfo, DerivedClass),
+    itaniumTI2Class(BaseTypeInfo, BaseClass),
+    iso_dif(BaseClass, DerivedClass),
+    % Debugging
+    logtraceln('~@~Q.', [not(factDerivedClass(DerivedClass, BaseClass, Offset)),
+                         reasonDerivedClass_G(DerivedTypeInfo, BaseTypeInfo, DerivedClass,
+                                              BaseClass, Offset)]).
 
 % --------------------------------------------------------------------------------------------
 :- table reasonNOTDerivedClass/3 as incremental.

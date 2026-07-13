@@ -7,12 +7,12 @@
       "members": {
 	"0x0": {
 	  "base":false,
-	  "name":"vftptr_0x0",
+	  "name":"cls_0x4013d0_0x0",
 	  "offset":"0x0",
-	  "parent":false,
+	  "parent":true,
 	  "size":8,
-	  "struc":"",
-	  "type":"vftptr",
+	  "struc":"cls_0x4013d0",
+	  "type":"struc",
 	  "usages": ["0x40144f" ]
 	}
       },
@@ -57,12 +57,12 @@
       "members": {
 	"0x0": {
 	  "base":false,
-	  "name":"vftptr_0x0",
+	  "name":"cls_0x4013d0_0x0",
 	  "offset":"0x0",
-	  "parent":false,
+	  "parent":true,
 	  "size":8,
-	  "struc":"",
-	  "type":"vftptr",
+	  "struc":"cls_0x4013d0",
+	  "type":"struc",
 	  "usages": ["0x40141d" ]
 	}
       },
@@ -107,12 +107,12 @@
       "members": {
 	"0x0": {
 	  "base":false,
-	  "name":"vftptr_0x0",
+	  "name":"cls_0x4013d0_0x0",
 	  "offset":"0x0",
-	  "parent":false,
+	  "parent":true,
 	  "size":8,
-	  "struc":"",
-	  "type":"vftptr",
+	  "struc":"cls_0x4013d0",
+	  "type":"struc",
 	  "usages": ["0x401481" ]
 	}
       },
