@@ -25,7 +25,7 @@ virtual, RTTI) unless noted; plus a real distro library.
 
 ## Remaining limitations (documented, not fixed)
 
-1. ~~**Shared objects (`.so`): vftable-install detection fails**~~ **FIXED 2026-07-13** (`cd6486e`) — see the deep-dive below. `.so`s now recover polymorphic classes + RTTI names identically to executables. Remaining sub-gap: `finalInheritance` edges aren't yet *concluded* on `.so` (the layout analysis that derives them on an executable doesn't fire through PLT-indirect base-ctor calls); the `itaniumRTTIBase` facts are present and will drive these once RTTI-driven inheritance is wired.
+1. ~~**Shared objects (`.so`): vftable-install detection fails**~~ **FIXED 2026-07-13** (`cd6486e`) — see the deep-dive below. `.so`s now recover polymorphic classes + RTTI names identically to executables. The `.so` `finalInheritance` gap is also now closed by RTTI-driven inheritance (`0fcb919`, see below).
 2. **Optimized (`-O2`) code**: devirtualization + inlining reduce or eliminate recoverable OO structure. Inherent and universal (affects MSVC too); worse on trivial programs.
 3. **Large binaries**: need the documented tuning (`--no-semantics`, `--threads`, per-function timeout, or the serialized multi-step flow) to complete in reasonable time/memory.
 4. **Golden-test flow flakiness**: on some complex/PIE binaries the integrated `ooanalyzer` and standalone `ooprolog` flows produce divergent JSON (a test-harness artifact; the integrated recovery a user gets is correct and deterministic). This is why `ooex9-x86` and a PIE golden are not in the CI set.
@@ -63,9 +63,22 @@ Matching only `R_X86_64_GLOB_DAT` silently matches nothing.
 
 **Verified:** `oopoly.so` recovers 4 classes + RTTI names identical to the exe; regression fixture
 `liboopoly` added; all ELF + MSVC ooanalyzer/partitioner tests pass. Gated to 64-bit (i386 REL
-in-place addends unhandled). Remaining: `finalInheritance` edges not yet concluded on `.so`
-(RTTI-driven inheritance, next).
+in-place addends unhandled).
+
+## RTTI-driven inheritance from Itanium type_info (`0fcb919`, 2026-07-13)
+
+Wire `itaniumRTTIBase` facts into inheritance recovery (Itanium analog of MSVC
+`reasonDerivedClass_D`). `itaniumTI2Class/2` (rtti.pl) maps a type_info → class id: route 1
+(preferred, committed) via a detected vftable; route 2 (fallback, vtable-less bases) via the
+demangled RTTI name matching a method symbol's class name (needs non-stripped). `reasonDerivedClass_G/3`
+(rules.pl) turns each non-virtual `itaniumRTTIBase` edge into `factDerivedClass`. Recovers
+multiple-inheritance/diamond bases the layout analysis missed — `ooex5` (+Derived→Base2, and drops
+a spurious thunk-class), `ooex8` (+D→B, D→C), `ooex10` (+Group→Inner2), and the `.so` `liboopoly`
+(+all three →Shape edges, previously zero). Inert on MSVC/PE. **Remaining:** virtual bases (the
+`itaniumRTTIBase` offset is a vtable offset there, not an object offset — deferred); classes are
+still fragmented into vftable-class + ctor-class on some diamonds (pre-existing, not worsened);
+route 2 can't identify a *stripped* vtable-less base.
 
 ## Net field-readiness
 
-PIE executables and stripped binaries — the two most common real-world conditions — now work for class recovery (+ names on PIE, + names when not stripped). **Shared objects (`.so`) now recover polymorphic classes + RTTI names** (`cd6486e`), closing the biggest field gap. Real libraries work with the documented large-file tuning. Remaining ELF gap: RTTI-driven inheritance edges on `.so` (and unifying fragmented diamond hierarchies) — next.
+PIE executables and stripped binaries — the two most common real-world conditions — now work for class recovery (+ names on PIE, + names when not stripped). **Shared objects (`.so`) now recover polymorphic classes + RTTI names + inheritance** (`cd6486e`, `0fcb919`), closing the biggest field gap. **RTTI-driven inheritance** now recovers multiple-inheritance/diamond bases the layout analysis missed. Real libraries work with the documented large-file tuning. Remaining ELF gaps: virtual-base inheritance edges, unifying fragmented diamond hierarchies (vftable-class vs ctor-class), and identifying stripped vtable-less bases.
