@@ -74,11 +74,36 @@ demangled RTTI name matching a method symbol's class name (needs non-stripped). 
 (rules.pl) turns each non-virtual `itaniumRTTIBase` edge into `factDerivedClass`. Recovers
 multiple-inheritance/diamond bases the layout analysis missed — `ooex5` (+Derived→Base2, and drops
 a spurious thunk-class), `ooex8` (+D→B, D→C), `ooex10` (+Group→Inner2), and the `.so` `liboopoly`
-(+all three →Shape edges, previously zero). Inert on MSVC/PE. **Remaining:** virtual bases (the
-`itaniumRTTIBase` offset is a vtable offset there, not an object offset — deferred); classes are
-still fragmented into vftable-class + ctor-class on some diamonds (pre-existing, not worsened);
-route 2 can't identify a *stripped* vtable-less base.
+(+all three →Shape edges, previously zero). Inert on MSVC/PE.
+
+### Virtual bases (`c50476d`, 2026-07-13)
+
+A virtual base's `itaniumRTTIBase` offset is a *vtable* offset (the slot holding the base's real
+object offset), not an object offset — the object offset is only knowable per complete-object
+type. `add_itanium_rtti_facts` now reads that slot from the deriving class's detected vtable and
+emits `itaniumVirtualBase(DerivedTI, BaseTI, ObjectOffset)`; a second `reasonDerivedClass_G` clause
+turns it into `factDerivedClass`. Done in `add_itanium_rtti_facts` (per detected vftable, with its
+vptr) not `emit_itanium_typeinfo`, whose `visited` dedup would drop the per-class vptr. `ooex8`/`ooex9`
+now recover `B→A` (@0xc x64 / @0x8 x86, read from B's vtable); the finalInheritance diamond-suppression
+guard drops the redundant transitive `D→A`.
+
+### Deferred items — disposition (2026-07-13)
+
+- **Virtual bases:** DONE (above), for the resolvable case.
+- **`C→A` (virtual base whose owner has no detected vftable):** *inherently unrecoverable* — a
+  class never instantiated standalone (like `C` in the diamond) has no complete-object vtable, so
+  its vbase offset exists only inside construction vtables per containing object. Not pursued.
+- **Stripped vtable-less bases:** *not pursued.* Such a base has no vftable (route 1) and no method
+  symbol (route 2). The only bridge is a layout-recovered `factDerivedClass` at the RTTI offset
+  (route 3), which (a) can't help `.so` (layout recovers nothing there), (b) needs an added
+  RTTI-naming path for nameless classes, and (c) makes `itaniumTI2Class` mutually recursive with
+  `reasonDerivedClass_G` — real instability risk in the reasoning core, untestable without a
+  stripped fixture. Consistent with the existing "stripped loses method-level info" limitation.
+- **Diamond vftable-class / ctor-class fragmentation:** *not pursued.* A pre-existing OOAnalyzer-wide
+  behaviour (classes split into a vftable-class and a constructor-class) that also affects MSVC;
+  unifying them is deep class-identity-solver work with high regression risk across the whole tool,
+  well beyond the ELF/Itanium port.
 
 ## Net field-readiness
 
-PIE executables and stripped binaries — the two most common real-world conditions — now work for class recovery (+ names on PIE, + names when not stripped). **Shared objects (`.so`) now recover polymorphic classes + RTTI names + inheritance** (`cd6486e`, `0fcb919`), closing the biggest field gap. **RTTI-driven inheritance** now recovers multiple-inheritance/diamond bases the layout analysis missed. Real libraries work with the documented large-file tuning. Remaining ELF gaps: virtual-base inheritance edges, unifying fragmented diamond hierarchies (vftable-class vs ctor-class), and identifying stripped vtable-less bases.
+PIE executables and stripped binaries — the two most common real-world conditions — now work for class recovery (+ names on PIE, + names when not stripped). **Shared objects (`.so`) now recover polymorphic classes + RTTI names + inheritance** (`cd6486e`, `0fcb919`), closing the biggest field gap. **RTTI-driven inheritance** now recovers multiple-inheritance and virtual/diamond bases the layout analysis missed. Real libraries work with the documented large-file tuning. Remaining ELF gaps are all deliberately not pursued (see disposition above): virtual bases whose owner has no standalone vtable, stripped vtable-less bases, and the pre-existing (MSVC-wide) vftable-class/ctor-class fragmentation.
