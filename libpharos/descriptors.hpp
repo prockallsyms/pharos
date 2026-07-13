@@ -268,6 +268,17 @@ class DescriptorSet
     auto it = itanium_rtti_kinds_.find(addr);
     return (it == itanium_rtti_kinds_.end()) ? ItaniumRttiKind::NONE : it->second;
   }
+  // ELF/PIC: GOT slots whose relocation resolves to a defined in-image address (e.g. a
+  // C++ vtable).  Populated from GLOB_DAT relocations during init().  Position-independent
+  // code loads vtables through these slots (mov reg,[rip+GOT]); recording the resolved value
+  // lets readMemory return it as a concrete pointer so vtable-install detection fires on .so.
+  std::map<rose_addr_t, rose_addr_t> resolved_pointers_;
+  bool get_resolved_pointer(rose_addr_t slot, rose_addr_t & out) const {
+    auto it = resolved_pointers_.find(slot);
+    if (it == resolved_pointers_.end()) return false;
+    out = it->second;
+    return true;
+  }
   // Return the register that holds the this-pointer, or boost::none for ABIs that pass
   // the this-pointer on the stack (SYSV_32).
   boost::optional<RegisterDescriptor> get_this_ptr_reg() const;

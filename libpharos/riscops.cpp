@@ -182,6 +182,22 @@ BaseSValuePtr SymbolicRiscOperators::readMemory(RegisterDescriptor segreg,
   STRACE << "RiscOps::readMemory() addr=" << *saddr << LEND;
   STRACE << "RiscOps::readMemory() retval=" << *retval << LEND;
 
+  // ELF/PIC: if this is a read of a GOT slot whose relocation resolves to a defined in-image
+  // pointer (a C++ vtable, for -fPIC shared objects), return that concrete address.  Without
+  // this the read is an opaque symbolic variable and the subsequent vtable install
+  // (mov reg,[rip+GOT]; lea; mov [this],reg) records a non-concrete value, so
+  // find_vtable_installations skips it and no polymorphic recovery happens on .so.
+  for (const TreeNodePtr& tn : saddr->get_possible_values()) {
+    if (tn->isIntegerConstant() && tn->nBits() <= 64) {
+      rose_addr_t slot = *tn->toUnsigned();
+      rose_addr_t resolved;
+      if (ds.get_resolved_pointer(slot, resolved)) {
+        retval = SymbolicValue::constant_instance(retval->get_width(), resolved);
+      }
+      break;
+    }
+  }
+
   // We make a copy because this value isn't supposed to change ever again?  Really needed?
   SymbolicValuePtr srv = retval->scopy();
   // Create an abstract access recording this memory read.

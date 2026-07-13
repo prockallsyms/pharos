@@ -220,10 +220,56 @@ void DescriptorSet::init()
               // Resolve the relocation's symbol name once (used for both imports and the
               // Itanium RTTI kind map below).
               std::string name;
+              rose_addr_t symval = 0;
               unsigned long symbolIdx = rel->get_sym();
               if (symbolIdx < symbols->get_symbols().size()) {
                 SgAsmElfSymbol *symbol = symbols->get_symbols()[symbolIdx];
                 name = symbol->get_name()->get_string();
+                symval = symbol->get_value();
+              }
+              // ELF/PIC: apply data relocations to the loaded memory image.  In a -fPIC shared
+              // object the vtables and type_info objects live in .data.rel.ro (and the GOT) and
+              // are ZERO in the file -- every pointer (a vtable's typeinfo slot, its virtual
+              // function entries, the GOT slots that ctors load the vtable through) is
+              // materialized by a relocation at load time.  Pharos analyses the static image,
+              // so without applying these it reads zeros and rejects every vtable, and no
+              // polymorphic/RTTI recovery happens on a .so.  Resolve the common x86-64 data
+              // relocs and write the result back into the image.  (i386 REL in-place addends
+              // are not handled yet -- 64-bit shared objects first.)
+              // NOTE: ROSE's get_type() returns the RAW ELF relocation type number.  For x86-64
+              // that is 1 (R_X86_64_64), 6 (GLOB_DAT), 7 (JUMP_SLOT), 8 (RELATIVE) -- the same
+              // small integers as the R_386_* constants.  ROSE's R_X86_64_* enum values are
+              // offset by +100 and do NOT match get_type(), so (exactly as the JUMP_SLOT import
+              // handling above does) we match against BOTH the R_X86_64_* and R_386_* names.
+              // Restricted to 64-bit specimens: i386 uses REL relocs whose addend is stored
+              // in-place at the slot, which we do not read yet.
+              rose_addr_t base = elfHeader->get_baseVa();
+              rose_addr_t resolved = 0;
+              bool patch = false;
+              auto rtype = rel->get_type();
+              if (arch_bytes == 8) {
+                if ((rtype == SgAsmElfRelocEntry::R_X86_64_GLOB_DAT ||
+                     rtype == SgAsmElfRelocEntry::R_386_GLOB_DAT) && symval != 0) {
+                  resolved = base + symval;
+                  // Also record slot->target so readMemory can return the vtable address as a
+                  // concrete value for the ctor's `mov reg,[rip+GOT]` vtable load.
+                  resolved_pointers_[base + raddr] = resolved;
+                  patch = true;
+                } else if ((rtype == SgAsmElfRelocEntry::R_X86_64_64 ||
+                            rtype == SgAsmElfRelocEntry::R_386_32) && symval != 0) {
+                  resolved = base + symval + rel->get_r_addend();
+                  patch = true;
+                } else if (rtype == SgAsmElfRelocEntry::R_X86_64_RELATIVE ||
+                           rtype == SgAsmElfRelocEntry::R_386_RELATIVE) {
+                  resolved = base + rel->get_r_addend();
+                  patch = true;
+                }
+              }
+              if (patch && memory) {
+                uint8_t rbuf[8];
+                for (size_t b = 0; b < arch_bytes && b < 8; ++b)
+                  rbuf[b] = (uint8_t)((resolved >> (8 * b)) & 0xff);
+                memory.get_memmap()->at(base + raddr).limit(arch_bytes).write(rbuf);
               }
               if (rel->get_type() == SgAsmElfRelocEntry::R_X86_64_JUMP_SLOT ||
                   rel->get_type() == SgAsmElfRelocEntry::R_386_JMP_SLOT) {
