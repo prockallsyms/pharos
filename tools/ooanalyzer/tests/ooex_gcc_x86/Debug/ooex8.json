@@ -4,7 +4,18 @@
   "structures": {
     "B": {
       "demangled_name":"",
-      "members": {},
+      "members": {
+	"0x8": {
+	  "base":false,
+	  "name":"cls_0x804926e_0x8",
+	  "offset":"0x8",
+	  "parent":true,
+	  "size":7,
+	  "struc":"cls_0x804926e",
+	  "type":"struc",
+	  "usages": []
+	}
+      },
       "methods": {
 	"0x804bea4": {
 	  "demangled_name":"",
@@ -15,7 +26,7 @@
 	}
       },
       "name":"B",
-      "size":0,
+      "size":15,
       "vftables": {
 	"0x804bea4": {
 	  "ea":"0x804bea4",
@@ -42,7 +53,7 @@
 	  "name":"B_0x0",
 	  "offset":"0x0",
 	  "parent":true,
-	  "size":0,
+	  "size":15,
 	  "struc":"B",
 	  "type":"struc",
 	  "usages": []

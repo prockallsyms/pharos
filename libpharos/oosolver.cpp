@@ -419,6 +419,27 @@ OOSolver::add_itanium_rtti_facts(const OOAnalyzer& ooa, const VirtualFunctionTab
     // garbage, possibly non-UTF-8, class name).
     if (ooa.ds.itanium_rtti_kind(ti) == DescriptorSet::ItaniumRttiKind::NONE) return;
     session->add_fact("itaniumVFTableTypeInfo", vft->addr, ti);
+    // Resolve this class's virtual bases here (not in emit_itanium_typeinfo): a virtual base's
+    // object offset lives in the vtable at vft->addr + the base's (negative) vtable offset, and
+    // is only knowable for a class that has a detected vftable.  This must run per detected
+    // vftable with that vftable's vptr -- emit_itanium_typeinfo's `visited` dedup would skip a
+    // type_info already reached as some other class's base, losing the resolution.
+    if (ooa.ds.itanium_rtti_kind(ti) == DescriptorSet::ItaniumRttiKind::VMI) {
+      uint32_t count = (uint32_t) ooa.ds.memory.read_address(ti + 2 * ab + 4, Bytes(4));
+      rose_addr_t arr = ti + 2 * ab + 8;
+      for (uint32_t i = 0; i < count && i < 64; ++i) {
+        rose_addr_t entry = arr + i * (2 * ab);
+        rose_addr_t base = ooa.ds.memory.read_address(entry);
+        rose_addr_t rawof = ooa.ds.memory.read_address(entry + ab);
+        int64_t sof = (ab == 4) ? (int64_t)(int32_t)rawof : (int64_t)rawof;
+        if (!(rawof & 0x1)) continue;                        // virtual bases only
+        rose_addr_t slot = (rose_addr_t)((int64_t)vft->addr + (sof >> 8));
+        if (!ooa.ds.memory.is_mapped(slot)) continue;
+        rose_addr_t rawvb = ooa.ds.memory.read_address(slot);
+        int64_t vboff = (ab == 4) ? (int64_t)(int32_t)rawvb : (int64_t)rawvb;
+        session->add_fact("itaniumVirtualBase", ti, base, vboff);
+      }
+    }
     emit_itanium_typeinfo(ooa, ti);
   } catch (...) {
     GDEBUG << "No Itanium RTTI for vftable at " << addr_str(vft->addr) << LEND;
@@ -1029,6 +1050,7 @@ OOSolver::dump_facts_private()
   exported += session->print_predicate(facts_file, "rTTIBaseClassDescriptor", 8);
   exported += session->print_predicate(facts_file, "itaniumRTTI", 2);
   exported += session->print_predicate(facts_file, "itaniumRTTIBase", 5);
+  exported += session->print_predicate(facts_file, "itaniumVirtualBase", 3);
   exported += session->print_predicate(facts_file, "itaniumVFTableTypeInfo", 2);
   exported += session->print_predicate(facts_file, "thisPtrAllocation", 5);
   exported += session->print_predicate(facts_file, "possibleVirtualFunctionCall", 5);

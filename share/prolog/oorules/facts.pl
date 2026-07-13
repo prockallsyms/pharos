@@ -123,9 +123,15 @@ initialFact(rTTIBaseClassDescriptor/8).
 %   Public are 1/0 flags from the Itanium __base_class_type_info offset_flags.
 % itaniumVFTableTypeInfo(VFTableAddress, TypeInfoAddress)
 %   The vftable at VFTableAddress carries the RTTI pointer to TypeInfoAddress.
+% itaniumVirtualBase(TypeInfoAddress, BaseTypeInfoAddress, ObjectOffset)
+%   TypeInfoAddress's class virtually derives from BaseTypeInfoAddress's class; ObjectOffset is
+%   the *resolved* object offset (read from this class's vtable at fact-generation time, since a
+%   virtual base's offset is only knowable per complete-object type).  Emitted only when the
+%   deriving class has a detected vftable to read the offset from.
 initialFact(itaniumRTTI/2).
 initialFact(itaniumRTTIBase/5).
 initialFact(itaniumVFTableTypeInfo/2).
+initialFact(itaniumVirtualBase/3).
 
 % thisPtrAllocation(Insn, Function, ThisPtr, Type, Size).
 %

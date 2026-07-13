@@ -2035,6 +2035,19 @@ reasonDerivedClass_G(DerivedClass, BaseClass, Offset) :-
                          reasonDerivedClass_G(DerivedTypeInfo, BaseTypeInfo, DerivedClass,
                                               BaseClass, Offset)]).
 
+% Virtual base: itaniumVirtualBase carries the object offset already resolved from the deriving
+% class's vtable (a virtual base's offset is only knowable per complete-object type, so it can't
+% come straight from the type_info like a non-virtual base does).  Same class mapping as above.
+reasonDerivedClass_G(DerivedClass, BaseClass, Offset) :-
+    itaniumVirtualBase(DerivedTypeInfo, BaseTypeInfo, Offset),
+    itaniumTI2Class(DerivedTypeInfo, DerivedClass),
+    itaniumTI2Class(BaseTypeInfo, BaseClass),
+    iso_dif(BaseClass, DerivedClass),
+    % Debugging
+    logtraceln('~@~Q.', [not(factDerivedClass(DerivedClass, BaseClass, Offset)),
+                         reasonDerivedClass_G(virtual, DerivedTypeInfo, BaseTypeInfo,
+                                              DerivedClass, BaseClass, Offset)]).
+
 % --------------------------------------------------------------------------------------------
 :- table reasonNOTDerivedClass/3 as incremental.
 
