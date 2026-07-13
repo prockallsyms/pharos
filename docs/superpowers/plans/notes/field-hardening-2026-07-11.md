@@ -25,44 +25,47 @@ virtual, RTTI) unless noted; plus a real distro library.
 
 ## Remaining limitations (documented, not fixed)
 
-1. **Shared objects (`.so`): vftable-install detection fails** — `oopoly.so` yields `possibleVFTableWrite=0`, so polymorphic-class + RTTI recovery doesn't fire on `.so`s (non-virtual classes + `new`/`delete` still work). Likely because position-independent vtable installs load the vtable via RIP-relative/GOT rather than the immediate-constant address the X86 installation scanner (`ooanalyzer.cpp` `analyze_vtable_installations`) keys on. PIE *executables* are unaffected (they detect the writes). Fixing `.so` needs the installation scanner to recognize RIP-relative vtable loads — a contained but non-trivial follow-on.
+1. ~~**Shared objects (`.so`): vftable-install detection fails**~~ **FIXED 2026-07-13** (`cd6486e`) — see the deep-dive below. `.so`s now recover polymorphic classes + RTTI names identically to executables. Remaining sub-gap: `finalInheritance` edges aren't yet *concluded* on `.so` (the layout analysis that derives them on an executable doesn't fire through PLT-indirect base-ctor calls); the `itaniumRTTIBase` facts are present and will drive these once RTTI-driven inheritance is wired.
 2. **Optimized (`-O2`) code**: devirtualization + inlining reduce or eliminate recoverable OO structure. Inherent and universal (affects MSVC too); worse on trivial programs.
 3. **Large binaries**: need the documented tuning (`--no-semantics`, `--threads`, per-function timeout, or the serialized multi-step flow) to complete in reasonable time/memory.
 4. **Golden-test flow flakiness**: on some complex/PIE binaries the integrated `ooanalyzer` and standalone `ooprolog` flows produce divergent JSON (a test-harness artifact; the integrated recovery a user gets is correct and deterministic). This is why `ooex9-x86` and a PIE golden are not in the CI set.
 
-## Deep-dive: `.so` vtable-install detection (attempted 2026-07-13, reverted)
+## Deep-dive: `.so` vtable-install detection — SOLVED (`cd6486e`, 2026-07-13)
 
-Investigated thoroughly; hit a deep wall in the symbolic-execution memory model. Recorded here so it's resumable.
+**Real root cause (deeper than first thought).** In a `-fPIC` shared object the vtables *and*
+type_info objects live in `.data.rel.ro`/`.got` and are **entirely ZERO in the file**. Every
+pointer is materialized by a relocation at load time:
+- the GOT slot the ctor loads the vtable through (`GLOB_DAT` → `_ZTV…`),
+- the vtable's own typeinfo slot and virtual-function entries (`R_X86_64_64` → `_ZTI…`, method addrs),
+- misc pointers (`RELATIVE`).
 
-**Mechanism.** In `-no-pie` and PIE *executables*, the ctor installs the vtable with a direct
-constant/`lea [rip+vtable]` — the written value is concrete, so `find_vtable_installations`
-(`ooanalyzer.cpp`, which keys on `aa.value->isConcrete()`) detects it. In a **shared object**
-the ctor is GOT-indirect: `mov rax,[rip+GOT_slot]; lea rdx,[rax+0x10]; mov [this],rdx`. The
-vtable address is *loaded from the GOT*, so the written value is only concrete if the GOT read
-returns a concrete value.
+Pharos analyses the *static* image, so it read zeros: `analyze_possible_vtable` and the Itanium
+typeinfo reader (which read `ds.memory` directly) rejected every vtable, and the ctor's GOT read
+(consumed by the symbolic engine) was an opaque symbolic value so the install write wasn't
+concrete either. Result: `possibleVFTableWrite=0`, no polymorphic/RTTI recovery on `.so`.
 
-**Why it fails.** Pharos's `SymbolicRiscOperators::readMemory` (`riscops.cpp`) initializes data
-reads as fresh *symbolic* loader/global variables (it does not return the memory image's
-concrete bytes). The GOT slot is neither an import nor a `GlobalMemoryDescriptor`, so the read
-is symbolic → the written vtable value is symbolic → not detected. `possibleVFTableWrite=0`.
+**Fix (two parts, both in the reloc loop / readMemory).**
+1. **Apply data relocations to the loaded memory image** during init (`descriptors.cpp`): resolve
+   `GLOB_DAT`(defined) / `R_X86_64_64`(defined) / `RELATIVE` and write the result back into the
+   memmap (`memory.get_memmap()->at(slot).limit(n).write(...)`). Now vtable validation + typeinfo
+   reads see real pointers.
+2. **Return the resolved GOT slot as concrete from `readMemory`** (`riscops.cpp`): record
+   `GLOB_DAT` slot→target in `resolved_pointers_`; when a constant read hits it, return the vtable
+   address as a concrete `SymbolicValue`. Now the ctor's `mov reg,[rip+GOT]; lea; mov [this],reg`
+   records a concrete write, which `find_vtable_installations` keys on.
 
-**What was tried (works up to the last step).**
-1. Resolve `GLOB_DAT`/`RELATIVE` relocs against in-binary symbols in `descriptors.cpp` (the GOT
-   slot for `_ZTV6Circle` → `base + 0x3d28`). Store in a `resolved_pointers_` map + patch the
-   memory image.  ✅ verified: the slot reads back the vtable address.
-2. In `readMemory`, when a constant read hits `resolved_pointers_`, `initialize_memory` with the
-   concrete target.  ✅ verified: the hook **fires and resolves correctly** (`GOTREAD
-   0x403FC0 -> 0x403D28`).
-3. **Still `possibleVFTableWrite=0`.** So `initialize_memory` with a constant does not make the
-   value that `find_vtable_installations` reads from the use-def (`aa.value`) concrete.
+**The subtle trap that ate two build cycles:** ROSE's `SgAsmElfRelocEntry::get_type()` returns the
+**raw ELF type number** — for x86-64 that is `1`(R_X86_64_64), `6`(GLOB_DAT), `7`(JUMP_SLOT),
+`8`(RELATIVE), the *same small integers as the `R_386_*` constants*. ROSE's `R_X86_64_*` enum
+values are offset by **+100** and do NOT match `get_type()`. So you must compare against the
+`R_386_*` names (or both), exactly as the pre-existing JUMP_SLOT import handling quietly does.
+Matching only `R_X86_64_GLOB_DAT` silently matches nothing.
 
-**Resumption hypothesis.** The abstract-access value recorded in the use-def/PDG for the write
-is captured independently of (or before) the `readMemory` callback's `initialize_memory`, OR
-`initialize_memory` with a constant behaves differently than with a loader variable (imports
-work via the same call). Next step: trace how/when `aa.value` for the store is produced relative
-to the memory-state initialization, in `defuse.cpp` (use-def build) + `riscops.cpp`
-(`readMemory`/`initialize_memory`). This is core symbolic-engine work, not a localized fix.
+**Verified:** `oopoly.so` recovers 4 classes + RTTI names identical to the exe; regression fixture
+`liboopoly` added; all ELF + MSVC ooanalyzer/partitioner tests pass. Gated to 64-bit (i386 REL
+in-place addends unhandled). Remaining: `finalInheritance` edges not yet concluded on `.so`
+(RTTI-driven inheritance, next).
 
 ## Net field-readiness
 
-PIE executables and stripped binaries — the two most common real-world conditions — now work for class recovery (+ names on PIE, + names when not stripped). Real libraries work with the documented large-file tuning. The main gap for field use is **polymorphic recovery from shared objects** (limitation #1).
+PIE executables and stripped binaries — the two most common real-world conditions — now work for class recovery (+ names on PIE, + names when not stripped). **Shared objects (`.so`) now recover polymorphic classes + RTTI names** (`cd6486e`), closing the biggest field gap. Real libraries work with the documented large-file tuning. Remaining ELF gap: RTTI-driven inheritance edges on `.so` (and unifying fragmented diamond hierarchies) — next.
