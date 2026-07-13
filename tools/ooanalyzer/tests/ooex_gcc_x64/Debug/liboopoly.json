@@ -1,0 +1,185 @@
+{
+  "filemd5":"D12988820BB7CD19389DBC5F92A4D654",
+  "filename":"liboopoly.exe",
+  "structures": {
+    "Circle": {
+      "demangled_name":"Circle",
+      "members": {
+	"0x0": {
+	  "base":false,
+	  "name":"vftptr_0x0",
+	  "offset":"0x0",
+	  "parent":false,
+	  "size":8,
+	  "struc":"",
+	  "type":"vftptr",
+	  "usages": ["0x40144f" ]
+	}
+      },
+      "methods": {
+	"0x401354": {
+	  "demangled_name":"draw",
+	  "ea":"0x401354",
+	  "import":true,
+	  "name":"_ZN6Circle4drawEv",
+	  "type":"meth"
+	},
+	"0x401424": {
+	  "demangled_name":"Circle",
+	  "ea":"0x401424",
+	  "import":true,
+	  "name":"_ZN6CircleC1Ev",
+	  "type":"ctor"
+	}
+      },
+      "name":"Circle",
+      "size":8,
+      "vftables": {
+	"0x403d38": {
+	  "ea":"0x403d38",
+	  "entries": {
+	    "0": {
+	      "demangled_name":"draw",
+	      "ea":"0x401354",
+	      "import":true,
+	      "name":"_ZN6Circle4drawEv",
+	      "offset":0,
+	      "type":"meth"
+	    }
+	  },
+	  "length":1,
+	  "vftptr":"0x0"
+	}
+      }
+    },
+    "Rectangle": {
+      "demangled_name":"Rectangle",
+      "members": {
+	"0x0": {
+	  "base":false,
+	  "name":"vftptr_0x0",
+	  "offset":"0x0",
+	  "parent":false,
+	  "size":8,
+	  "struc":"",
+	  "type":"vftptr",
+	  "usages": ["0x40141d" ]
+	}
+      },
+      "methods": {
+	"0x401316": {
+	  "demangled_name":"draw",
+	  "ea":"0x401316",
+	  "import":true,
+	  "name":"_ZN9Rectangle4drawEv",
+	  "type":"meth"
+	},
+	"0x4013f2": {
+	  "demangled_name":"Rectangle",
+	  "ea":"0x4013f2",
+	  "import":true,
+	  "name":"_ZN9RectangleC1Ev",
+	  "type":"ctor"
+	}
+      },
+      "name":"Rectangle",
+      "size":8,
+      "vftables": {
+	"0x403d50": {
+	  "ea":"0x403d50",
+	  "entries": {
+	    "0": {
+	      "demangled_name":"draw",
+	      "ea":"0x401316",
+	      "import":true,
+	      "name":"_ZN9Rectangle4drawEv",
+	      "offset":0,
+	      "type":"meth"
+	    }
+	  },
+	  "length":1,
+	  "vftptr":"0x0"
+	}
+      }
+    },
+    "Triangle": {
+      "demangled_name":"Triangle",
+      "members": {
+	"0x0": {
+	  "base":false,
+	  "name":"vftptr_0x0",
+	  "offset":"0x0",
+	  "parent":false,
+	  "size":8,
+	  "struc":"",
+	  "type":"vftptr",
+	  "usages": ["0x401481" ]
+	}
+      },
+      "methods": {
+	"0x401392": {
+	  "demangled_name":"draw",
+	  "ea":"0x401392",
+	  "import":true,
+	  "name":"_ZN8Triangle4drawEv",
+	  "type":"meth"
+	},
+	"0x401456": {
+	  "demangled_name":"Triangle",
+	  "ea":"0x401456",
+	  "import":true,
+	  "name":"_ZN8TriangleC1Ev",
+	  "type":"ctor"
+	}
+      },
+      "name":"Triangle",
+      "size":8,
+      "vftables": {
+	"0x403d20": {
+	  "ea":"0x403d20",
+	  "entries": {
+	    "0": {
+	      "demangled_name":"draw",
+	      "ea":"0x401392",
+	      "import":true,
+	      "name":"_ZN8Triangle4drawEv",
+	      "offset":0,
+	      "type":"meth"
+	    }
+	  },
+	  "length":1,
+	  "vftptr":"0x0"
+	}
+      }
+    },
+    "cls_0x4013d0": {
+      "demangled_name":"Shape",
+      "members": {
+	"0x0": {
+	  "base":false,
+	  "name":"mbr_0x0",
+	  "offset":"0x0",
+	  "parent":false,
+	  "size":8,
+	  "struc":"",
+	  "type":"",
+	  "usages": ["0x4013eb" ]
+	}
+      },
+      "methods": {
+	"0x4013d0": {
+	  "demangled_name":"Shape",
+	  "ea":"0x4013d0",
+	  "import":true,
+	  "name":"_ZN5ShapeC1Ev",
+	  "type":"ctor"
+	}
+      },
+      "name":"cls_0x4013d0",
+      "size":8,
+      "vftables": {}
+    }
+  },
+  "vcalls": {},
+  "version":"2.2.0"
+}
