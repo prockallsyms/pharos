@@ -23,6 +23,11 @@ class Xlator(dict):
 
     def xlat(self, text):
         """ Translate text, returns the modified text. """
+        # An empty symbol map (fully stripped binary) produces an
+        # empty-alternation regex that matches '' everywhere; skip
+        # substitution rather than KeyError on that empty match.
+        if not self:
+            return text
         return self.regex.sub(self, text)
 
 regexp_replace = [
