@@ -60,7 +60,9 @@ class BlockAnalysis {
   rose_addr_t address;
 
   // Record the accesses, dependencies, and global memory accesses for the instruction.
-  void record_dependencies(SgAsmX86Instruction *insn, const SymbolicStatePtr& cstate);
+  // Takes a base SgAsmInstruction so it works for aarch64 as well as x86 (the body only uses
+  // architecture-neutral accessors).  #3a
+  void record_dependencies(SgAsmInstruction *insn, const SymbolicStatePtr& cstate);
   // Check to see if the jump/call isntruction goes in invalid code.
   bool check_for_invalid_code(SgAsmX86Instruction *insn, size_t i);
 
@@ -284,7 +286,7 @@ class DUAnalysis {
 
   void save_treenodes();
 
-  void update_accesses(SgAsmX86Instruction *insn, SymbolicRiscOperatorsPtr& rops);
+  void update_accesses(SgAsmInstruction *insn, SymbolicRiscOperatorsPtr& rops);
 
  public:
 

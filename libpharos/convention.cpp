@@ -13,6 +13,7 @@
 #include "convention.hpp"
 #include "enums.hpp"
 #include <Rose/BinaryAnalysis/Architecture/ArmAarch64.h>
+#include <Rose/BinaryAnalysis/InstructionEnumsAarch64.h> // aarch64_regclass_gpr (#3a)
 
 namespace pharos {
 
@@ -299,6 +300,30 @@ void RegisterUsage::analyze_parameters() {
     SgAsmBlock *bb = isSgAsmBlock(bs);
     if (!bb) continue;
     for (SgAsmStatement* is : bb->get_statementList()) {
+      // aarch64 (AAPCS64): a register parameter is an incoming (NULL-definer) read of an
+      // argument register x0-x7 (regclass gpr, minor 0-7).  The x86 heuristics below
+      // (push/xor-clear/save-restore) don't apply; detect arg-register reads straight from the
+      // def-use chain.  Callee-saved x19-x28, sp and lr/fp are excluded by the minor<=7 filter,
+      // so functions that save them aren't given spurious parameters.  #3a
+      if (auto* a64 = isSgAsmAarch64Instruction(is)) {
+        auto dit = dd.find(a64->get_address());
+        if (dit == dd.end()) continue;
+        for (const Definition& def : dit->second) {
+          const AbstractAccess& aa = def.access;
+          if (def.definer != NULL) continue;   // only incoming (parameter) values
+          if (!aa.is_valid() || !aa.isRead || aa.is_mem()) continue;
+          RegisterDescriptor rd = aa.register_descriptor;
+          if (rd.get_major() != Rose::BinaryAnalysis::aarch64_regclass_gpr) continue;
+          if (rd.get_minor() > 7) continue;     // x0-x7 are the integer arg registers
+          // Record the canonical 64-bit x-register (a w-register read is the same argument).
+          RegisterDescriptor xreg = regdict->find("x" + std::to_string(rd.get_minor()));
+          parameter_registers[xreg.is_valid() ? xreg : rd] = a64;
+          GTRACE << "Function " << fd->address_string() << " uses register x"
+                 << rd.get_minor() << " as parameter in " << debug_instruction(a64) << LEND;
+        }
+        continue;
+      }
+
       SgAsmX86Instruction *insn = isSgAsmX86Instruction(is);
       if (!insn) continue;
 

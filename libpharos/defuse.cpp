@@ -102,7 +102,7 @@ BlockAnalysis::BlockAnalysis(DUAnalysis & _du, const ControlFlowGraph& cfg,
 // accesses map in one pass, utilizing move semantics and other optimizations.
 void
 DUAnalysis::update_accesses(
-  SgAsmX86Instruction *insn,
+  SgAsmInstruction *insn,
   SymbolicRiscOperatorsPtr& rops)
 {
   rose_addr_t iaddr = insn->get_address();
@@ -167,13 +167,19 @@ DUAnalysis::update_accesses(
 // This method updates all_regs, du.accesses, du.depends_on, and du.dependents_of.
 void
 BlockAnalysis::record_dependencies(
-  SgAsmX86Instruction *insn,
+  SgAsmInstruction *insn,
   const SymbolicStatePtr& cstate)
 {
   SymbolicRiscOperatorsPtr rops = SymbolicRiscOperators::promote(du.dispatcher->operators());
 
   du.update_accesses(insn, rops);
   //du.print_accesses(insn); // Debugging
+
+  // add_dependency_pair() and Definition store SgAsmX86Instruction*, so writer-edge
+  // dependencies can only be recorded for x86.  On aarch64 this is NULL, so those edges are
+  // skipped -- but the NULL-definer (incoming parameter) reads below use a direct insert and
+  // still work, which is what register-parameter detection needs.  #3a
+  SgAsmX86Instruction *x86insn = isSgAsmX86Instruction(insn);
 
   rose_addr_t iaddr = insn->get_address();
   // Ensure that there's always an entry in the depends_on map for this instruction.
@@ -212,7 +218,7 @@ BlockAnalysis::record_dependencies(
           for (SgAsmInstruction* winsn : aa.latest_writers) {
             // Create a use-chain entry
             SgAsmX86Instruction *definer = isSgAsmX86Instruction(winsn);
-            du.add_dependency_pair(insn, definer, aa);
+            du.add_dependency_pair(x86insn, definer, aa);
           }
         }
       }
@@ -249,14 +255,14 @@ BlockAnalysis::record_dependencies(
 
         // If there are no latest writers for this address, add a NULL definer.
         if (aa.latest_writers.size() == 0) {
-          du.add_dependency_pair(insn, NULL, aa);
+          du.add_dependency_pair(x86insn, NULL, aa);
           SDEBUG << "--> Memory read at " << *(aa.memory_address)
                  << " of " <<  *(aa.value) << " from NULL definer." << LEND;
         }
         else {
           for (SgAsmInstruction *winsn : aa.latest_writers) {
             SgAsmX86Instruction *definer = isSgAsmX86Instruction(winsn);
-            du.add_dependency_pair(insn, definer, aa);
+            du.add_dependency_pair(x86insn, definer, aa);
             SDEBUG << "--> Memory read at " << *(aa.memory_address) << " of " << *(aa.value)
                    << " definer is " << debug_instruction(definer) << LEND;
           }
@@ -393,7 +399,35 @@ BlockAnalysis::analyze(bool with_context)
 
   for (size_t i=0; i<insns.size(); ++i) {
     SgAsmX86Instruction *insn = isSgAsmX86Instruction(insns[i]);
-    if (insn == NULL) continue;
+    if (insn == NULL) {
+      // Non-x86 (aarch64): emulate the instruction and record its def-use chains so that
+      // register-parameter evidence exists, but skip the x86-typed context heuristics
+      // (stack-delta / call-dependency / invalid-code) below.  Previously every non-x86
+      // instruction was skipped here, so aarch64 blocks produced empty def-use chains and no
+      // parameter registers, which blocked all downstream OO recovery.  #3a
+      SgAsmInstruction *ainsn = isSgAsmInstruction(insns[i]);
+      if (ainsn == NULL) continue;
+      block_limit.increment_counter();
+      SymbolicStatePtr cstate = rops->get_sstate()->sclone();
+      try {
+        SymbolicValuePtr iaddrptr =
+          SymbolicValue::constant_instance(arch_bits, ainsn->get_address());
+        rops->writeRegister(eiprd, iaddrptr);
+        du.dispatcher->processInstruction(ainsn);
+        if (with_context) record_dependencies(ainsn, cstate);
+      }
+      catch (const SemanticsException &e) {
+        SWARN << "Semantics exception in non-x86 instruction at "
+              << addr_str(ainsn->get_address()) << LEND;
+      }
+      rstatus = block_limit.check();
+      if (rstatus != LimitSuccess) {
+        SERROR << "Basic block " << addr_str(address)
+               << " " << block_limit.get_message() << LEND;
+        break;
+      }
+      continue;
+    }
     block_limit.increment_counter();
     rose_addr_t iaddr = insn->get_address();
     STRACE << "eval bblock insn addr " << iaddr << " => "
