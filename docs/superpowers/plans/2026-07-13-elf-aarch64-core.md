@@ -520,15 +520,43 @@ git commit -m "feat(arm): emit aarch64 registers in facts + resolve aarch64 PLT 
 
 ---
 
-## Task 5: End-to-end recovery, golden, full regression
+## Task 5: Close remaining couplings, end-to-end recovery, golden, full regression
+
+Task 4 confirmed the calling convention is registered and matches all aarch64 functions, but the fixture still recovers **zero** classes, blocked by two more x86-couplings discovered during bring-up (spec Risk (c)). This task fixes those two couplings, then achieves and locks in end-to-end recovery. Read `.superpowers/sdd/task-4-report.md` (concerns section) for the full diagnosis before starting.
 
 **Files:**
+- Modify: `libpharos/descriptors.cpp` and/or `libpharos/ooanalyzer.cpp` — recognize aarch64 `new`/`delete` PLT imports (gap G1).
+- Modify: `libpharos/oosolver.cpp` — arch-neutral register-name unparsing for `funcParameter`/`funcReturn` fact export (gap G2).
 - Create (goldens): `tools/ooanalyzer/tests/ooex_gcc_aarch64/Debug/aarch64min.{facts,results,json}`
-- Possibly modify: `share/prolog/oorules/util.pl` (only if an aarch64 this-ptr literal must be routed — likely none for non-RTTI recovery).
 
 **Interfaces:**
-- Consumes: the working aarch64 pipeline (Tasks 2–4).
+- Consumes: the working aarch64 pipeline (Tasks 2–4) — dispatcher, `global_rops`, `__aarch64call` convention, x0 this/retval.
 - Produces: a committed regression test (`ooanalyzer_test_ooex_gcc_aarch64_Debug_aarch64min` + `ooprolog_...`) via the existing golden glob in `tools/ooanalyzer/CMakeLists.txt`.
+
+- [ ] **Step 0a: Fix G1 — aarch64 new/delete PLT-import recognition**
+
+Diagnosis (from Task 4): on this dynamically-linked aarch64 ELF, `operator new`/`operator delete` (`_Znwm`/`_ZdlPvm`) are PLT imports, but OOAnalyzer does not identify them, so heap-object (and thus class/method) detection is gated off entirely.
+
+Investigate the root cause and fix it, arch-conditionally:
+- Check `descriptors.cpp`'s ELF relocation/import loop: it recognizes `R_X86_64_JUMP_SLOT`/`R_386_JMP_SLOT` to register imports via `add_import`. aarch64 uses **`R_AARCH64_JUMP_SLOT`** (ROSE enum value — confirm the exact `SgAsmElfRelocEntry` constant). If aarch64 JUMP_SLOT relocs aren't recognized, the imports (incl. `_Znwm`/`_ZdlPvm`) are never registered — add the aarch64 constant to that branch.
+- Confirm `ooanalyzer.cpp`'s new/delete identification then matches them (the Itanium `_Znwm`/`_ZdlPvm`/`_ZdlPv` names are already in `tags.yaml`). If a separate x86 assumption remains in the new/delete detection path, fix it arch-conditionally.
+- Success sub-signal: after this fix, ooanalyzer on the fixture no longer reports "No new() methods were found" (or the new/delete imports appear in the facts).
+
+- [ ] **Step 0b: Fix G2 — arch-neutral register unparsing in fact export**
+
+Diagnosis (from Task 4): `oosolver.cpp` calls `unparseX86Register()` unconditionally when emitting `funcParameter`/`funcReturn` facts, producing wrong/empty register names on aarch64.
+
+Replace the unconditional `unparseX86Register(...)` in the fact-export path with an architecture-neutral register-name lookup (use the specimen's register dictionary — e.g. the register's name via `ds.get_regdict()` / the architecture's register dictionary — the same mechanism that yields `x0`…). Keep x86 output byte-identical (on x86 the neutral lookup must produce the same names as `unparseX86Register` did). Confirm x86 goldens are unaffected in Step 4.
+
+- [ ] **Step 0c: Build (detached + poll)**
+
+```bash
+export MSYS_NO_PATHCONV=1
+W="C:/Users/SamuelVaclavik/Desktop/Tools/pharos/.claude/worktrees/elf-x8664-plan/libpharos"
+for f in descriptors.cpp ooanalyzer.cpp oosolver.cpp; do docker cp "$W/$f" pharos-build:/root/pharos/libpharos/$f; done
+docker exec -d pharos-build bash -c "cd /root/pharos/build && rm -f /root/T5_DONE /root/T5_FAIL && (cmake --build . --target ooanalyzer -j6 >/root/t5.log 2>&1 && touch /root/T5_DONE || touch /root/T5_FAIL)"
+```
+Poll `/root/T5_DONE`/`/root/T5_FAIL`; on FAIL read `/root/t5.log`, fix, rebuild.
 
 - [ ] **Step 1: Full run and inspect recovered class**
 
@@ -578,9 +606,13 @@ export MSYS_NO_PATHCONV=1
 W="C:/Users/SamuelVaclavik/Desktop/Tools/pharos/.claude/worktrees/elf-x8664-plan"; D=ooex_gcc_aarch64/Debug
 for e in facts results json; do docker cp pharos-build:/root/pharos/tools/ooanalyzer/tests/$D/aarch64min.$e "$W/tools/ooanalyzer/tests/$D/aarch64min.$e"; done
 cd "$W"
+# Commit the coupling fixes (G1/G2) and the golden as two commits.
+git add libpharos/descriptors.cpp libpharos/ooanalyzer.cpp libpharos/oosolver.cpp
+git commit -m "feat(arm): recognize aarch64 new/delete PLT imports + arch-neutral fact-export registers (#3a)"
 git add tools/ooanalyzer/tests/ooex_gcc_aarch64/Debug/
 git commit -m "test(arm): aarch64 non-RTTI OO-recovery golden (Counter class) (#3a)"
 ```
+(If a file listed above was not actually modified, drop it from its `git add`.)
 
 - [ ] **Step 6: Update notes + memory**
 
