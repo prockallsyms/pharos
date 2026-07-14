@@ -154,6 +154,9 @@ thisPtrParam(Function, 0) :-
     callingConvention(Function, '__sysv32call').
 thisPtrParam(Function, rdi) :-
     callingConvention(Function, '__sysv64call').
+% AAPCS64 (aarch64): the this-pointer is the first argument register, x0.  #3a
+thisPtrParam(Function, x0) :-
+    callingConvention(Function, '__aarch64call').
 thisPtrParam(Function, Param) :-
     callingConvention(Function, 'genericthisptr'),
     genericThisPtrABIParam(Param).
@@ -166,6 +169,7 @@ genericThisPtrABIParam(ecx) :- fileInfo(_, _, 'MSVC_32', _).
 genericThisPtrABIParam(rcx) :- fileInfo(_, _, 'MSVC_64', _).
 genericThisPtrABIParam(rdi) :- fileInfo(_, _, 'SYSV_64', _).
 genericThisPtrABIParam(0)   :- fileInfo(_, _, 'SYSV_32', _).
+genericThisPtrABIParam(x0)  :- fileInfo(_, _, 'SYSV_AARCH64', _).
 
 % explicitThisCallConvention(Method)
 % True when Method's calling convention is an explicitly identified OO this-call convention.
@@ -177,6 +181,8 @@ explicitThisCallConvention(Method) :- callingConvention(Method, '__thiscall').
 explicitThisCallConvention(Method) :- callingConvention(Method, '__x64call').
 explicitThisCallConvention(Method) :- callingConvention(Method, '__sysv32call').
 explicitThisCallConvention(Method) :- callingConvention(Method, '__sysv64call').
+% AAPCS64 (aarch64): __aarch64call is the confirmed OO this-call convention.  #3a
+explicitThisCallConvention(Method) :- callingConvention(Method, '__aarch64call').
 
 % thisParamFuncParameter(Function, ThisPtr)
 % The symbolic value of Function's own incoming this-pointer, as recorded in funcParameter,
