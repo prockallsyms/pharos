@@ -26,10 +26,12 @@ class FuncOffset {
   // method.
   int64_t offset;
 
-  // The call instruction that does the call in question.
-  SgAsmX86Instruction* insn;
+  // The call instruction that does the call in question.  Widened from SgAsmX86Instruction
+  // to SgAsmInstruction so aarch64 call instructions can be stored here too (#3a); the field
+  // is only ever stored, never dereferenced with x86-specific accessors.
+  SgAsmInstruction* insn;
 
-  FuncOffset(rose_addr_t a, int64_t o, SgAsmX86Instruction* i) {
+  FuncOffset(rose_addr_t a, int64_t o, SgAsmInstruction* i) {
     address = a;
     offset = o;
     insn = i;

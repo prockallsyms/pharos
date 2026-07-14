@@ -36,7 +36,7 @@ callingConvention(0x4007a0, '__aarch64call').
 callingConvention(0x4007bc, '__aarch64call').
 callingConvention(0x4007ec, '__aarch64call').
 callingConvention(0x400804, '__aarch64call').
-fileInfo('4D600B4E3CC56D0DC8DAE6FD402EA452', 'aarch64min.exe', 'UNKNOWN', 0x8).
+fileInfo('4D600B4E3CC56D0DC8DAE6FD402EA452', 'aarch64min.exe', 'SYSV_AARCH64', 0x8).
 funcParameter(0x4005d0, x0, sv_17305116653139725095).
 funcParameter(0x400600, x0, sv_4638731347349112104).
 funcParameter(0x4007a0, x0, sv_12897464553299915955).

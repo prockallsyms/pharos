@@ -523,8 +523,10 @@ void ThisCallMethod::find_members() {
 void ThisCallMethod::find_passed_func_offsets(const OOAnalyzer& ooa)
 {
   for (const CallDescriptor* cd : fd->get_outgoing_calls()) {
-    SgAsmX86Instruction* insn = isSgAsmX86Instruction(cd->get_insn());
-    assert(insn != NULL);
+    // Widened to base SgAsmInstruction to match find_this_pointer/find_members so aarch64
+    // call instructions aren't rejected here. #3a
+    SgAsmInstruction* insn = isSgAsmInstruction(cd->get_insn());
+    if (!insn) continue;
 
     SymbolicValuePtr tPtr = ooa.get_this_ptr_for_call(cd->get_address());
     // We're only interested in valid pointers.

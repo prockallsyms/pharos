@@ -207,6 +207,7 @@ OOSolver::add_facts(const OOAnalyzer& ooa) {
         case DescriptorSet::ABI::MSVC_64: return "MSVC_64";
         case DescriptorSet::ABI::SYSV_32: return "SYSV_32";
         case DescriptorSet::ABI::SYSV_64: return "SYSV_64";
+        case DescriptorSet::ABI::SYSV_AARCH64: return "SYSV_AARCH64";
         default:                          return "UNKNOWN";
       }
     };
