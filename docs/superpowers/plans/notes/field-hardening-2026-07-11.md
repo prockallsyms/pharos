@@ -107,3 +107,41 @@ guard drops the redundant transitive `D→A`.
 ## Net field-readiness
 
 PIE executables and stripped binaries — the two most common real-world conditions — now work for class recovery (+ names on PIE, + names when not stripped). **Shared objects (`.so`) now recover polymorphic classes + RTTI names + inheritance** (`cd6486e`, `0fcb919`), closing the biggest field gap. **RTTI-driven inheritance** now recovers multiple-inheritance and virtual/diamond bases the layout analysis missed. Real libraries work with the documented large-file tuning. Remaining ELF gaps are all deliberately not pursued (see disposition above): virtual bases whose owner has no standalone vtable, stripped vtable-less bases, and the pre-existing (MSVC-wide) vftable-class/ctor-class fragmentation.
+
+## ELF aarch64 core (#3a) — status 2026-07-13: PARTIAL (G1+G2 landed, recovery still blocked)
+
+Tasks 1–4 wired aarch64 detection, ROSE's aarch64 dispatcher + rops, and the AAPCS64
+`__aarch64call` convention (this/retval in `x0`). Task 5 closed the two anticipated
+fact-pipeline couplings (`f06d231`):
+
+- **G1 — new/delete PLT imports:** `descriptors.cpp` now matches aarch64 JUMP_SLOT relocations.
+  Confirmed constant: `R_AARCH64_JUMP_SLOT = 1026 (0x402)`; ROSE has **no** enum for it (only
+  `R_386_JMP_SLOT=7`, `R_X86_64_JUMP_SLOT=107`), and `get_type()` returns the raw ELF number, so
+  the literal `1026` is used beside the x86 names. `_Znwm`/`_ZdlPvm` imports are now registered.
+- **G2 — fact-export register names:** `oosolver.cpp`'s four `unparseX86Register(reg, {})` calls
+  now pass `ooa.ds.get_regdict()`. The `{}` had defaulted the helper to the amd64 dictionary
+  (mis-naming aarch64 regs as `rax`); the specimen dict yields `x0`. `unparseX86Register` is
+  actually arch-neutral (a `regdict->lookup` with fallback). Facts now emit `funcReturn(…, x0, …)`.
+  x86/MSVC/clang regression unchanged: **188/188 pass**.
+
+**Still recovers ZERO classes.** Bounded investigation found two further, distinct x86-instruction
+couplings — both OUTSIDE the #3a task's three-file scope (descriptors/ooanalyzer/oosolver):
+
+- **C3 (blocks new/delete → heap objects):** aarch64 PLT stubs are `adrp;ldr;add;br` (4 insns),
+  not a single `jmp`. `FunctionDescriptor::update_target_address()` (`funcs.cpp:349`) only
+  recognizes a lone `SgAsmX86Instruction` of kind `x86_jmp`/`x86_farjmp` as a thunk, so the stub
+  is never a thunk, `follow_thunks()` never returns the GOT slot, and the registered import is
+  never linked → new()/delete() unidentified. Stubs have no ELF symbols (objdump's `@plt` labels
+  are synthesized), so name matching won't help. Fix belongs in `funcs.cpp`, arch-conditional
+  (mirror the existing x86 CET-endbr handling), setting `target_address` to the GOT slot.
+- **C4 (blocks this-call/members):** `ThisCallMethod::find_this_pointer()` (`method.cpp:208`) and
+  the def-use engine it depends on (`defuse.cpp` ×9, `pdg.cpp` ×8, `usage.cpp` ×2, `cdg.cpp` ×4)
+  loop with `isSgAsmX86Instruction(...) ; if(!insn) continue;` — every aarch64 instruction is
+  skipped, so no this-pointer/member accesses are found and no function becomes `__thiscall`.
+
+`isSgAsmX86Instruction` appears **82× across 18 libpharos files**; the OO-recovery-critical ones
+(funcs.cpp thunk detection; defuse/pdg/usage def-use; method.cpp this-call) are the blockers.
+Reaching a `Counter` `finalClass` needs the core analysis engine de-x86-coupled — a cross-cutting
+change with cross-arch regression review, out of #3a's scope. **Recommend a dedicated follow-on
+task** scoped to funcs.cpp/method.cpp/defuse.cpp/pdg.cpp/usage.cpp (fold into #3b engine work).
+No aarch64 golden was fabricated; no fixture test registered.
