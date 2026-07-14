@@ -157,9 +157,20 @@ same class layout as the x86 field-hardening matrix above) now recover:
 | Variant | Golden | `finalClass` | `finalVFTable` names | `finalInheritance` | Method names |
 |---|---|---|---|---|---|
 | non-PIE exe | `oopolyA` | 4 | 4/4 named (Triangle/Circle/Rectangle/Shape) | 3 edges (→Shape) | present (non-stripped) |
-| PIE exe | `oopolyApie` | 4 | 3/4 named (Shape's own vftable entry unnamed — pre-existing nuance from task 2, not aarch64-specific) | 3 edges (→Shape) | present (non-stripped) |
-| `.so` | `liboopolyA` | 4 | 4/4 named | 3 edges (→Shape) | present (non-stripped) |
+| PIE exe | `oopolyApie` | 4 | **3/4** named (base `Shape`'s own vftable object not emitted — see follow-up below) | 3 edges (→Shape) | present (non-stripped) |
+| `.so` | `liboopolyA` | 4 | **3/4** named (same base-vftable gap as PIE) | 3 edges (→Shape) | present (non-stripped) |
 | stripped exe | `oopolyAstrip` (new golden, this task) | 4 | 4/4 named (Triangle/Circle/Rectangle/Shape) | 3 edges (→Shape) | **absent** — RTTI class names survive stripping (they live in `.rodata`/relocations, same as x86), method names don't (symbol-table-only), identical behavior to the x86 stripped row above |
+
+**Known follow-up (minor, non-blocking — surfaced by the #3b final review):** on the
+**relocation-driven variants (PIE exe + `.so`)** the *base* class's own vftable object (`Shape`,
+whose vtable holds `__cxa_pure_virtual` slots) is not emitted as a 4th `finalVFTable` — in
+`oopolyApie` it is even misclassified as a `finalVBTable` with zero-reading slots. The three
+instantiated derivees recover fully (names + inheritance), and `Shape` is still recovered as a
+*named class* with 3 inheritance edges, so #3b's DoD (RTTI class names + inheritance on every
+variant) holds. Non-PIE and stripped recover all 4/4. Root cause is likely `analyze_possible_vtable`
+rejecting the pure-virtual base vtable once its contents come via relocation; a bounded follow-up
+(possibly folded into a #3c hardening pass or revisited when a real aarch64 target with polymorphic
+`.so` classes is available).
 
 **Test-harness fix (not a libpharos/ISA change):** `oopolyAstrip.symbols` is the first
 fully-empty (0-byte) `.symbols` file in the whole test suite (fully stripped, zero symbols).
