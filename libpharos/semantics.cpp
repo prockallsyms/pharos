@@ -20,6 +20,18 @@ namespace pharos {
 // This is where we construct the semantics logging facility.
 Sawyer::Message::Facility slog;
 
+BaseDispatcherPtr make_dispatcher(
+  const Rose::BinaryAnalysis::Architecture::BaseConstPtr & arch,
+  const Rose::BinaryAnalysis::InstructionSemantics::BaseSemantics::RiscOperatorsPtr & rops)
+{
+  namespace IS = Rose::BinaryAnalysis::InstructionSemantics;
+  if (dynamic_cast<Rose::BinaryAnalysis::Architecture::ArmAarch64 const *>(&*arch)) {
+    return IS::DispatcherAarch64::instance(arch, rops);
+  }
+  // Default / x86 path (unchanged behaviour for PE and ELF x86).
+  return IS::DispatcherX86::instance(arch, rops);
+}
+
 // Used in a couple of places now that we're putting multiple values in an ITE expression.
 using Rose::BinaryAnalysis::SymbolicExpression::OP_ITE;
 

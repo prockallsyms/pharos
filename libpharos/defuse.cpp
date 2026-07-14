@@ -707,7 +707,7 @@ DUAnalysis::DUAnalysis(DescriptorSet& ds_, FunctionDescriptor & f)
     rops = SymbolicRiscOperators::instance(ds, state, &rops_callbacks);
   }
 
-  dispatcher = RoseDispatcherX86::instance(ds.get_architecture(), rops);
+  dispatcher = make_dispatcher(ds.get_architecture(), rops);
 
   // Configure the limit analysis.  The func_limit instance is local, but we still need to
   // configure the global limits of the analysis of all functions as well.
@@ -1607,6 +1607,15 @@ void DUAnalysis::analyze_return_code() {
   RegisterDescriptor retval_rd = ds.get_retval_reg();
   RegisterDescriptor ecxrd = ds.get_arch_reg("ecx");
 
+  // This heuristic reads the x86 return (eax/rax) and this-pointer (ecx) registers by name.
+  // On non-x86 architectures (e.g. aarch64) those named registers don't exist, so get_arch_reg
+  // returns invalid, zero-width descriptors; reading them would throw ("variables must have
+  // positive width").  Skip the heuristic in that case -- it is an x86-thiscall-specific
+  // approximation, not correctness-critical.  #3a
+  if (!retval_rd.is_valid() || !ecxrd.is_valid()) {
+    return;
+  }
+
   SymbolicValuePtr retvalue = output_state->read_register(retval_rd);
   SymbolicValuePtr initial_ecx = input_state->read_register(ecxrd);
 
@@ -1680,6 +1689,13 @@ DUAnalysis::update_output_state()
 
     SgAsmX86Instruction *last = isSgAsmX86Instruction(insns[insns.size() - 1]);
     if (last == NULL) {
+      // Non-x86 (e.g. aarch64): these out-vertices are already CFG terminal blocks (no
+      // successors), so treat them as return blocks.  The x86-specific x86_ret check below
+      // only applies to x86 instructions.  #3a
+      if (!dynamic_cast<Rose::BinaryAnalysis::Architecture::X86 const *>(&*ds.get_architecture())) {
+        ret_blocks.push_back(block);
+        continue;
+      }
       GERROR << "Last instruction in block " << addr_str(block->get_address())
              << " was not an X86 instruction!" << LEND;
       continue;

@@ -157,7 +157,10 @@ void DescriptorSet::init()
   // Perhaps it's time to move this _into_ the global descriptor set (or eliminate it completely).
   global_rops = NULL;
   auto *arch = &*get_architecture();
-  if (!dynamic_cast<Rose::BinaryAnalysis::Architecture::X86 const *>(arch)) {
+  bool arch_supported =
+    dynamic_cast<Rose::BinaryAnalysis::Architecture::X86 const *>(arch) ||
+    dynamic_cast<Rose::BinaryAnalysis::Architecture::ArmAarch64 const *>(arch);
+  if (!arch_supported) {
     GWARN << "Analyzing executable with unsupported architecture '" << get_arch_name()
           << "', results may be incorrect." << LEND;
   }

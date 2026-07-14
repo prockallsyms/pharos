@@ -15,6 +15,9 @@
 #include "rose.hpp"
 #include <Rose/BinaryAnalysis/InstructionSemantics/SymbolicSemantics.h>
 #include <Rose/BinaryAnalysis/InstructionSemantics/DispatcherX86.h>
+#include <Rose/BinaryAnalysis/InstructionSemantics/DispatcherAarch64.h>
+#include <Rose/BinaryAnalysis/Architecture/X86.h>
+#include <Rose/BinaryAnalysis/Architecture/ArmAarch64.h>
 #include <Rose/BinaryAnalysis/Unparser/X86.h>
 
 #include <boost/range/adaptor/filtered.hpp>
@@ -31,6 +34,13 @@ using SmtSolverPtr = Rose::BinaryAnalysis::SmtSolverPtr;
 using RoseFormatter = Semantics2::BaseSemantics::Formatter;
 using RoseDispatcherX86 = Semantics2::DispatcherX86;
 using DispatcherPtr = Semantics2::DispatcherX86Ptr;
+// Architecture-neutral dispatcher pointer for holding either an X86 or Aarch64 dispatcher.
+using BaseDispatcherPtr =
+  Rose::BinaryAnalysis::InstructionSemantics::BaseSemantics::DispatcherPtr;
+// Create the correct ROSE instruction dispatcher for the specimen's architecture.
+BaseDispatcherPtr make_dispatcher(
+  const Rose::BinaryAnalysis::Architecture::BaseConstPtr & arch,
+  const Rose::BinaryAnalysis::InstructionSemantics::BaseSemantics::RiscOperatorsPtr & rops);
 using BaseSValuePtr = Semantics2::BaseSemantics::SValuePtr;
 using ParentSValue = Semantics2::SymbolicSemantics::SValue;
 using ParentSValuePtr = Semantics2::SymbolicSemantics::SValuePtr;

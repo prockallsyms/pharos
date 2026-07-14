@@ -1,5 +1,7 @@
 // Copyright 2015-2024 Carnegie Mellon University.  See LICENSE file for terms.
 
+#include <Rose/BinaryAnalysis/Architecture/X86.h>
+
 #include "badcode.hpp"
 #include "descriptors.hpp"
 #include "riscops.hpp"
@@ -83,6 +85,11 @@ bool BadCodeMetrics::isBadCode(SgAsmStatementPtrList insns,
   size_t rare = 0;
   size_t dead = 0;
   size_t badJmps = 0;
+
+  // The bad-code heuristic is X86-instruction-kind specific; skip it on other architectures
+  // (graceful degradation -- it is a quality heuristic, not correctness-critical).  #3a
+  if (!dynamic_cast<Rose::BinaryAnalysis::Architecture::X86 const *>(&*ds.get_architecture()))
+    return false;
 
   // I started to pass arch_bits because that's what we needed to instantiate the dispatcher,
   // but we should really be passing the engine so that we also know which architecture it is

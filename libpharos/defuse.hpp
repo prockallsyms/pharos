@@ -215,7 +215,7 @@ class DUAnalysis {
   // The Dispatcher provides a way to access the ROSE emulation environment, including the
   // RiscOperators and states that are currnetly in use.  It's also often used just to obtain
   // handles to specific register descriptors.
-  DispatcherPtr dispatcher;
+  BaseDispatcherPtr dispatcher;   // X86 or Aarch64, chosen by make_dispatcher()
 
   // Resource limits temporarily moved here so that we can check them at any time.
   ResourceLimit func_limit;
