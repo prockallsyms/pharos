@@ -145,3 +145,47 @@ Reaching a `Counter` `finalClass` needs the core analysis engine de-x86-coupled 
 change with cross-arch regression review, out of #3a's scope. **Recommend a dedicated follow-on
 task** scoped to funcs.cpp/method.cpp/defuse.cpp/pdg.cpp/usage.cpp (fold into #3b engine work).
 No aarch64 golden was fabricated; no fixture test registered.
+
+## #3b DONE (2026-07-14): aarch64 vtable-install + Itanium RTTI recovery
+
+Reused the x86-64 Itanium RTTI/inheritance machinery (route via detected vftable is
+ISA-independent once a vtable install fires); the aarch64-specific work was recognizing the
+`adrp`/`add`/`str` PIC vtable-install idiom and applying it across non-PIE, PIE, `.so`, and
+stripped variants. All four aarch64 `oopoly` fixtures (`Shape` ← `Triangle`/`Circle`/`Rectangle`,
+same class layout as the x86 field-hardening matrix above) now recover:
+
+| Variant | Golden | `finalClass` | `finalVFTable` names | `finalInheritance` | Method names |
+|---|---|---|---|---|---|
+| non-PIE exe | `oopolyA` | 4 | 4/4 named (Triangle/Circle/Rectangle/Shape) | 3 edges (→Shape) | present (non-stripped) |
+| PIE exe | `oopolyApie` | 4 | 3/4 named (Shape's own vftable entry unnamed — pre-existing nuance from task 2, not aarch64-specific) | 3 edges (→Shape) | present (non-stripped) |
+| `.so` | `liboopolyA` | 4 | 4/4 named | 3 edges (→Shape) | present (non-stripped) |
+| stripped exe | `oopolyAstrip` (new golden, this task) | 4 | 4/4 named (Triangle/Circle/Rectangle/Shape) | 3 edges (→Shape) | **absent** — RTTI class names survive stripping (they live in `.rodata`/relocations, same as x86), method names don't (symbol-table-only), identical behavior to the x86 stripped row above |
+
+**Test-harness fix (not a libpharos/ISA change):** `oopolyAstrip.symbols` is the first
+fully-empty (0-byte) `.symbols` file in the whole test suite (fully stripped, zero symbols).
+`tools/ooanalyzer/tests/ooanalyzer-symbolizer.py.in`'s `Xlator` built an empty-alternation regex
+from the empty symbol dict, which matches `''` everywhere and then `KeyError`s looking up `''` in
+the empty dict. Fixed with a one-line guard (skip substitution when the symbol map is empty) —
+shared, ISA-independent test infra, exercised for the first time by a totally-symbol-less binary;
+x86/MSVC/clang regression unaffected (no other fixture has an empty `.symbols`).
+
+**Real-target smoke test (`endoscope-main`, observational — not a golden):** real-world stripped
+aarch64 PIE binary (BSC SpyAI endoscope firmware, 18.9 KB). Run with the documented large-file
+tuning (`--no-semantics --threads=6 --per-function-timeout=20`): exit=0, completed cleanly —
+`OOAnalyzer analysis complete, found: 2 classes, 2 methods, 0 virtual calls, and 14 usage
+instructions.` Both classes came via dynamic-symbol-demangled method names
+(`samd::PlatformCapabilities` dtor, a `std::basic_string` ctor helper) — **zero vtable installs,
+zero `itaniumRTTI` facts, zero `finalClass`/`vftables` entries** (`possibleVFTableWrite=0`,
+`itaniumRTTI=0`, `finalClass=0` in the facts). This is a valid "zero" data point, not a bug: the binary is
+small (embedded platform-capability/config code) and the log shows `No new()/delete() methods were
+found`, i.e. this particular executable doesn't appear to instantiate any polymorphic (vtable-bearing)
+C++ classes in the analyzed region — there's simply no RTTI/vtable structure for #3b's machinery to
+find here. The #3a this-pointer/member recovery and Itanium demangling (both prerequisites) are
+visibly working (real class names from real dynamic symbols); #3b's vtable/RTTI path is unexercised
+by this specific target, not shown to be broken.
+
+**Full regression:** `ctest -R "ooex_gcc|ooex_clang|ooex_vs" -j6` → **198/198 pass, 0 failed
+(100%)**. This includes the 4 new aarch64 polymorphic fixtures added across #3b (`oopolyA`,
+`oopolyApie`, `liboopolyA`, `oopolyAstrip`) plus the pre-existing `aarch64min` — each with an
+`ooanalyzer_test_*` and an `ooprolog_test_*` — alongside the `partitioner_test_*` suite the regex
+also selects. All x86/MSVC/clang goldens unchanged.
