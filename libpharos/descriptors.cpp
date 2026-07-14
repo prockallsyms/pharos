@@ -14,6 +14,7 @@
 #include <AstTraversal.h>
 #include <Rose/BinaryAnalysis/Architecture/X86.h>
 #include <Rose/BinaryAnalysis/Architecture/ArmAarch64.h>
+#include <Rose/BinaryAnalysis/InstructionEnumsAarch64.h> // ARM64_INS_* kinds (#3a)
 
 #include "misc.hpp"
 #include "descriptors.hpp"
@@ -487,7 +488,17 @@ void DescriptorSet::create() {
       GTRACE << "INSN: " << debug_instruction(insn, 5, NULL) << LEND;
 
       SgAsmX86Instruction *xinsn = isSgAsmX86Instruction(insn);
-      if (isSgAsmX86Instruction(insn) == NULL) continue;
+      if (xinsn == NULL) {
+        // aarch64: create call descriptors for call instructions (bl / blr) so downstream
+        // call-dependency and OO analysis can run.  The x86 global-memory-ref detection and
+        // jmp-tail-call handling below are x86-operand-typed, so skip them here.  #3a
+        auto* ainsn = isSgAsmAarch64Instruction(insn);
+        if (ainsn && (ainsn->get_kind() == ARM64_INS_BL ||
+                      ainsn->get_kind() == ARM64_INS_BLR)) {
+          map_emplace_or_replace(call_descriptors, insn->get_address(), *this, insn);
+        }
+        continue;
+      }
 
       // Look for references to absolute addresses, in order to create global memory
       // descriptors.  This code is very similar to what we do to detect calls as well, but

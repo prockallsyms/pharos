@@ -412,9 +412,11 @@ BlockAnalysis::analyze(bool with_context)
       // Save the pre-call symbolic state on the call descriptor so downstream OO analysis can
       // read the this-pointer register (x0) at the call site.  This mirrors the x86 path's
       // cd->set_state(cstate) but detects the call via the call map instead of insn_is_call()
-      // (which is x86-typed).  #3a
+      // (which is x86-typed).  A non-NULL call descriptor also marks this instruction as a call.
+      // #3a
+      CallDescriptor* acd = NULL;
       if (with_context) {
-        CallDescriptor* acd = du.ds.get_rw_call(ainsn->get_address());
+        acd = du.ds.get_rw_call(ainsn->get_address());
         if (acd != NULL) acd->set_state(cstate);
       }
       try {
@@ -422,7 +424,14 @@ BlockAnalysis::analyze(bool with_context)
           SymbolicValue::constant_instance(arch_bits, ainsn->get_address());
         rops->writeRegister(eiprd, iaddrptr);
         du.dispatcher->processInstruction(ainsn);
-        if (with_context) record_dependencies(ainsn, cstate);
+        if (with_context) {
+          // Model the call's effect on caller state: inject the callee's return value into the
+          // return register (x0) and record register-parameter dependencies.  Without this the
+          // new()-return never becomes a tracked this-pointer, and no OO facts are recovered.
+          // Only invoke for actual calls (those with a call descriptor).  #3a
+          if (acd != NULL) du.make_call_dependencies(ainsn, cstate);
+          record_dependencies(ainsn, cstate);
+        }
       }
       catch (const SemanticsException &e) {
         SWARN << "Semantics exception in non-x86 instruction at "
@@ -917,7 +926,7 @@ void DUAnalysis::update_call_targets(SgAsmX86Instruction* insn, SymbolicRiscOper
   }
 }
 
-SymbolicValuePtr create_return_value(SgAsmX86Instruction* insn,
+SymbolicValuePtr create_return_value(SgAsmInstruction* insn,
                                      size_t bits, bool return_code) {
 
   // Decide how to label the return value.  Maybe we shouldn't do this anymore, but Cory knows
@@ -981,12 +990,16 @@ void create_overwritten_register(SymbolicRiscOperatorsPtr rops,
 }
 
 void
-DUAnalysis::make_call_dependencies(SgAsmX86Instruction* insn, SymbolicStatePtr& cstate)
+DUAnalysis::make_call_dependencies(SgAsmInstruction* insn, SymbolicStatePtr& cstate)
 {
   SymbolicRiscOperatorsPtr rops = SymbolicRiscOperators::promote(dispatcher->operators());
 
+  // On x86, filter to actual call instructions.  insn_is_call() is x86-typed; on aarch64 (x86insn
+  // == NULL) we don't call-filter here -- the cd == NULL check just below rejects non-calls, since
+  // only call sites have a CallDescriptor.  #3a
+  SgAsmX86Instruction* x86insn = isSgAsmX86Instruction(insn);
   // This might not be correct.  I'm still a little muddled on how we're handling thunks.
-  if (!insn_is_call(insn)) return;
+  if (x86insn && !insn_is_call(x86insn)) return;
   SDEBUG << "Creating parameter dependencies for " << debug_instruction(insn) << LEND;
 
   // Get the call descriptor for this call.  Should we do this externally?
@@ -1172,7 +1185,14 @@ DUAnalysis::make_call_dependencies(SgAsmX86Instruction* insn, SymbolicStatePtr& 
       if (cfd->get_returns_this_pointer()) {
         // Assign to EAX in the current state, the value of ECX from the previous state.
         // Read the value of ecx from the current state at the time of the call.
-        SymbolicValuePtr ecx_value = cstate->read_register(ecxrd);
+        // On aarch64 the this-pointer register is x0 (== the return register), not ecx; ecxrd
+        // doesn't exist in the aarch64 register dictionary, so use the ABI's this-ptr reg.  #3a
+        RegisterDescriptor thisreg = ecxrd;
+        if (ds.get_abi() == CallingConvention::ABI::SYSV_AARCH64) {
+          auto tpr = ds.get_this_ptr_reg();
+          if (tpr) thisreg = *tpr;
+        }
+        SymbolicValuePtr ecx_value = cstate->read_register(thisreg);
         create_overwritten_register(rops, ds, retval_rd, true, ecx_value, cd, fparams);
         GTRACE << "Setting return value for " << addr_str(insn->get_address())
                << " to ECX prior to call, value=" << *(rops->read_register(retval_rd)) << LEND;
@@ -1226,8 +1246,9 @@ DUAnalysis::make_call_dependencies(SgAsmX86Instruction* insn, SymbolicStatePtr& 
              << debug_instruction(gm) << LEND;
       // Convert from a generic instruction to an X86 instruction (and save last one).
       latest_writer = isSgAsmX86Instruction(gm);
-      // Now create the actual dependency.
-      add_dependency_pair(insn, latest_writer, aa);
+      // Now create the actual dependency.  add_dependency_pair stores SgAsmX86Instruction*, so
+      // pass x86insn (NULL on aarch64 -- the writer-edge is simply not recorded there).  #3a
+      add_dependency_pair(x86insn, latest_writer, aa);
     }
 
     // Also we need to find (or create) a parameter for this register on the calling side.
@@ -1390,8 +1411,8 @@ DUAnalysis::make_call_dependencies(SgAsmX86Instruction* insn, SymbolicStatePtr& 
       SDEBUG << "Adding call dependency for " << debug_instruction(insn) << " to "
              << debug_instruction(writer) << LEND;
 
-      // Now create the actual dependency.
-      add_dependency_pair(insn, writer, aa);
+      // Now create the actual dependency.  (Stack-parameter path is x86-only; x86insn == insn.)
+      add_dependency_pair(x86insn, writer, aa);
     }
     ParameterDefinition* cpd = call_params.create_stack_parameter(p);
     if (cpd == NULL) {

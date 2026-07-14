@@ -252,6 +252,10 @@ void OOAnalyzer::visit(FunctionDescriptor* fd) {
     // Filter to only indeterminate calls (CallRegister and CallUnknown)
     if (true) {
       SgAsmX86Instruction* insn = isSgAsmX86Instruction(cd->get_insn());
+      // VirtualFunctionCallAnalyzer is x86-specific and dereferences insn; on aarch64 the call
+      // instruction is not an SgAsmX86Instruction (insn == NULL), so skip it.  aarch64 virtual-
+      // call / vtable recovery is out of scope on the non-RTTI path (#3b/#3c).  #3a
+      if (insn == NULL) continue;
       VirtualFunctionCallAnalyzer vcall(insn, fd);
       if (vcall.analyze()) {
         write_guard<decltype(mutex)> guard{mutex};

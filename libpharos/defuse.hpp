@@ -262,7 +262,7 @@ class DUAnalysis {
   void update_call_targets(SgAsmX86Instruction* insn, SymbolicRiscOperatorsPtr& ops);
   void update_function_delta();
   void guess_function_delta();
-  void make_call_dependencies(SgAsmX86Instruction* insn, SymbolicStatePtr& cstate);
+  void make_call_dependencies(SgAsmInstruction* insn, SymbolicStatePtr& cstate);
 
   // Report debugging messages.  No analysis.
   void debug_state_merge(const SymbolicStatePtr& cstate, const std::string label) const;

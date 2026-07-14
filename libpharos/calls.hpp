@@ -59,9 +59,10 @@ class CallDescriptor : private Immobile {
   // call instruction, or it can be an invalid address (typically zero).
   rose_addr_t address = 0;
 
-  // The SgAsmX86Instruction object for the call instruction.  This can be NULL if the
-  // instruction has not been found yet.
-  SgAsmX86Instruction* insn = nullptr;
+  // The instruction object for the call instruction.  This can be NULL if the instruction has
+  // not been found yet.  Base SgAsmInstruction (not SgAsmX86Instruction) so aarch64 call (bl)
+  // instructions can have call descriptors too.  #3a
+  SgAsmInstruction* insn = nullptr;
 
   // The function descriptor that describes the aspects of this call that are specific to the
   // call target.  In many calls, this will point directly to the descriptor for the actual
@@ -145,7 +146,7 @@ class CallDescriptor : private Immobile {
 
   CallDescriptor(DescriptorSet& d) : ds(d) {}
 
-  CallDescriptor(DescriptorSet& d, SgAsmX86Instruction* i)
+  CallDescriptor(DescriptorSet& d, SgAsmInstruction* i)
     : insn(i), ds(d)
   {
     analyze();
@@ -199,9 +200,11 @@ class CallDescriptor : private Immobile {
 
   void update_call_type(CallType ct, GenericConfidence conf);
 
-  // Are we a tail-call optimized JMP instruction?
+  // Are we a tail-call optimized JMP instruction?  insn_is_jmp() is x86-typed; on aarch64 this
+  // returns false (isSgAsmX86Instruction yields NULL), i.e. aarch64 bl calls are not treated as
+  // tail calls.  #3a
   bool is_tail_call() const {
-    return insn_is_jmp(insn);
+    return insn_is_jmp(isSgAsmX86Instruction(insn));
   }
 
   // Add virtual call resolutions
