@@ -76,6 +76,7 @@ class CallingConvention {
     MSVC_64,  // Windows PE 64-bit
     SYSV_32,  // ELF 32-bit (System V i386)
     SYSV_64,  // ELF 64-bit (System V AMD64)
+    SYSV_AARCH64,  // ELF 64-bit (AArch64 / AAPCS64) -- this-ptr in x0, not rdi
   };
 
  private:

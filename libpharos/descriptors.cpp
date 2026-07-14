@@ -13,6 +13,7 @@
 #include "rose.hpp"
 #include <AstTraversal.h>
 #include <Rose/BinaryAnalysis/Architecture/X86.h>
+#include <Rose/BinaryAnalysis/Architecture/ArmAarch64.h>
 
 #include "misc.hpp"
 #include "descriptors.hpp"
@@ -195,12 +196,18 @@ void DescriptorSet::init()
     {
       SgAsmElfFileHeader* elfHdr = isSgAsmElfFileHeader(hdr);
       if (elfHdr) {
-        abi_ = (arch_bytes == 8) ? ABI::SYSV_64 : ABI::SYSV_32;
+        auto *arch = &*get_architecture();
+        if (dynamic_cast<Rose::BinaryAnalysis::Architecture::ArmAarch64 const *>(arch)) {
+          abi_ = ABI::SYSV_AARCH64;
+        } else {
+          abi_ = (arch_bytes == 8) ? ABI::SYSV_64 : ABI::SYSV_32;
+        }
       } else {
         abi_ = (arch_bytes == 8) ? ABI::MSVC_64 : ABI::MSVC_32;
       }
       OINFO << "Detected ABI: "
-            << (abi_ == ABI::SYSV_64 ? "SYSV_64" :
+            << (abi_ == ABI::SYSV_AARCH64 ? "SYSV_AARCH64" :
+                abi_ == ABI::SYSV_64 ? "SYSV_64" :
                 abi_ == ABI::SYSV_32 ? "SYSV_32" :
                 abi_ == ABI::MSVC_64 ? "MSVC_64" : "MSVC_32") << LEND;
     }
@@ -799,6 +806,7 @@ DescriptorSet::get_this_ptr_reg() const
     case ABI::SYSV_64: return get_arch_reg("rdi");
     case ABI::MSVC_64: return get_arch_reg("rcx");
     case ABI::SYSV_32: return boost::none; // stack-based, no register
+    case ABI::SYSV_AARCH64: return get_arch_reg("x0");
     default:           return get_arch_reg("ecx");  // safe fallback
   }
 }
@@ -811,6 +819,7 @@ DescriptorSet::get_this_ptr_reg_name() const
     case ABI::SYSV_64: return std::string("rdi");
     case ABI::MSVC_64: return std::string("rcx");
     case ABI::SYSV_32: return boost::none; // stack-based, no register
+    case ABI::SYSV_AARCH64: return std::string("x0");
     default:           return std::string("ecx"); // safe fallback
   }
 }
