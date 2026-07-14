@@ -409,6 +409,14 @@ BlockAnalysis::analyze(bool with_context)
       if (ainsn == NULL) continue;
       block_limit.increment_counter();
       SymbolicStatePtr cstate = rops->get_sstate()->sclone();
+      // Save the pre-call symbolic state on the call descriptor so downstream OO analysis can
+      // read the this-pointer register (x0) at the call site.  This mirrors the x86 path's
+      // cd->set_state(cstate) but detects the call via the call map instead of insn_is_call()
+      // (which is x86-typed).  #3a
+      if (with_context) {
+        CallDescriptor* acd = du.ds.get_rw_call(ainsn->get_address());
+        if (acd != NULL) acd->set_state(cstate);
+      }
       try {
         SymbolicValuePtr iaddrptr =
           SymbolicValue::constant_instance(arch_bits, ainsn->get_address());

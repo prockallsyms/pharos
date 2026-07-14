@@ -205,7 +205,10 @@ bool ThisCallMethod::find_this_pointer()
     const SgAsmBlock *bb = isSgAsmBlock(bs);
     if (!bb) continue;
     for (SgAsmStatement* is : bb->get_statementList()) {
-      SgAsmX86Instruction *insn = isSgAsmX86Instruction(is);
+      // Base instruction: the loop only needs get_address(), so this works for aarch64 too.
+      // (Previously an x86-only cast skipped every aarch64 instruction, so the this-pointer
+      // register read was never found.)  #3a
+      SgAsmInstruction *insn = isSgAsmInstruction(is);
       if (!insn) continue;
       // For each register access...
       for (const AbstractAccess& aa : ud.get_reads(insn->get_address())) {
