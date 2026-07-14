@@ -58,9 +58,11 @@ class Member {
   // includes the uses of the member where the "use" is as a parameter to a call for offset
   // zero, and any embedded objects.  This is probably good because it causes this field to
   // also provide the evidence for the embedded ctors list below.
-  X86InsnSet using_instructions;
+  // Base SgAsmInstruction (not SgAsmX86Instruction) so aarch64 member-access instructions
+  // (ldr/str [x0+off]) provide evidence too.  #3a
+  InsnSet using_instructions;
 
-  Member(unsigned int o, unsigned int s, SgAsmX86Instruction* i, bool b);
+  Member(unsigned int o, unsigned int s, SgAsmInstruction* i, bool b);
 
   // Member (in)equality is determined by comparing size and offset for two different members
   friend bool operator== (Member &m1, Member &m2) {

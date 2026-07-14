@@ -10,7 +10,7 @@
 
 namespace pharos {
 
-Member::Member(unsigned int o, unsigned int s, SgAsmX86Instruction* i, bool b) {
+Member::Member(unsigned int o, unsigned int s, SgAsmInstruction* i, bool b) {
   offset = o;
   size = s;
 
@@ -443,12 +443,16 @@ void ThisCallMethod::find_members() {
     const SgAsmBlock *bb = isSgAsmBlock(bs);
     if (!bb) continue;
     for (SgAsmStatement* is : bb->get_statementList()) {
-      SgAsmX86Instruction *insn = isSgAsmX86Instruction(is);
+      // Widened to base SgAsmInstruction so aarch64 member accesses ([x0+off]) are examined.  The
+      // memory-read/write handling below is arch-neutral (it works off symbolic access
+      // expressions); only the x86 NOP filter and LEA special-case are gated on x86insn.  #3a
+      SgAsmInstruction *insn = isSgAsmInstruction(is);
       if (!insn) continue;
+      SgAsmX86Instruction *x86insn = isSgAsmX86Instruction(is);
       rose_addr_t iaddr = insn->get_address();
 
       // NOPs don't result in member accesses.
-      if (insn_is_nop(insn)) {
+      if (x86insn && insn_is_nop(x86insn)) {
         GDEBUG << "NOP instruction " << debug_instruction(insn)
                << " is not a member access." << LEND;
         continue;
@@ -457,7 +461,7 @@ void ThisCallMethod::find_members() {
       GTRACE << "Looking for members in: " << debug_instruction(insn) << LEND;
 
       // Handle LEA instructions specially....
-      if (insn->get_kind() == x86_lea) {
+      if (x86insn && x86insn->get_kind() == x86_lea) {
         // The address we "accessed" will be in the write (there should be only one).
         for (const AbstractAccess& aa : ud.get_reg_writes(iaddr)) {
           boost::optional<int64_t> offset = get_offset(aa.value->get_expression());

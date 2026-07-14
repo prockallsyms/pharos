@@ -309,7 +309,7 @@ OOSolver::add_method_facts(const OOAnalyzer& ooa)
     // We used to report funcOffsets here, but they're no longer needed.
 
     for (const Member& member : boost::adaptors::values(tcm->data_members)) {
-      for (const SgAsmX86Instruction* insn : member.using_instructions) {
+      for (const SgAsmInstruction* insn : member.using_instructions) {
         session->add_fact("methodMemberAccess", insn->get_address(),
                           tcm->get_address(), member.offset, member.size);
       }
