@@ -13,6 +13,7 @@
 
 #include <Rose/BinaryAnalysis/Unparser/Settings.h>
 #include <Rose/BinaryAnalysis/Unparser/Base.h>
+#include <Rose/BinaryAnalysis/InstructionEnumsAarch64.h> // ARM64_INS_* kinds (#3a)
 
 #include "funcs.hpp"
 #include "delta.hpp"
@@ -385,6 +386,38 @@ void FunctionDescriptor::update_target_address() {
   // Now that we've found the entry point block we can get on with deciding whether we're a
   // thunk or not.  Begin by obtaining the statement (instruction) list.
   SgAsmStatementPtrList& insns = bblock->get_statementList();
+
+  // aarch64 PLT stubs are 4-instruction computed branches, not the single-instruction
+  // "jmp [mem]" x86 thunk handled below.  Recognize the GCC/LLD PLT pattern
+  //   adrp Xn, #page ; ldr Xm, [Xn, #off] ; add Xn, Xn, #off ; br Xm
+  // and treat it as a thunk whose target is the GOT slot (page + off).  That address is the
+  // one the R_AARCH64_JUMP_SLOT relocation created an ImportDescriptor for, so is_thunk() +
+  // get_import(target) resolves new/delete/method imports just like an x86 IAT thunk.  #3a
+  if (insns.size() == 4 && isSgAsmAarch64Instruction(insns[0])) {
+    auto* i0 = isSgAsmAarch64Instruction(insns[0]);
+    auto* i1 = isSgAsmAarch64Instruction(insns[1]);
+    auto* i2 = isSgAsmAarch64Instruction(insns[2]);
+    auto* i3 = isSgAsmAarch64Instruction(insns[3]);
+    if (i0 && i1 && i2 && i3 &&
+        i0->get_kind() == ARM64_INS_ADRP && i1->get_kind() == ARM64_INS_LDR &&
+        i2->get_kind() == ARM64_INS_ADD  && i3->get_kind() == ARM64_INS_BR) {
+      // page = adrp's resolved absolute operand[1]; off = add's immediate operand[2].
+      const SgAsmExpressionPtrList& adrp_ops = i0->get_operandList()->get_operands();
+      const SgAsmExpressionPtrList& add_ops  = i2->get_operandList()->get_operands();
+      if (adrp_ops.size() >= 2 && add_ops.size() >= 3) {
+        auto* page_expr = isSgAsmIntegerValueExpression(adrp_ops[1]);
+        auto* off_expr  = isSgAsmIntegerValueExpression(add_ops[2]);
+        if (page_expr && off_expr) {
+          target_address = page_expr->get_absoluteValue() + off_expr->get_absoluteValue();
+          SDEBUG << "Function " << _address_string()
+                 << " is an aarch64 PLT thunk that jumps to ["
+                 << addr_str(target_address) << "]." << LEND;
+        }
+      }
+    }
+    return;
+  }
+
   // We're a thunk only if there's a single jump instruction in the block.  With CET
   // (-fcf-protection, default on modern GCC/Clang), PLT/thunk stubs are prefixed by an
   // endbr landing pad (endbr64 = f3 0f 1e fa, endbr32 = f3 0f 1e fb; ROSE decodes both
