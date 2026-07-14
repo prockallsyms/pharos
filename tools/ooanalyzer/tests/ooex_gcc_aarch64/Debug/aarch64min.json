@@ -1,0 +1,49 @@
+{
+  "filemd5":"4D600B4E3CC56D0DC8DAE6FD402EA452",
+  "filename":"aarch64min.exe",
+  "structures": {
+    "cls_0x4007a0": {
+      "demangled_name":"",
+      "members": {
+	"0x0": {
+	  "base":false,
+	  "name":"mbr_0x0",
+	  "offset":"0x0",
+	  "parent":false,
+	  "size":4,
+	  "struc":"",
+	  "type":"",
+	  "usages": ["0x4007ac", "0x4007cc", "0x4007dc", "0x4007f8" ]
+	}
+      },
+      "methods": {
+	"0x4007a0": {
+	  "demangled_name":"",
+	  "ea":"0x4007a0",
+	  "import":false,
+	  "name":"ctor_0x4007a0",
+	  "type":"ctor"
+	},
+	"0x4007bc": {
+	  "demangled_name":"",
+	  "ea":"0x4007bc",
+	  "import":false,
+	  "name":"meth_0x4007bc",
+	  "type":"meth"
+	},
+	"0x4007ec": {
+	  "demangled_name":"",
+	  "ea":"0x4007ec",
+	  "import":false,
+	  "name":"meth_0x4007ec",
+	  "type":"meth"
+	}
+      },
+      "name":"cls_0x4007a0",
+      "size":4,
+      "vftables": {}
+    }
+  },
+  "vcalls": {},
+  "version":"2.2.0"
+}
