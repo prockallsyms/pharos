@@ -383,7 +383,8 @@ OOSolver::add_vftable_facts(const OOAnalyzer& ooa)
     // Itanium C++ ABI (ELF/System V) RTTI: the MSVC COL path above finds nothing on ELF;
     // parse the Itanium type_info reached from this vftable's typeinfo slot instead.
     auto abi = ooa.ds.get_abi();
-    if (abi == DescriptorSet::ABI::SYSV_32 || abi == DescriptorSet::ABI::SYSV_64) {
+    if (abi == DescriptorSet::ABI::SYSV_32 || abi == DescriptorSet::ABI::SYSV_64
+        || abi == DescriptorSet::ABI::SYSV_AARCH64) {  // #3b: aarch64 uses the same Itanium RTTI
       add_itanium_rtti_facts(ooa, vft.get());
     }
   }

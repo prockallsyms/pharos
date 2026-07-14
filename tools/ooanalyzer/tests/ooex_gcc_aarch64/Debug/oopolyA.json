@@ -1,0 +1,216 @@
+{
+    "filemd5": "122FDCB5FA62FDF2687608C664A30E7E",
+    "filename": "oopolyA.exe",
+    "structures": {
+        "Circle": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "Shape_0x0",
+                    "offset": "0x0",
+                    "parent": true,
+                    "size": 8,
+                    "struc": "Shape",
+                    "type": "struc",
+                    "usages": [
+                        "0x400d84"
+                    ]
+                }
+            },
+            "methods": {
+                "0x400ca0": {
+                    "demangled_name": "",
+                    "ea": "0x400ca0",
+                    "import": false,
+                    "name": "virt_meth_0x400ca0",
+                    "type": "meth"
+                },
+                "0x400d64": {
+                    "demangled_name": "",
+                    "ea": "0x400d64",
+                    "import": false,
+                    "name": "ctor_0x400d64",
+                    "type": "ctor"
+                }
+            },
+            "name": "Circle",
+            "size": 8,
+            "vftables": {
+                "0x41fd30": {
+                    "ea": "0x41fd30",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "",
+                            "ea": "0x400ca0",
+                            "import": false,
+                            "name": "virt_meth_0x400ca0",
+                            "offset": 0,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "Rectangle": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "Shape_0x0",
+                    "offset": "0x0",
+                    "parent": true,
+                    "size": 8,
+                    "struc": "Shape",
+                    "type": "struc",
+                    "usages": [
+                        "0x400d54"
+                    ]
+                }
+            },
+            "methods": {
+                "0x400c68": {
+                    "demangled_name": "",
+                    "ea": "0x400c68",
+                    "import": false,
+                    "name": "virt_meth_0x400c68",
+                    "type": "meth"
+                },
+                "0x400d34": {
+                    "demangled_name": "",
+                    "ea": "0x400d34",
+                    "import": false,
+                    "name": "ctor_0x400d34",
+                    "type": "ctor"
+                }
+            },
+            "name": "Rectangle",
+            "size": 8,
+            "vftables": {
+                "0x41fd48": {
+                    "ea": "0x41fd48",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "",
+                            "ea": "0x400c68",
+                            "import": false,
+                            "name": "virt_meth_0x400c68",
+                            "offset": 0,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "Shape": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "vftptr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 8,
+                    "struc": "",
+                    "type": "vftptr",
+                    "usages": [
+                        "0x400d24"
+                    ]
+                }
+            },
+            "methods": {
+                "0x400d10": {
+                    "demangled_name": "",
+                    "ea": "0x400d10",
+                    "import": false,
+                    "name": "ctor_0x400d10",
+                    "type": "ctor"
+                },
+                "0x420040": {
+                    "demangled_name": "",
+                    "ea": "0x420040",
+                    "import": false,
+                    "name": "virt_meth_0x420040",
+                    "type": "meth"
+                }
+            },
+            "name": "Shape",
+            "size": 8,
+            "vftables": {
+                "0x41fd60": {
+                    "ea": "0x41fd60",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "",
+                            "ea": "0x420040",
+                            "import": false,
+                            "name": "virt_meth_0x420040",
+                            "offset": 0,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "Triangle": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "Shape_0x0",
+                    "offset": "0x0",
+                    "parent": true,
+                    "size": 8,
+                    "struc": "Shape",
+                    "type": "struc",
+                    "usages": [
+                        "0x400db4"
+                    ]
+                }
+            },
+            "methods": {
+                "0x400cd8": {
+                    "demangled_name": "",
+                    "ea": "0x400cd8",
+                    "import": false,
+                    "name": "virt_meth_0x400cd8",
+                    "type": "meth"
+                },
+                "0x400d94": {
+                    "demangled_name": "",
+                    "ea": "0x400d94",
+                    "import": false,
+                    "name": "ctor_0x400d94",
+                    "type": "ctor"
+                }
+            },
+            "name": "Triangle",
+            "size": 8,
+            "vftables": {
+                "0x41fd18": {
+                    "ea": "0x41fd18",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "",
+                            "ea": "0x400cd8",
+                            "import": false,
+                            "name": "virt_meth_0x400cd8",
+                            "offset": 0,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        }
+    },
+    "vcalls": {},
+    "version": "2.2.0"
+}

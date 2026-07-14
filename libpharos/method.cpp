@@ -638,8 +638,10 @@ bool ThisCallMethod::validate_vtable(ConstVirtualTableInstallationPtr install) {
          << " installed by " << addr_str(insn->get_address()) << LEND;
   size_t arch_bytes = fd->ds.get_arch_bytes();
 
-  SgAsmX86Instruction* x86insn = isSgAsmX86Instruction(insn);
-  add_data_member(Member(install->offset, arch_bytes, x86insn, install->base_table));
+  // Use the base SgAsmInstruction (not a down-cast to x86): the vtable-install insn is `str` on
+  // aarch64, where isSgAsmX86Instruction returns NULL.  A NULL here lands in the member's InsnSet
+  // and crashes InsnCompare (which dereferences ->get_address()).  Inert on x86 (same pointer).  #3b
+  add_data_member(Member(install->offset, arch_bytes, insn, install->base_table));
   return true;
 }
 

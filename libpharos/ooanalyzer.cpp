@@ -604,14 +604,18 @@ void OOAnalyzer::find_vtable_installations(FunctionDescriptor const & fd) {
       if (!insn) {
         GERROR << "Unable to find instruction at address " << addr_str(access.first) << LEND;
       }
-      // This algorithm only works for X86 instructions.
+      // Works for X86 and AArch64 instructions.  The value/mem/mapped checks above are the real
+      // filter; the only ISA-specific need here is excluding call instructions (they write a
+      // constant return address).  On AArch64 vtable installs are `str`, never a call.
       SgAsmX86Instruction* x86insn = isSgAsmX86Instruction(insn);
-      if (!x86insn) continue;
+      SgAsmAarch64Instruction* a64insn = isSgAsmAarch64Instruction(insn);
+      if (!x86insn && !a64insn) continue;
 
       // We're not interested in call instructions, which write constant return addresses to
       // the stack.  This is largely duplicative of the test above, but will be needed when the
-      // stack memory representation gets fixed to include esp properly.
-      if (insn_is_call(x86insn)) continue;
+      // stack memory representation gets fixed to include esp properly.  (X86-only; AArch64
+      // vtable installs are `str`.)
+      if (x86insn && insn_is_call(x86insn)) continue;
 
       // Expand the representation of the pointer so we can dump the expression to thisPtrDefinition.
       TreeNodePtr tn_expanded = ThisPtrUsage::expand_thisptr (&fd, insn, aa.memory_address);
