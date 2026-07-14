@@ -3,7 +3,14 @@
 finalClass(0x41fd18, 0x41fd18, 0x8, 0x8, 0, [0x400cd8, 0x400d94]).
 finalClass(0x41fd30, 0x41fd30, 0x8, 0x8, 0, [0x400ca0, 0x400d64]).
 finalClass(0x41fd48, 0x41fd48, 0x8, 0x8, 0, [0x400c68, 0x400d34]).
-finalClass(0x41fd60, 0x41fd60, 0x8, 0x8, 0, [0x400d10, 0x420040]).
+finalClass(0x41fd60, 0x41fd60, 0x8, 0x8, 0, [0x400d10]).
+finalDemangledName(0x400c68, '_ZN9Rectangle4drawEv', 'Rectangle', draw).
+finalDemangledName(0x400ca0, '_ZN6Circle4drawEv', 'Circle', draw).
+finalDemangledName(0x400cd8, '_ZN8Triangle4drawEv', 'Triangle', draw).
+finalDemangledName(0x400d10, '_ZN5ShapeC1Ev', 'Shape', 'Shape').
+finalDemangledName(0x400d34, '_ZN9RectangleC1Ev', 'Rectangle', 'Rectangle').
+finalDemangledName(0x400d64, '_ZN6CircleC2Ev', 'Circle', 'Circle').
+finalDemangledName(0x400d94, '_ZN8TriangleC2Ev', 'Triangle', 'Triangle').
 finalFileInfo('122FDCB5FA62FDF2687608C664A30E7E', 'oopolyA.exe').
 finalInheritance(0x41fd18, 0x41fd60, 0, 0x41fd18, false).
 finalInheritance(0x41fd30, 0x41fd60, 0, 0x41fd30, false).
@@ -20,8 +27,6 @@ finalMethodProperty(0x400d10, constructor, certain).
 finalMethodProperty(0x400d34, constructor, certain).
 finalMethodProperty(0x400d64, constructor, certain).
 finalMethodProperty(0x400d94, constructor, certain).
-finalMethodProperty(0x420040, virtual, certain).
-finalThunk(0x4009d0, 0x420040).
 finalVFTable(0x41fd18, 0x8, 0x8, 0x41fd68, 'Triangle').
 finalVFTable(0x41fd30, 0x8, 0x8, 0x41fd80, 'Circle').
 finalVFTable(0x41fd48, 0x8, 0x8, 0x41fd98, 'Rectangle').

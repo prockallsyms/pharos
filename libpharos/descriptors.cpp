@@ -260,18 +260,21 @@ void DescriptorSet::init()
               auto rtype = rel->get_type();
               if (arch_bytes == 8) {
                 if ((rtype == SgAsmElfRelocEntry::R_X86_64_GLOB_DAT ||
-                     rtype == SgAsmElfRelocEntry::R_386_GLOB_DAT) && symval != 0) {
+                     rtype == SgAsmElfRelocEntry::R_386_GLOB_DAT ||
+                     rtype == 1025 /* R_AARCH64_GLOB_DAT (no ROSE enum) */) && symval != 0) {
                   resolved = base + symval;
                   // Also record slot->target so readMemory can return the vtable address as a
                   // concrete value for the ctor's `mov reg,[rip+GOT]` vtable load.
                   resolved_pointers_[base + raddr] = resolved;
                   patch = true;
                 } else if ((rtype == SgAsmElfRelocEntry::R_X86_64_64 ||
-                            rtype == SgAsmElfRelocEntry::R_386_32) && symval != 0) {
+                            rtype == SgAsmElfRelocEntry::R_386_32 ||
+                            rtype == 257 /* R_AARCH64_ABS64 (no ROSE enum) */) && symval != 0) {
                   resolved = base + symval + rel->get_r_addend();
                   patch = true;
                 } else if (rtype == SgAsmElfRelocEntry::R_X86_64_RELATIVE ||
-                           rtype == SgAsmElfRelocEntry::R_386_RELATIVE) {
+                           rtype == SgAsmElfRelocEntry::R_386_RELATIVE ||
+                           rtype == 1027 /* R_AARCH64_RELATIVE (no ROSE enum) */) {
                   resolved = base + rel->get_r_addend();
                   patch = true;
                 }

@@ -3,7 +3,7 @@
     "filename": "aarch64min.exe",
     "structures": {
         "cls_0x4007a0": {
-            "demangled_name": "",
+            "demangled_name": "Counter",
             "members": {
                 "0x0": {
                     "base": false,
@@ -23,24 +23,24 @@
             },
             "methods": {
                 "0x4007a0": {
-                    "demangled_name": "",
+                    "demangled_name": "Counter",
                     "ea": "0x4007a0",
-                    "import": false,
-                    "name": "ctor_0x4007a0",
+                    "import": true,
+                    "name": "_ZN7CounterC2Ev",
                     "type": "ctor"
                 },
                 "0x4007bc": {
-                    "demangled_name": "",
+                    "demangled_name": "bump",
                     "ea": "0x4007bc",
-                    "import": false,
-                    "name": "meth_0x4007bc",
+                    "import": true,
+                    "name": "_ZN7Counter4bumpEi",
                     "type": "meth"
                 },
                 "0x4007ec": {
-                    "demangled_name": "",
+                    "demangled_name": "value",
                     "ea": "0x4007ec",
-                    "import": false,
-                    "name": "meth_0x4007ec",
+                    "import": true,
+                    "name": "_ZNK7Counter5valueEv",
                     "type": "meth"
                 }
             },

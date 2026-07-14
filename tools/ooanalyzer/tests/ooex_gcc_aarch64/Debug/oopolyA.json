@@ -3,7 +3,7 @@
     "filename": "oopolyA.exe",
     "structures": {
         "Circle": {
-            "demangled_name": "",
+            "demangled_name": "Circle",
             "members": {
                 "0x0": {
                     "base": false,
@@ -20,17 +20,17 @@
             },
             "methods": {
                 "0x400ca0": {
-                    "demangled_name": "",
+                    "demangled_name": "draw",
                     "ea": "0x400ca0",
-                    "import": false,
-                    "name": "virt_meth_0x400ca0",
+                    "import": true,
+                    "name": "_ZN6Circle4drawEv",
                     "type": "meth"
                 },
                 "0x400d64": {
-                    "demangled_name": "",
+                    "demangled_name": "Circle",
                     "ea": "0x400d64",
-                    "import": false,
-                    "name": "ctor_0x400d64",
+                    "import": true,
+                    "name": "_ZN6CircleC2Ev",
                     "type": "ctor"
                 }
             },
@@ -41,10 +41,10 @@
                     "ea": "0x41fd30",
                     "entries": {
                         "0": {
-                            "demangled_name": "",
+                            "demangled_name": "draw",
                             "ea": "0x400ca0",
-                            "import": false,
-                            "name": "virt_meth_0x400ca0",
+                            "import": true,
+                            "name": "_ZN6Circle4drawEv",
                             "offset": 0,
                             "type": "meth"
                         }
@@ -55,7 +55,7 @@
             }
         },
         "Rectangle": {
-            "demangled_name": "",
+            "demangled_name": "Rectangle",
             "members": {
                 "0x0": {
                     "base": false,
@@ -72,17 +72,17 @@
             },
             "methods": {
                 "0x400c68": {
-                    "demangled_name": "",
+                    "demangled_name": "draw",
                     "ea": "0x400c68",
-                    "import": false,
-                    "name": "virt_meth_0x400c68",
+                    "import": true,
+                    "name": "_ZN9Rectangle4drawEv",
                     "type": "meth"
                 },
                 "0x400d34": {
-                    "demangled_name": "",
+                    "demangled_name": "Rectangle",
                     "ea": "0x400d34",
-                    "import": false,
-                    "name": "ctor_0x400d34",
+                    "import": true,
+                    "name": "_ZN9RectangleC1Ev",
                     "type": "ctor"
                 }
             },
@@ -93,10 +93,10 @@
                     "ea": "0x41fd48",
                     "entries": {
                         "0": {
-                            "demangled_name": "",
+                            "demangled_name": "draw",
                             "ea": "0x400c68",
-                            "import": false,
-                            "name": "virt_meth_0x400c68",
+                            "import": true,
+                            "name": "_ZN9Rectangle4drawEv",
                             "offset": 0,
                             "type": "meth"
                         }
@@ -107,7 +107,7 @@
             }
         },
         "Shape": {
-            "demangled_name": "",
+            "demangled_name": "Shape",
             "members": {
                 "0x0": {
                     "base": false,
@@ -124,18 +124,11 @@
             },
             "methods": {
                 "0x400d10": {
-                    "demangled_name": "",
+                    "demangled_name": "Shape",
                     "ea": "0x400d10",
-                    "import": false,
-                    "name": "ctor_0x400d10",
+                    "import": true,
+                    "name": "_ZN5ShapeC1Ev",
                     "type": "ctor"
-                },
-                "0x420040": {
-                    "demangled_name": "",
-                    "ea": "0x420040",
-                    "import": false,
-                    "name": "virt_meth_0x420040",
-                    "type": "meth"
                 }
             },
             "name": "Shape",
@@ -143,23 +136,14 @@
             "vftables": {
                 "0x41fd60": {
                     "ea": "0x41fd60",
-                    "entries": {
-                        "0": {
-                            "demangled_name": "",
-                            "ea": "0x420040",
-                            "import": false,
-                            "name": "virt_meth_0x420040",
-                            "offset": 0,
-                            "type": "meth"
-                        }
-                    },
+                    "entries": {},
                     "length": 1,
                     "vftptr": "0x0"
                 }
             }
         },
         "Triangle": {
-            "demangled_name": "",
+            "demangled_name": "Triangle",
             "members": {
                 "0x0": {
                     "base": false,
@@ -176,17 +160,17 @@
             },
             "methods": {
                 "0x400cd8": {
-                    "demangled_name": "",
+                    "demangled_name": "draw",
                     "ea": "0x400cd8",
-                    "import": false,
-                    "name": "virt_meth_0x400cd8",
+                    "import": true,
+                    "name": "_ZN8Triangle4drawEv",
                     "type": "meth"
                 },
                 "0x400d94": {
-                    "demangled_name": "",
+                    "demangled_name": "Triangle",
                     "ea": "0x400d94",
-                    "import": false,
-                    "name": "ctor_0x400d94",
+                    "import": true,
+                    "name": "_ZN8TriangleC2Ev",
                     "type": "ctor"
                 }
             },
@@ -197,10 +181,10 @@
                     "ea": "0x41fd18",
                     "entries": {
                         "0": {
-                            "demangled_name": "",
+                            "demangled_name": "draw",
                             "ea": "0x400cd8",
-                            "import": false,
-                            "name": "virt_meth_0x400cd8",
+                            "import": true,
+                            "name": "_ZN8Triangle4drawEv",
                             "offset": 0,
                             "type": "meth"
                         }

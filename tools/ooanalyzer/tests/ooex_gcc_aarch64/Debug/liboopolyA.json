@@ -1,0 +1,193 @@
+{
+    "filemd5": "37D11DF352F36717239C72C308FD41A4",
+    "filename": "liboopolyA.exe",
+    "structures": {
+        "Circle": {
+            "demangled_name": "Circle",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "cls_0x401320_0x0",
+                    "offset": "0x0",
+                    "parent": true,
+                    "size": 8,
+                    "struc": "cls_0x401320",
+                    "type": "struc",
+                    "usages": [
+                        "0x4013a0"
+                    ]
+                }
+            },
+            "methods": {
+                "0x4012b0": {
+                    "demangled_name": "draw",
+                    "ea": "0x4012b0",
+                    "import": true,
+                    "name": "_ZN6Circle4drawEv",
+                    "type": "meth"
+                },
+                "0x40137c": {
+                    "demangled_name": "Circle",
+                    "ea": "0x40137c",
+                    "import": true,
+                    "name": "_ZN6CircleC1Ev",
+                    "type": "ctor"
+                }
+            },
+            "name": "Circle",
+            "size": 8,
+            "vftables": {
+                "0x41fd18": {
+                    "ea": "0x41fd18",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "draw",
+                            "ea": "0x4012b0",
+                            "import": true,
+                            "name": "_ZN6Circle4drawEv",
+                            "offset": 0,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "Rectangle": {
+            "demangled_name": "Rectangle",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "cls_0x401320_0x0",
+                    "offset": "0x0",
+                    "parent": true,
+                    "size": 8,
+                    "struc": "cls_0x401320",
+                    "type": "struc",
+                    "usages": [
+                        "0x40136c"
+                    ]
+                }
+            },
+            "methods": {
+                "0x401278": {
+                    "demangled_name": "draw",
+                    "ea": "0x401278",
+                    "import": true,
+                    "name": "_ZN9Rectangle4drawEv",
+                    "type": "meth"
+                },
+                "0x401348": {
+                    "demangled_name": "Rectangle",
+                    "ea": "0x401348",
+                    "import": true,
+                    "name": "_ZN9RectangleC1Ev",
+                    "type": "ctor"
+                }
+            },
+            "name": "Rectangle",
+            "size": 8,
+            "vftables": {
+                "0x41fd30": {
+                    "ea": "0x41fd30",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "draw",
+                            "ea": "0x401278",
+                            "import": true,
+                            "name": "_ZN9Rectangle4drawEv",
+                            "offset": 0,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "Triangle": {
+            "demangled_name": "Triangle",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "cls_0x401320_0x0",
+                    "offset": "0x0",
+                    "parent": true,
+                    "size": 8,
+                    "struc": "cls_0x401320",
+                    "type": "struc",
+                    "usages": [
+                        "0x4013d4"
+                    ]
+                }
+            },
+            "methods": {
+                "0x4012e8": {
+                    "demangled_name": "draw",
+                    "ea": "0x4012e8",
+                    "import": true,
+                    "name": "_ZN8Triangle4drawEv",
+                    "type": "meth"
+                },
+                "0x4013b0": {
+                    "demangled_name": "Triangle",
+                    "ea": "0x4013b0",
+                    "import": true,
+                    "name": "_ZN8TriangleC1Ev",
+                    "type": "ctor"
+                }
+            },
+            "name": "Triangle",
+            "size": 8,
+            "vftables": {
+                "0x41fd00": {
+                    "ea": "0x41fd00",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "draw",
+                            "ea": "0x4012e8",
+                            "import": true,
+                            "name": "_ZN8Triangle4drawEv",
+                            "offset": 0,
+                            "type": "meth"
+                        }
+                    },
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "cls_0x401320": {
+            "demangled_name": "Shape",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "mbr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 8,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x401338"
+                    ]
+                }
+            },
+            "methods": {
+                "0x401320": {
+                    "demangled_name": "Shape",
+                    "ea": "0x401320",
+                    "import": true,
+                    "name": "_ZN5ShapeC1Ev",
+                    "type": "ctor"
+                }
+            },
+            "name": "cls_0x401320",
+            "size": 8,
+            "vftables": {}
+        }
+    },
+    "vcalls": {},
+    "version": "2.2.0"
+}

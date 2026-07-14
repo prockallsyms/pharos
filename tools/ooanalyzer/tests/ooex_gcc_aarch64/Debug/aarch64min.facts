@@ -77,6 +77,10 @@ noCallsBefore(0x400600).
 noCallsBefore(0x4007a0).
 returnsSelf(0x4007a0).
 returnsSelf(0x4007bc).
+symbolClass(0x4007a0, '_ZN7CounterC2Ev', 'Counter', 'Counter').
+symbolClass(0x4007bc, '_ZN7Counter4bumpEi', 'Counter', bump).
+symbolClass(0x4007ec, '_ZNK7Counter5valueEv', 'Counter', value).
+symbolProperty(0x4007a0, constructor).
 thisPtrDefinition(sv_15148225974324343738, sv(sv_15148225974324343738, 'RC_of_0x400738'), 0x400738, 0x400728).
 thunk(0x4005a0, 0x420000).
 thunk(0x4005b0, 0x420008).

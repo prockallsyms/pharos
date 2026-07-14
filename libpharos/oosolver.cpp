@@ -828,7 +828,8 @@ OOSolver::add_function_facts(const OOAnalyzer& ooa)
     // This gives real method names (e.g. Circle::draw) and flags constructors/destructors.
     {
       auto abi = ooa.ds.get_abi();
-      if (abi == DescriptorSet::ABI::SYSV_32 || abi == DescriptorSet::ABI::SYSV_64) {
+      if (abi == DescriptorSet::ABI::SYSV_32 || abi == DescriptorSet::ABI::SYSV_64 ||
+          abi == DescriptorSet::ABI::SYSV_AARCH64) {
         std::string mangled = fd.get_name();
         // Defined C++ symbols start with "_Z"; skip PLT/import/versioned names (contain '@').
         if (mangled.rfind("_Z", 0) == 0 && mangled.find('@') == std::string::npos) {
