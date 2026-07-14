@@ -282,7 +282,8 @@ void DescriptorSet::init()
                 memory.get_memmap()->at(base + raddr).limit(arch_bytes).write(rbuf);
               }
               if (rel->get_type() == SgAsmElfRelocEntry::R_X86_64_JUMP_SLOT ||
-                  rel->get_type() == SgAsmElfRelocEntry::R_386_JMP_SLOT) {
+                  rel->get_type() == SgAsmElfRelocEntry::R_386_JMP_SLOT ||
+                  rel->get_type() == 1026 /* R_AARCH64_JUMP_SLOT (no ROSE enum) */) {
                 // ELF files don't say explicitly which files contain which symbols, so label
                 // the synthetic import DLL "ELF".  The import descriptor constructor sets the
                 // name to '*INVALID*' if we couldn't find the symbol.

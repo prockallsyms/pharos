@@ -707,7 +707,7 @@ OOSolver::add_call_facts(const OOAnalyzer& ooa)
 
       std::string term = "sv_" + std::to_string(expr->hash());
       if (cpd.is_reg()) {
-        std::string regname = unparseX86Register(cpd.get_register(), {});
+        std::string regname = unparseX86Register(cpd.get_register(), ooa.ds.get_regdict());
         session->add_fact("callParameter", cd.get_address(),
                           callfunc->get_address(), regname, term);
       }
@@ -730,7 +730,7 @@ OOSolver::add_call_facts(const OOAnalyzer& ooa)
       }
       std::string term = "sv_" + std::to_string(expr->hash());
       if (cpd.is_reg()) {
-        std::string regname = unparseX86Register(cpd.get_register(), {});
+        std::string regname = unparseX86Register(cpd.get_register(), ooa.ds.get_regdict());
         session->add_fact("callReturn", cd.get_address(), callfunc->get_address(), regname, term);
       }
     }
@@ -886,7 +886,7 @@ OOSolver::add_function_facts(const OOAnalyzer& ooa)
       }
       std::string term = "sv_" + std::to_string(expr->hash());
       if (fpd.is_reg()) {
-        std::string regname = unparseX86Register(fpd.get_register(), {});
+        std::string regname = unparseX86Register(fpd.get_register(), ooa.ds.get_regdict());
         session->add_fact("funcParameter", fdaddr, regname, term);
       }
       else {
@@ -907,7 +907,7 @@ OOSolver::add_function_facts(const OOAnalyzer& ooa)
       }
       std::string term = "sv_" + std::to_string(expr->hash());
       if (fpd.is_reg()) {
-        std::string regname = unparseX86Register(fpd.get_register(), {});
+        std::string regname = unparseX86Register(fpd.get_register(), ooa.ds.get_regdict());
         session->add_fact("funcReturn", fdaddr, regname, term);
       }
     }
