@@ -830,6 +830,7 @@ DescriptorSet::get_this_ptr_reg_name() const
 std::string
 DescriptorSet::get_retval_reg_name() const
 {
+  if (abi_ == ABI::SYSV_AARCH64) return "x0";
   return (arch_bytes == 8) ? "rax" : "eax";
 }
 

@@ -12,6 +12,7 @@
 #include "masm.hpp"
 #include "convention.hpp"
 #include "enums.hpp"
+#include <Rose/BinaryAnalysis/Architecture/ArmAarch64.h>
 
 namespace pharos {
 
@@ -1129,6 +1130,19 @@ CallingConventionMatcher::match(const FunctionDescriptor* fd,
     size_t arch_bits = fd->ds.get_arch_bits();
     if (arch_bits != cc.get_word_size()) continue;
 
+    // __aarch64call is built from the aarch64 register dictionary, which is a distinct set of
+    // RegisterDescriptors from the amd64 dictionary but shares word_size 64 with __sysv64call /
+    // __msvc64call; guard against it being spuriously considered for (or matched against)
+    // x86-64 functions, since RegisterDescriptors could otherwise coincidentally compare equal
+    // across architectures. This is scoped to aarch64 only so it leaves the pre-existing
+    // MSVC_32/SYSV_32/MSVC_64/SYSV_64 tags -- which were never previously enforced here -- with
+    // exactly their old (untested-by-ABI) matching behavior on x86/PE.
+    bool cc_is_aarch64 = (cc.get_abi() == CallingConvention::ABI::SYSV_AARCH64);
+    bool fd_is_aarch64 = (fd->ds.get_abi() == CallingConvention::ABI::SYSV_AARCH64);
+    if (cc_is_aarch64 != fd_is_aarch64) {
+      continue;
+    }
+
     // If the function changes a non-volatile register, then it can't match.
     bool follows_nonvolatile_rule = true;
     for (RegisterDescriptor rd : cc.get_nonvolatile()) {
@@ -1243,6 +1257,12 @@ CallingConventionMatcher::CallingConventionMatcher()
   // dictionaries
   : regdict((*Rose::BinaryAnalysis::Architecture::findByName("amd64"))->registerDictionary())
 {
+  // AArch64 register dictionary for the AAPCS64 convention (the default `regdict` above is
+  // amd64-only).  findByName returns boost::optional<Architecture::Base::Ptr>.
+  RegisterDictionaryPtr a64dict;
+  if (auto a64arch = Rose::BinaryAnalysis::Architecture::findByName("arm-a64"))
+    a64dict = (*a64arch)->registerDictionary();
+
   // ================================================================================
   // Agner says 16-bit DOS and windows has SI, DI, BP and DS as nonvolatile.
 
@@ -1416,6 +1436,38 @@ CallingConventionMatcher::CallingConventionMatcher()
   cc.add_nonvolatile(nonvol.get_nonvolatile());
   cc.set_abi(CallingConvention::ABI::SYSV_64);
   conventions.push_back(cc);
+
+  // AArch64 (AAPCS64): integer/pointer args in x0-x7, this and return value in x0,
+  // callee-saved x19-x28 (+ sp). Only matches specimens whose register dictionary has these
+  // registers (i.e. aarch64), so it is inert for x86 binaries.
+  if (a64dict) {
+    RegisterDescriptor x0 = a64dict->find("x0");
+    RegisterDescriptor x1 = a64dict->find("x1");
+    RegisterDescriptor x2 = a64dict->find("x2");
+    RegisterDescriptor x3 = a64dict->find("x3");
+    RegisterDescriptor x4 = a64dict->find("x4");
+    RegisterDescriptor x5 = a64dict->find("x5");
+    RegisterDescriptor x6 = a64dict->find("x6");
+    RegisterDescriptor x7 = a64dict->find("x7");
+    CallingConvention a64 = CallingConvention(64, "__aarch64call", "GNU C Compiler");
+    a64.set_stack_alignment(128);
+    a64.set_stack_cleanup(CallingConvention::CLEANUP_CALLEE);
+    a64.set_retval_register(x0);
+    a64.set_param_order(CallingConvention::ORDER_RTL);
+    a64.add_reg_param(x0);
+    a64.add_reg_param(x1);
+    a64.add_reg_param(x2);
+    a64.add_reg_param(x3);
+    a64.add_reg_param(x4);
+    a64.add_reg_param(x5);
+    a64.add_reg_param(x6);
+    a64.add_reg_param(x7);
+    a64.set_this_register(x0);
+    for (const char * r : {"x19","x20","x21","x22","x23","x24","x25","x26","x27","x28"})
+      a64.add_nonvolatile(a64dict, r);
+    a64.set_abi(CallingConvention::ABI::SYSV_AARCH64);
+    conventions.push_back(a64);
+  }
 
   // 64-bit Application Binary Interface
   // http://msdn.microsoft.com/en-us/library/ms235286.aspx
