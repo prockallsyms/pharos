@@ -356,10 +356,23 @@ git commit -m "feat(arm): select ROSE aarch64 dispatcher + create rops for aarch
 
 **Files:**
 - Modify: `libpharos/convention.cpp` — `CallingConventionMatcher::CallingConventionMatcher()` (starts line 1241); add `__aarch64call` after the `__sysv64call` block (~1417).
+- Modify: `libpharos/descriptors.cpp` — `get_retval_reg_name()` (line ~831): return `x0` for `SYSV_AARCH64` (folded in from Task 3's hand-off; the return-value register is ABI-specific like the this-pointer register).
 
 **Interfaces:**
 - Consumes: `ABI::SYSV_AARCH64` (Task 2). Needs the **aarch64** register dictionary — the matcher currently hardcodes the amd64 dictionary (`convention.cpp:1245`), so the aarch64 registers (x0–x30, sp) must be fetched from the aarch64 arch's dictionary.
-- Produces: a registered `__aarch64call` convention so parameter + this-pointer detection works on aarch64 methods.
+- Produces: a registered `__aarch64call` convention so parameter + this-pointer detection works on aarch64 methods; `get_retval_reg_name()` → `x0` for aarch64.
+
+- [ ] **Step 0: Fix the aarch64 return-value register (`descriptors.cpp`)**
+
+`get_retval_reg_name()` currently returns `rax`/`eax` purely by `arch_bytes`, so aarch64 wrongly gets `rax`. Make it ABI-aware (aarch64 returns in x0), preserving the existing behavior for every other ABI:
+```cpp
+DescriptorSet::get_retval_reg_name() const
+{
+  if (abi_ == ABI::SYSV_AARCH64) return "x0";
+  return (arch_bytes == 8) ? "rax" : "eax";
+}
+```
+(Match the exact return type of the existing signature — do not change it.)
 
 - [ ] **Step 1: Fetch the aarch64 register dictionary in the matcher ctor**
 
@@ -417,7 +430,8 @@ After the `__sysv64call` `conventions.push_back(cc);` (~line 1417), add:
 
 ```bash
 export MSYS_NO_PATHCONV=1
-docker cp "C:/Users/SamuelVaclavik/Desktop/Tools/pharos/.claude/worktrees/elf-x8664-plan/libpharos/convention.cpp" pharos-build:/root/pharos/libpharos/convention.cpp
+W="C:/Users/SamuelVaclavik/Desktop/Tools/pharos/.claude/worktrees/elf-x8664-plan/libpharos"
+for f in convention.cpp descriptors.cpp; do docker cp "$W/$f" pharos-build:/root/pharos/libpharos/$f; done
 docker exec -d pharos-build bash -c "cd /root/pharos/build && rm -f /root/T4_DONE /root/T4_FAIL && (cmake --build . --target ooanalyzer -j6 >/root/t4.log 2>&1 && touch /root/T4_DONE || touch /root/T4_FAIL)"
 ```
 Poll; expected DONE. If FAIL on `findByName`/`registerDictionary` types, read `/root/t4.log` and adjust the API (the return is `boost::optional`; the registry name may be `"arm-a64"`).
@@ -433,8 +447,75 @@ Expected: a **non-zero** count (the AAPCS64 convention let OOAnalyzer see x0 as 
 
 ```bash
 cd "C:/Users/SamuelVaclavik/Desktop/Tools/pharos/.claude/worktrees/elf-x8664-plan"
-git add libpharos/convention.cpp
-git commit -m "feat(arm): AAPCS64 calling convention (__aarch64call, this in x0) (#3a)"
+git add libpharos/convention.cpp libpharos/descriptors.cpp
+git commit -m "feat(arm): AAPCS64 calling convention (__aarch64call, this+retval in x0) (#3a)"
+```
+
+---
+
+## Task 4b: aarch64 fact-production wiring (regdict + JUMP_SLOT imports)
+
+Discovered during Task 4: with the AAPCS64 convention in place, `__aarch64call` matches all functions but this-ptr/param facts are still 0, because of two small wiring gaps the plan under-scoped. Both are needed before Task 5 can recover the class.
+
+**Files:**
+- Modify: `libpharos/oosolver.cpp` (fact exporter, lines ~710, ~733, ~889, ~910)
+- Modify: `libpharos/descriptors.cpp` (import-reloc loop, ~line 284)
+
+**Interfaces:**
+- Consumes: `ds.get_regdict()` (returns the specimen's register dictionary — amd64 for x86, aarch64 for aarch64).
+- Produces: correctly-named register facts (funcParameter/callParameter/callReturn) on aarch64, and new/delete resolved as imports so heap objects are tracked.
+
+- [ ] **Step 1 (G1): name registers with the specimen's dictionary, not the amd64 default**
+
+`unparseX86Register(reg, registers)` (`misc.cpp:1416`) does `registers->lookup(reg)`, but the fact-exporter call sites pass `{}`, which defaults to the **amd64** dictionary — so aarch64 registers fall through to a numeric-garbage name. Pass the specimen's dictionary instead. At each of the four fact-emitting call sites in `oosolver.cpp` (~710, ~733, ~889, ~910), change:
+```cpp
+        std::string regname = unparseX86Register(cpd.get_register(), {});
+```
+to pass the specimen regdict (the exporter has `ooa`):
+```cpp
+        std::string regname = unparseX86Register(cpd.get_register(), ooa.ds.get_regdict());
+```
+Apply the analogous change to the `fpd.get_register()` sites (~889, ~910). This is inert on x86/PE (their `get_regdict()` IS the amd64 dictionary). Do NOT touch the `GTRACE`/`GDEBUG`/`SDEBUG` logging calls to `unparseX86Register` elsewhere — they are debug output, not facts.
+
+- [ ] **Step 2 (G2): recognize the aarch64 PLT JUMP_SLOT relocation**
+
+The import-reloc loop in `descriptors.cpp` only matches x86/i386 jump-slot relocs. aarch64 PLT imports (including `_Znwm`/`_ZdlPvm` = operator new/delete) use `R_AARCH64_JUMP_SLOT`, whose raw ELF type value is `0x402` (1026); ROSE has no named enum constant for it (its `get_type()` returns the raw ELF number, as confirmed for x86). Extend the check at `descriptors.cpp:284`:
+```cpp
+              if (rel->get_type() == SgAsmElfRelocEntry::R_X86_64_JUMP_SLOT ||
+                  rel->get_type() == SgAsmElfRelocEntry::R_386_JMP_SLOT ||
+                  rel->get_type() == 1026 /* R_AARCH64_JUMP_SLOT (no ROSE enum) */) {
+```
+
+- [ ] **Step 3: Build (detached + poll)**
+
+```bash
+export MSYS_NO_PATHCONV=1
+W="C:/Users/SamuelVaclavik/Desktop/Tools/pharos/.claude/worktrees/elf-x8664-plan/libpharos"
+for f in oosolver.cpp descriptors.cpp; do docker cp "$W/$f" pharos-build:/root/pharos/libpharos/$f; done
+docker exec -d pharos-build bash -c "cd /root/pharos/build && rm -f /root/T4B_DONE /root/T4B_FAIL && (cmake --build . --target ooanalyzer -j6 >/root/t4b.log 2>&1 && touch /root/T4B_DONE || touch /root/T4B_FAIL)"
+```
+Poll `/root/T4B_DONE`/`/root/T4B_FAIL`.
+
+- [ ] **Step 4: Verify facts now carry real registers + new/delete imports**
+
+```bash
+docker exec pharos-build bash -c '/root/pharos/build/tools/ooanalyzer/ooanalyzer --prolog-facts=/tmp/a.facts --json=/tmp/a.json /tmp/aarch64min.exe >/tmp/a.log 2>&1; echo "funcParameter:"; grep -E "^funcParameter\(" /tmp/a.facts | head; echo "thisPtr/method facts:"; grep -cE "^thisPtrUsage|^thisPtrDefinition|^methodMemberAccess" /tmp/a.facts; echo "new/delete imports:"; grep -ciE "_Znwm|_ZdlPv|thisPtrAllocation" /tmp/a.facts'
+```
+Expected: `funcParameter` facts now show real register names (e.g. `x0`) not numeric tuples; new/delete import/allocation facts present. If this-ptr facts are still 0, do a BOUNDED investigation and report DONE_WITH_CONCERNS with the finding — do not hack.
+
+- [ ] **Step 5: x86 regression**
+
+```bash
+docker exec pharos-build bash -c 'cd /root/pharos/build && ctest -R "ooex_gcc_x64|ooex_gcc_x86" -j6 2>&1 | grep -iE "% tests|failed"'
+```
+Expected: 100% pass (the regdict change is inert on x86; the new reloc constant only adds an aarch64 case).
+
+- [ ] **Step 6: Commit**
+
+```bash
+cd "C:/Users/SamuelVaclavik/Desktop/Tools/pharos/.claude/worktrees/elf-x8664-plan"
+git add libpharos/oosolver.cpp libpharos/descriptors.cpp
+git commit -m "feat(arm): emit aarch64 registers in facts + resolve aarch64 PLT imports (#3a)"
 ```
 
 ---
