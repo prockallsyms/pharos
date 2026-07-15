@@ -215,3 +215,43 @@ by this specific target, not shown to be broken.
 `oopolyApie`, `liboopolyA`, `oopolyAstrip`) plus the pre-existing `aarch64min` — each with an
 `ooanalyzer_test_*` and an `ooprolog_test_*` — alongside the `partitioner_test_*` suite the regex
 also selects. All x86/MSVC/clang goldens unchanged.
+
+## #3c DONE (2026-07-14): aarch64 real-world hardening — the real target analyzes
+
+**The blocker on real code:** unlike the `-O0` synthetic fixtures, real optimized aarch64 uses NEON/SIMD
+pervasively, and ROSE's `DispatcherAarch64` semantics are incomplete — it hit an unimplemented vector
+instruction (`IP_movi … vectorType`, an `SgAsmBinaryMsl` MSL-immediate operand `Dispatcher::read()`
+can't emulate) and **`abort()`ed the whole process** (SIGABRT). The real `libsamd-core.so` crashed hard.
+
+**Fix — graceful degradation (Pharos-contained, no ROSE rebuild) (`d724ca3`, `2b73841`):** install a
+Sawyer `assertFailureHandler` that **throws** a catchable `pharos::SemanticsAbortException` instead of
+returning (Sawyer only `abort()`s if the handler returns). Installed once, before `create_partitioner`
+so it also covers the partitioning/emulation window (the `--semantics` path). ROSE's fatal assertion on
+an unhandled instruction now becomes an exception caught at function granularity → that function is
+skipped (no facts) and analysis continues. Pharos's per-instruction `defuse.cpp` catch was also broadened
+to the new type (belt-and-suspenders for `--semantics` runs). Inert on x86/MSVC (no assertion fires on
+that corpus; if one ever did it previously aborted, so throwing is strictly no-worse).
+
+**NEON graceful-skip regression fixture (`7339a4a`):** `aarch64neon` — a polymorphic `Widget` plus an
+isolated `neon_sum()` whose `vdupq_n_s32(0x1FF)` lowers to `movi v1.4s, #0x1, msl #8` (the MSL-immediate
+that trips ROSE). Confirms the abort is survived (fires 2×, exit 0, no core) and `Widget` still recovers
+its `finalVFTable` + RTTI name. Committed golden.
+
+**Base pure-virtual vftable fix (`ef06797`):** see the dedicated subsection above — all four aarch64
+polymorphic variants now recover 4/4 `finalVFTable`.
+
+**HEADLINE — the real pentest target now analyzes.** `libsamd-core.so` (630 KB, **stripped** aarch64
+`.so`, 91 `__cxxabiv1` RTTI relocs) went from a hard SIGABRT to a clean run
+(`--no-semantics --threads=6 --per-function-timeout=20`, exit 0, no core; 6 NEON fatals survived as
+skips). Recovers **188 classes / 170 named**, 31 `itaniumRTTI`, 13 inheritance edges, 28 vtable installs —
+and the names are the *actual application types*: `samd::Application`, `samd::IAnalysisBin`,
+`samd::ISinkBin`, `samd::ISourceBin`, `samd::ConfigManager`, `samd::Error`, plus the expected `std::`
+template instantiations. This is the whole ARM port (#3a+#3b+#3c) paying off on real target code.
+
+**Full regression: 200/200** (`ooex_gcc|ooex_clang|ooex_vs`), including the new `aarch64neon` fixture; no
+x86/MSVC/clang golden drift. All changes arch-conditional and inert on x86.
+
+**Remaining (documented, non-blocking):** functions using instructions ROSE can't emulate are skipped
+(no facts) rather than analyzed — accepted loss (extending ROSE's NEON semantics is out of scope). The
+`endoscope-main` executable itself has no polymorphic classes (its OO structure lives in `libsamd-*.so`,
+which is where recovery happens).
