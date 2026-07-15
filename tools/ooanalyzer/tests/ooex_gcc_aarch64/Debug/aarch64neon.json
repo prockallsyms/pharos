@@ -1,0 +1,112 @@
+{
+    "filemd5": "504594C0BC31E71F932BEA0BC0BC03B4",
+    "filename": "aarch64neon.exe",
+    "structures": {
+        "Widget": {
+            "demangled_name": "Widget",
+            "members": {
+                "0x8": {
+                    "base": false,
+                    "name": "mbr_0x8",
+                    "offset": "0x8",
+                    "parent": false,
+                    "size": 4,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x40080c"
+                    ]
+                }
+            },
+            "methods": {
+                "0x40080c": {
+                    "demangled_name": "kind",
+                    "ea": "0x40080c",
+                    "import": true,
+                    "name": "_ZNK6Widget4kindEv",
+                    "type": "meth"
+                },
+                "0x400814": {
+                    "demangled_name": "~Widget",
+                    "ea": "0x400814",
+                    "import": true,
+                    "name": "_ZN6WidgetD2Ev",
+                    "type": "dtor"
+                },
+                "0x400818": {
+                    "demangled_name": "~Widget",
+                    "ea": "0x400818",
+                    "import": true,
+                    "name": "_ZN6WidgetD0Ev",
+                    "type": "deldtor"
+                }
+            },
+            "name": "Widget",
+            "size": 12,
+            "vftables": {
+                "0x41fdc0": {
+                    "ea": "0x41fdc0",
+                    "entries": {
+                        "0": {
+                            "demangled_name": "kind",
+                            "ea": "0x40080c",
+                            "import": true,
+                            "name": "_ZNK6Widget4kindEv",
+                            "offset": 0,
+                            "type": "meth"
+                        },
+                        "1": {
+                            "demangled_name": "~Widget",
+                            "ea": "0x400814",
+                            "import": true,
+                            "name": "_ZN6WidgetD2Ev",
+                            "offset": 1,
+                            "type": "dtor"
+                        },
+                        "2": {
+                            "demangled_name": "~Widget",
+                            "ea": "0x400818",
+                            "import": true,
+                            "name": "_ZN6WidgetD0Ev",
+                            "offset": 2,
+                            "type": "deldtor"
+                        }
+                    },
+                    "length": 3,
+                    "vftptr": "0x0"
+                }
+            }
+        },
+        "cls_0x4007a8": {
+            "demangled_name": "",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "mbr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 16,
+                    "struc": "",
+                    "type": "",
+                    "usages": [
+                        "0x4007a8"
+                    ]
+                }
+            },
+            "methods": {
+                "0x4007a8": {
+                    "demangled_name": "",
+                    "ea": "0x4007a8",
+                    "import": false,
+                    "name": "meth_0x4007a8",
+                    "type": "meth"
+                }
+            },
+            "name": "cls_0x4007a8",
+            "size": 16,
+            "vftables": {}
+        }
+    },
+    "vcalls": {},
+    "version": "2.2.0"
+}
