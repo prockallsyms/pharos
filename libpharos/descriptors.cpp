@@ -153,14 +153,6 @@ RegisterVector DescriptorSet::get_usual_registers()
 // super ancient constructor where we "build" a function manually.
 void DescriptorSet::init()
 {
-  // Install our throwing assertion-failure handler exactly once, before any emulation runs, so
-  // ROSE fatal assertions become catchable SemanticsAbortExceptions instead of process abort().
-  // Inert on inputs that never trip a fatal assertion (e.g. the x86 corpus).  #3c
-  static std::once_flag assert_handler_once;
-  std::call_once(assert_handler_once, []{
-    Sawyer::Assert::assertFailureHandler = pharos_throwing_assert_handler;
-  });
-
   apidb = APIDictionary::create_standard(vm);
 
   tag_manager = create_tag_manager(vm);
@@ -446,6 +438,15 @@ DescriptorSet::DescriptorSet(
     OERROR << "The partitioner '" << *pname << "' is not recognized, "
            << "using the Pharos function partitioner." << LEND;
   }
+
+  // Install our throwing assertion-failure handler exactly once, before partitioning (which
+  // emulates for CFG-following under --semantics) or any later emulation runs, so ROSE fatal
+  // assertions become catchable SemanticsAbortExceptions instead of process abort().  Inert on
+  // inputs that never trip a fatal assertion (e.g. the x86 corpus).  #3c
+  static std::once_flag assert_handler_once;
+  std::call_once(assert_handler_once, []{
+    Sawyer::Assert::assertFailureHandler = pharos_throwing_assert_handler;
+  });
 
   // And then partition...
   partitioner = create_partitioner(vm, &*engine, specimen_names);
