@@ -255,3 +255,12 @@ x86/MSVC/clang golden drift. All changes arch-conditional and inert on x86.
 (no facts) rather than analyzed — accepted loss (extending ROSE's NEON semantics is out of scope). The
 `endoscope-main` executable itself has no polymorphic classes (its OO structure lives in `libsamd-*.so`,
 which is where recovery happens).
+
+**Caveat (graceful-degradation design, from the #3c final review):** the throwing assert handler is
+process-global and fires on *any* ROSE fatal assertion. If a `catch(std::exception&)`/`catch(...)`
+inside ROSE sat between the throw site and our per-function catch, it could swallow the exception and
+let ROSE continue in an inconsistent state — turning a loud `abort()` into a silent wrong result. Not
+observed on the tested corpus (libsamd-core recovers 188 sane, correctly-named types; regression
+200/200), and it's inherent to the deliberately-chosen skip-don't-crash approach. If a future target
+shows garbage facts, add a sentinel checked at the top-level specimen handler rather than relying only
+on the per-instruction catch.
