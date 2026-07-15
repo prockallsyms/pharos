@@ -15,6 +15,7 @@
 #include <Rose/BinaryAnalysis/Architecture/X86.h>
 #include <Rose/BinaryAnalysis/Architecture/ArmAarch64.h>
 #include <Rose/BinaryAnalysis/InstructionEnumsAarch64.h> // ARM64_INS_* kinds (#3a)
+#include <Sawyer/Assert.h> // assertFailureHandler (#3c)
 
 #include "misc.hpp"
 #include "descriptors.hpp"
@@ -29,6 +30,25 @@
 #include <mutex>
 
 namespace bf = boost::filesystem;
+
+namespace {
+
+// Sawyer calls this after emitting a fatal assertion message, and (per Sawyer/Assert.h) only
+// calls abort() if the handler RETURNS.  By throwing, we turn a ROSE fatal assertion (e.g. an
+// unimplemented aarch64 NEON instruction) into a catchable exception so OOAnalyzer can skip the
+// offending function instead of crashing the whole run.  #3c
+[[noreturn]] void pharos_throwing_assert_handler(
+    const char *mesg, const char *expr, const std::string &note,
+    const char *filename, unsigned linenum, const char *funcname) {
+  std::ostringstream ss;
+  ss << "ROSE assertion failed: " << (mesg ? mesg : "")
+     << (expr ? std::string(" [") + expr + "]" : "") << " " << note
+     << " at " << (filename ? filename : "?") << ":" << linenum
+     << " (" << (funcname ? funcname : "?") << ")";
+  throw pharos::SemanticsAbortException(ss.str());
+}
+
+} // anonymous namespace
 
 namespace pharos {
 
@@ -133,6 +153,14 @@ RegisterVector DescriptorSet::get_usual_registers()
 // super ancient constructor where we "build" a function manually.
 void DescriptorSet::init()
 {
+  // Install our throwing assertion-failure handler exactly once, before any emulation runs, so
+  // ROSE fatal assertions become catchable SemanticsAbortExceptions instead of process abort().
+  // Inert on inputs that never trip a fatal assertion (e.g. the x86 corpus).  #3c
+  static std::once_flag assert_handler_once;
+  std::call_once(assert_handler_once, []{
+    Sawyer::Assert::assertFailureHandler = pharos_throwing_assert_handler;
+  });
+
   apidb = APIDictionary::create_standard(vm);
 
   tag_manager = create_tag_manager(vm);

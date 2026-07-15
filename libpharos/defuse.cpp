@@ -437,6 +437,13 @@ BlockAnalysis::analyze(bool with_context)
         SWARN << "Semantics exception in non-x86 instruction at "
               << addr_str(ainsn->get_address()) << LEND;
       }
+      catch (const SemanticsAbortException &e) {
+        // A ROSE fatal assertion (e.g. unimplemented aarch64 NEON semantics) was converted to a
+        // throw by our handler; treat it like a semantics failure -- skip this instruction and
+        // continue.  Mirrors the SemanticsException arm above.  #3c
+        SWARN << "Skipping non-x86 instruction after ROSE assertion at "
+              << addr_str(ainsn->get_address()) << ": " << e.what() << LEND;
+      }
       rstatus = block_limit.check();
       if (rstatus != LimitSuccess) {
         SERROR << "Basic block " << addr_str(address)
@@ -490,6 +497,14 @@ BlockAnalysis::analyze(bool with_context)
     }
     catch (const SemanticsException &e) {
       handle_semantics_exception(insn, e);
+      if (with_context) handle_stack_delta(block, insn, cstate, true);
+    }
+    catch (const SemanticsAbortException &e) {
+      // A ROSE fatal assertion was converted to a throw by our handler; treat it like a
+      // semantics failure -- skip this instruction and continue.  Mirrors the control flow of
+      // the SemanticsException arm above (including the stack-delta cleanup).  #3c
+      SWARN << "Skipping instruction after ROSE assertion at "
+            << addr_str(insn->get_address()) << ": " << e.what() << LEND;
       if (with_context) handle_stack_delta(block, insn, cstate, true);
     }
   }

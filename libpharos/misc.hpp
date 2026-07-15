@@ -31,6 +31,7 @@
 #endif
 
 #include <numeric>
+#include <stdexcept>
 
 namespace pharos {
 
@@ -69,6 +70,14 @@ using TreeNodePtr = SymbolicExpr::Ptr;
 
 using LeafNodePtrSet = std::set<LeafNodePtr>;
 using TreeNodePtrSet = std::set<TreeNodePtr>;
+
+// Thrown by our Sawyer assertion-failure handler (installed in DescriptorSet::init) so that a
+// ROSE fatal assertion -- e.g. an unimplemented aarch64 NEON instruction like IP_movi hitting
+// ASSERT_not_null(vectorType) -- becomes a catchable per-function failure instead of a process
+// abort().  Caught alongside SemanticsException in defuse.cpp.  #3c
+struct SemanticsAbortException : public std::runtime_error {
+  explicit SemanticsAbortException(const std::string & what) : std::runtime_error(what) {}
+};
 
 
 // These should all eventually be replaced by non-x86 specific calls.  When that time comes,
