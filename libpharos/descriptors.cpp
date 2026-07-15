@@ -239,6 +239,32 @@ void DescriptorSet::init()
     // Experimental new code to create "imports" based on ELF RelocEntry objects.
     SgAsmElfFileHeader* elfHeader = isSgAsmElfFileHeader(hdr);
     if (elfHeader) {
+      // AArch64 pre-pass: map an undefined external function symbol name -> the address of
+      // its GOT slot (baseVa + JUMP_SLOT r_offset).  Needed because a pure-virtual vtable
+      // slot relocates (ABS64, below) against an UNDEFINED symbol like __cxa_pure_virtual,
+      // whose in-image address lives in the PLT/GOT -- and that JUMP_SLOT relocation is in a
+      // LATER section (.rela.plt) than the vtable's own (.rela.dyn).  AArch64-only (matches
+      // R_AARCH64_JUMP_SLOT = 1026); the map is empty on x86, so the ABS64 branch that reads
+      // it never fires there.
+      std::map<std::string, rose_addr_t> aarch64_import_slots;
+      for (SgAsmGenericSection *section : elfHeader->get_sections()->get_sections()) {
+        SgAsmElfRelocSection *relocSection = isSgAsmElfRelocSection(section);
+        if (!relocSection) continue;
+        SgAsmElfSymbolSection *symbolSection =
+          isSgAsmElfSymbolSection(relocSection->get_linkedSection());
+        SgAsmElfSymbolList *symbols =
+          symbolSection ? symbolSection->get_symbols() : nullptr;
+        if (!symbols) continue;
+        for (SgAsmElfRelocEntry *rel : relocSection->get_entries()->get_entries()) {
+          if (rel->get_type() != 1026 /* R_AARCH64_JUMP_SLOT (no ROSE enum) */) continue;
+          unsigned long si = rel->get_sym();
+          if (si < symbols->get_symbols().size()) {
+            std::string nm = symbols->get_symbols()[si]->get_name()->get_string();
+            if (!nm.empty())
+              aarch64_import_slots[nm] = elfHeader->get_baseVa() + rel->get_r_offset();
+          }
+        }
+      }
       for (SgAsmGenericSection *section : elfHeader->get_sections()->get_sections()) {
         if (SgAsmElfRelocSection *relocSection = isSgAsmElfRelocSection(section)) {
           SgAsmElfSymbolSection *symbolSection =
@@ -297,6 +323,22 @@ void DescriptorSet::init()
                            rtype == 1027 /* R_AARCH64_RELATIVE (no ROSE enum) */) {
                   resolved = base + rel->get_r_addend();
                   patch = true;
+                } else if (rtype == 257 /* R_AARCH64_ABS64 */ && symval == 0
+                           && !name.empty()) {
+                  // AArch64 PIE/.so: a pure-virtual class's vtable slot relocates (ABS64)
+                  // against an UNDEFINED external function (e.g. __cxa_pure_virtual, symval
+                  // 0).  Left unresolved the slot reads 0, and the base class's vtable is
+                  // misclassified as a zero-reading virtual *base* table instead of a
+                  // vftable, so no finalVFTable is emitted for it.  Point the slot at the
+                  // symbol's GOT slot (a mapped address) -- this reproduces the non-PIE case,
+                  // where the linker statically stored the __cxa_pure_virtual PLT-stub address
+                  // in the slot, so the vtable classifies as a vftable.  AArch64-only (rtype
+                  // 257); x86 never reaches here.
+                  auto it = aarch64_import_slots.find(name);
+                  if (it != aarch64_import_slots.end()) {
+                    resolved = it->second;
+                    patch = true;
+                  }
                 }
               }
               if (patch && memory) {

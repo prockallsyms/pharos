@@ -7,11 +7,11 @@
             "members": {
                 "0x0": {
                     "base": false,
-                    "name": "cls_0x400f40_0x0",
+                    "name": "Shape_0x0",
                     "offset": "0x0",
                     "parent": true,
                     "size": 8,
-                    "struc": "cls_0x400f40",
+                    "struc": "Shape",
                     "type": "struc",
                     "usages": [
                         "0x400fb4"
@@ -59,11 +59,11 @@
             "members": {
                 "0x0": {
                     "base": false,
-                    "name": "cls_0x400f40_0x0",
+                    "name": "Shape_0x0",
                     "offset": "0x0",
                     "parent": true,
                     "size": 8,
-                    "struc": "cls_0x400f40",
+                    "struc": "Shape",
                     "type": "struc",
                     "usages": [
                         "0x400f84"
@@ -106,16 +106,52 @@
                 }
             }
         },
+        "Shape": {
+            "demangled_name": "Shape",
+            "members": {
+                "0x0": {
+                    "base": false,
+                    "name": "vftptr_0x0",
+                    "offset": "0x0",
+                    "parent": false,
+                    "size": 8,
+                    "struc": "",
+                    "type": "vftptr",
+                    "usages": [
+                        "0x400f54"
+                    ]
+                }
+            },
+            "methods": {
+                "0x400f40": {
+                    "demangled_name": "Shape",
+                    "ea": "0x400f40",
+                    "import": true,
+                    "name": "_ZN5ShapeC1Ev",
+                    "type": "ctor"
+                }
+            },
+            "name": "Shape",
+            "size": 8,
+            "vftables": {
+                "0x41fce0": {
+                    "ea": "0x41fce0",
+                    "entries": {},
+                    "length": 1,
+                    "vftptr": "0x0"
+                }
+            }
+        },
         "Triangle": {
             "demangled_name": "Triangle",
             "members": {
                 "0x0": {
                     "base": false,
-                    "name": "cls_0x400f40_0x0",
+                    "name": "Shape_0x0",
                     "offset": "0x0",
                     "parent": true,
                     "size": 8,
-                    "struc": "cls_0x400f40",
+                    "struc": "Shape",
                     "type": "struc",
                     "usages": [
                         "0x400fe4"
@@ -157,35 +193,6 @@
                     "vftptr": "0x0"
                 }
             }
-        },
-        "cls_0x400f40": {
-            "demangled_name": "Shape",
-            "members": {
-                "0x0": {
-                    "base": false,
-                    "name": "mbr_0x0",
-                    "offset": "0x0",
-                    "parent": false,
-                    "size": 8,
-                    "struc": "",
-                    "type": "",
-                    "usages": [
-                        "0x400f54"
-                    ]
-                }
-            },
-            "methods": {
-                "0x400f40": {
-                    "demangled_name": "Shape",
-                    "ea": "0x400f40",
-                    "import": true,
-                    "name": "_ZN5ShapeC1Ev",
-                    "type": "ctor"
-                }
-            },
-            "name": "cls_0x400f40",
-            "size": 8,
-            "vftables": {}
         }
     },
     "vcalls": {},

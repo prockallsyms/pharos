@@ -157,20 +157,35 @@ same class layout as the x86 field-hardening matrix above) now recover:
 | Variant | Golden | `finalClass` | `finalVFTable` names | `finalInheritance` | Method names |
 |---|---|---|---|---|---|
 | non-PIE exe | `oopolyA` | 4 | 4/4 named (Triangle/Circle/Rectangle/Shape) | 3 edges (→Shape) | present (non-stripped) |
-| PIE exe | `oopolyApie` | 4 | **3/4** named (base `Shape`'s own vftable object not emitted — see follow-up below) | 3 edges (→Shape) | present (non-stripped) |
-| `.so` | `liboopolyA` | 4 | **3/4** named (same base-vftable gap as PIE) | 3 edges (→Shape) | present (non-stripped) |
+| PIE exe | `oopolyApie` | 4 | **4/4** named (Triangle/Circle/Rectangle/Shape) — base-vftable gap FIXED in #3c, see below | 3 edges (→Shape) | present (non-stripped) |
+| `.so` | `liboopolyA` | 4 | **4/4** named (same fix as PIE) | 3 edges (→Shape) | present (non-stripped) |
 | stripped exe | `oopolyAstrip` (new golden, this task) | 4 | 4/4 named (Triangle/Circle/Rectangle/Shape) | 3 edges (→Shape) | **absent** — RTTI class names survive stripping (they live in `.rodata`/relocations, same as x86), method names don't (symbol-table-only), identical behavior to the x86 stripped row above |
 
-**Known follow-up (minor, non-blocking — surfaced by the #3b final review):** on the
-**relocation-driven variants (PIE exe + `.so`)** the *base* class's own vftable object (`Shape`,
-whose vtable holds `__cxa_pure_virtual` slots) is not emitted as a 4th `finalVFTable` — in
-`oopolyApie` it is even misclassified as a `finalVBTable` with zero-reading slots. The three
-instantiated derivees recover fully (names + inheritance), and `Shape` is still recovered as a
-*named class* with 3 inheritance edges, so #3b's DoD (RTTI class names + inheritance on every
-variant) holds. Non-PIE and stripped recover all 4/4. Root cause is likely `analyze_possible_vtable`
-rejecting the pure-virtual base vtable once its contents come via relocation; a bounded follow-up
-(possibly folded into a #3c hardening pass or revisited when a real aarch64 target with polymorphic
-`.so` classes is available).
+**Base pure-virtual vftable gap — FIXED in #3c (2026-07-14).** Root cause (confirmed empirically,
+not "likely"): a pure-virtual base class's vtable function slot relocates via `R_AARCH64_ABS64`
+against the **undefined external** `__cxa_pure_virtual` (symbol value 0). The #3b reloc-application
+loop (`descriptors.cpp`) only patches ABS64 slots when `symval != 0`, so this slot stayed **0** in
+the analyzed image. `analyze_possible_vtable` (called with `allow_base` from the base ctor) then let
+`VirtualBaseTable::analyze` greedily claim the zero-filled region (zero is a valid vbtable
+object-offset entry), emitting `possibleVBTableWrite` and a zero-reading `finalVBTable` instead of a
+`finalVFTable`. This only affected the relocation-driven variants (PIE exe + `.so`); on non-PIE the
+linker statically stores the local `__cxa_pure_virtual@plt` stub address in the slot, so it reads as
+a mapped code pointer and classifies as a vftable (hence non-PIE/stripped were already 4/4).
+
+**Fix:** in the reloc loop, for `R_AARCH64_ABS64` (raw ELF type `257`, AArch64-only) against an
+undefined function symbol (`symval == 0`, non-empty name) that has a PLT/GOT import (a
+`R_AARCH64_JUMP_SLOT` for the same name), resolve the slot to that symbol's GOT slot address
+(`baseVa + jump_slot r_offset`). A small AArch64-only pre-pass builds the name→GOT-slot map first
+(the JUMP_SLOT lives in `.rela.plt`, a *later* section than the vtable's `.rela.dyn`). The patched
+slot now reads as a mapped pointer, so `VirtualBaseTable::analyze` rejects it (mapped entry ⇒ not a
+vbtable) and `VirtualFunctionTable` claims it — exactly reproducing the non-PIE flip. Gated to raw
+type `257` (never emitted by x86-64/i386), so x86 is untouched.
+
+**Verified:** all four aarch64 polymorphic variants now recover **4/4** `finalVFTable` (Shape now a
+proper vftable-class with its RTTI name + `itaniumVFTableTypeInfo`, and the derivees' inheritance
+edges point to it). `oopolyApie` + `liboopolyA` goldens regenerated. `ctest -R ooex_gcc_aarch64` =
+12/12; x86 regression `ooex_gcc_x64|ooex_gcc_x86` = 54/54; full `ooex_gcc|ooex_clang|ooex_vs`
+(ooanalyzer+ooprolog+partitioner) = **200/200**, no x86 golden drift.
 
 **Test-harness fix (not a libpharos/ISA change):** `oopolyAstrip.symbols` is the first
 fully-empty (0-byte) `.symbols` file in the whole test suite (fully stripped, zero symbols).

@@ -85,8 +85,7 @@ funcReturn(0x4013e4, x0, sv_12990112649880021029).
 initialMemory(0x41fd00, 0x4012e8).
 initialMemory(0x41fd18, 0x4012b0).
 initialMemory(0x41fd30, 0x401278).
-initialMemory(0x41fd48, 0).
-initialMemory(0x41fd50, 0).
+initialMemory(0x41fd48, 0x420058).
 itaniumRTTI(0x41fd50, 'Triangle').
 itaniumRTTI(0x41fd68, 'Circle').
 itaniumRTTI(0x41fd80, 'Rectangle').
@@ -97,6 +96,7 @@ itaniumRTTIBase(0x41fd80, 0x41fd98, 0, 0, 0x1).
 itaniumVFTableTypeInfo(0x41fd00, 0x41fd50).
 itaniumVFTableTypeInfo(0x41fd18, 0x41fd68).
 itaniumVFTableTypeInfo(0x41fd30, 0x41fd80).
+itaniumVFTableTypeInfo(0x41fd48, 0x41fd98).
 methodMemberAccess(0x401338, 0x401320, 0, 0x8).
 methodMemberAccess(0x40136c, 0x401348, 0, 0x8).
 methodMemberAccess(0x4013a0, 0x40137c, 0, 0x8).
@@ -135,7 +135,7 @@ noCallsBefore(0x401320).
 noCallsBefore(0x401348).
 noCallsBefore(0x40137c).
 noCallsBefore(0x4013b0).
-possibleVBTableWrite(0x401338, 0x401320, sv_9293295373479532880, 0, sv_9293295373479532880, 0x41fd48).
+possibleVFTableWrite(0x401338, 0x401320, sv_9293295373479532880, 0, sv_9293295373479532880, 0x41fd48).
 possibleVFTableWrite(0x40136c, 0x401348, sv_1770170993844116069, 0, sv_1770170993844116069, 0x41fd30).
 possibleVFTableWrite(0x4013a0, 0x40137c, sv_1491513746815541254, 0, sv_1491513746815541254, 0x41fd18).
 possibleVFTableWrite(0x4013d4, 0x4013b0, sv_9223443525482504142, 0, sv_9223443525482504142, 0x41fd00).
