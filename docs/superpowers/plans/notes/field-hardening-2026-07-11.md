@@ -9,7 +9,7 @@ virtual, RTTI) unless noted; plus a real distro library.
 | Variant | Result | Notes |
 |---|---|---|
 | `-O0 -no-pie` (baseline) | 4 classes, names, methods | reference |
-| `-O0 -fPIE -pie` (PIE exe) | **4 classes, names, methods** ✅ | modern distro default; **fixed** this session (`2c7f19d`) — RTTI kind-map was keyed by file offset, missing rebased typeinfo addresses |
+| `-O0 -fPIE -pie` (PIE exe) | **4 classes, names, methods** ✅ | modern distro default; **fixed** this session (`c68e95c`) — RTTI kind-map was keyed by file offset, missing rebased typeinfo addresses |
 | stripped (`-O0 -no-pie`, `strip`) | **4 classes + class names** ✅ | RTTI (class names) survives stripping — it lives in `.rodata`/relocations, not symbols. Method names are lost (they come from the symbol table). |
 | `-O2 -no-pie` | 3 classes | inlining reduces recovery; inherent (same on MSVC) |
 | `-O2 -fPIE -pie`, stripped | 0 classes | `-O2` **devirtualized + inlined** this trivial program entirely — zero vftable writes / this-pointers exist in the binary. Inherent limit of static recovery on heavily-optimized *trivial* code, not an ELF bug. |
@@ -21,16 +21,16 @@ virtual, RTTI) unless noted; plus a real distro library.
 
 ## Fix made this session
 
-**RTTI kind-map rebase (`2c7f19d`)**: keyed the Itanium type_info kind map by `baseVa + r_offset` instead of the file-relative `r_offset`, so RTTI class names work on rebased (`ET_DYN`) binaries — **PIE executables** (very common) and shared objects. `baseVa` is 0 for `-no-pie ET_EXEC`, so existing goldens are unchanged (57 ELF+MSVC tests still pass).
+**RTTI kind-map rebase (`c68e95c`)**: keyed the Itanium type_info kind map by `baseVa + r_offset` instead of the file-relative `r_offset`, so RTTI class names work on rebased (`ET_DYN`) binaries — **PIE executables** (very common) and shared objects. `baseVa` is 0 for `-no-pie ET_EXEC`, so existing goldens are unchanged (57 ELF+MSVC tests still pass).
 
 ## Remaining limitations (documented, not fixed)
 
-1. ~~**Shared objects (`.so`): vftable-install detection fails**~~ **FIXED 2026-07-13** (`cd6486e`) — see the deep-dive below. `.so`s now recover polymorphic classes + RTTI names identically to executables. The `.so` `finalInheritance` gap is also now closed by RTTI-driven inheritance (`0fcb919`, see below).
+1. ~~**Shared objects (`.so`): vftable-install detection fails**~~ **FIXED 2026-07-13** (`56e0e2d`) — see the deep-dive below. `.so`s now recover polymorphic classes + RTTI names identically to executables. The `.so` `finalInheritance` gap is also now closed by RTTI-driven inheritance (`98d8dc6`, see below).
 2. **Optimized (`-O2`) code**: devirtualization + inlining reduce or eliminate recoverable OO structure. Inherent and universal (affects MSVC too); worse on trivial programs.
 3. **Large binaries**: need the documented tuning (`--no-semantics`, `--threads`, per-function timeout, or the serialized multi-step flow) to complete in reasonable time/memory.
 4. **Golden-test flow flakiness**: on some complex/PIE binaries the integrated `ooanalyzer` and standalone `ooprolog` flows produce divergent JSON (a test-harness artifact; the integrated recovery a user gets is correct and deterministic). This is why `ooex9-x86` and a PIE golden are not in the CI set.
 
-## Deep-dive: `.so` vtable-install detection — SOLVED (`cd6486e`, 2026-07-13)
+## Deep-dive: `.so` vtable-install detection — SOLVED (`56e0e2d`, 2026-07-13)
 
 **Real root cause (deeper than first thought).** In a `-fPIC` shared object the vtables *and*
 type_info objects live in `.data.rel.ro`/`.got` and are **entirely ZERO in the file**. Every
@@ -65,7 +65,7 @@ Matching only `R_X86_64_GLOB_DAT` silently matches nothing.
 `liboopoly` added; all ELF + MSVC ooanalyzer/partitioner tests pass. Gated to 64-bit (i386 REL
 in-place addends unhandled).
 
-## RTTI-driven inheritance from Itanium type_info (`0fcb919`, 2026-07-13)
+## RTTI-driven inheritance from Itanium type_info (`98d8dc6`, 2026-07-13)
 
 Wire `itaniumRTTIBase` facts into inheritance recovery (Itanium analog of MSVC
 `reasonDerivedClass_D`). `itaniumTI2Class/2` (rtti.pl) maps a type_info → class id: route 1
@@ -76,7 +76,7 @@ multiple-inheritance/diamond bases the layout analysis missed — `ooex5` (+Deri
 a spurious thunk-class), `ooex8` (+D→B, D→C), `ooex10` (+Group→Inner2), and the `.so` `liboopoly`
 (+all three →Shape edges, previously zero). Inert on MSVC/PE.
 
-### Virtual bases (`c50476d`, 2026-07-13)
+### Virtual bases (`2fbbe8b`, 2026-07-13)
 
 A virtual base's `itaniumRTTIBase` offset is a *vtable* offset (the slot holding the base's real
 object offset), not an object offset — the object offset is only knowable per complete-object
@@ -106,13 +106,13 @@ guard drops the redundant transitive `D→A`.
 
 ## Net field-readiness
 
-PIE executables and stripped binaries — the two most common real-world conditions — now work for class recovery (+ names on PIE, + names when not stripped). **Shared objects (`.so`) now recover polymorphic classes + RTTI names + inheritance** (`cd6486e`, `0fcb919`), closing the biggest field gap. **RTTI-driven inheritance** now recovers multiple-inheritance and virtual/diamond bases the layout analysis missed. Real libraries work with the documented large-file tuning. Remaining ELF gaps are all deliberately not pursued (see disposition above): virtual bases whose owner has no standalone vtable, stripped vtable-less bases, and the pre-existing (MSVC-wide) vftable-class/ctor-class fragmentation.
+PIE executables and stripped binaries — the two most common real-world conditions — now work for class recovery (+ names on PIE, + names when not stripped). **Shared objects (`.so`) now recover polymorphic classes + RTTI names + inheritance** (`56e0e2d`, `98d8dc6`), closing the biggest field gap. **RTTI-driven inheritance** now recovers multiple-inheritance and virtual/diamond bases the layout analysis missed. Real libraries work with the documented large-file tuning. Remaining ELF gaps are all deliberately not pursued (see disposition above): virtual bases whose owner has no standalone vtable, stripped vtable-less bases, and the pre-existing (MSVC-wide) vftable-class/ctor-class fragmentation.
 
 ## ELF aarch64 core (#3a) — status 2026-07-13: PARTIAL (G1+G2 landed, recovery still blocked)
 
 Tasks 1–4 wired aarch64 detection, ROSE's aarch64 dispatcher + rops, and the AAPCS64
 `__aarch64call` convention (this/retval in `x0`). Task 5 closed the two anticipated
-fact-pipeline couplings (`f06d231`):
+fact-pipeline couplings (`9855e84`):
 
 - **G1 — new/delete PLT imports:** `descriptors.cpp` now matches aarch64 JUMP_SLOT relocations.
   Confirmed constant: `R_AARCH64_JUMP_SLOT = 1026 (0x402)`; ROSE has **no** enum for it (only
@@ -223,7 +223,7 @@ pervasively, and ROSE's `DispatcherAarch64` semantics are incomplete — it hit 
 instruction (`IP_movi … vectorType`, an `SgAsmBinaryMsl` MSL-immediate operand `Dispatcher::read()`
 can't emulate) and **`abort()`ed the whole process** (SIGABRT). The real `libsamd-core.so` crashed hard.
 
-**Fix — graceful degradation (Pharos-contained, no ROSE rebuild) (`d724ca3`, `2b73841`):** install a
+**Fix — graceful degradation (Pharos-contained, no ROSE rebuild) (`b5328e5`, `75dc773`):** install a
 Sawyer `assertFailureHandler` that **throws** a catchable `pharos::SemanticsAbortException` instead of
 returning (Sawyer only `abort()`s if the handler returns). Installed once, before `create_partitioner`
 so it also covers the partitioning/emulation window (the `--semantics` path). ROSE's fatal assertion on
@@ -232,12 +232,12 @@ skipped (no facts) and analysis continues. Pharos's per-instruction `defuse.cpp`
 to the new type (belt-and-suspenders for `--semantics` runs). Inert on x86/MSVC (no assertion fires on
 that corpus; if one ever did it previously aborted, so throwing is strictly no-worse).
 
-**NEON graceful-skip regression fixture (`7339a4a`):** `aarch64neon` — a polymorphic `Widget` plus an
+**NEON graceful-skip regression fixture (`d8798d1`):** `aarch64neon` — a polymorphic `Widget` plus an
 isolated `neon_sum()` whose `vdupq_n_s32(0x1FF)` lowers to `movi v1.4s, #0x1, msl #8` (the MSL-immediate
 that trips ROSE). Confirms the abort is survived (fires 2×, exit 0, no core) and `Widget` still recovers
 its `finalVFTable` + RTTI name. Committed golden.
 
-**Base pure-virtual vftable fix (`ef06797`):** see the dedicated subsection above — all four aarch64
+**Base pure-virtual vftable fix (`3df33e0`):** see the dedicated subsection above — all four aarch64
 polymorphic variants now recover 4/4 `finalVFTable`.
 
 **HEADLINE — the real pentest target now analyzes.** `libsamd-core.so` (630 KB, **stripped** aarch64
